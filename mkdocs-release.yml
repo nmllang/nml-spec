@@ -1,0 +1,2 @@
+INHERIT: mkdocs-v0.5.yml
+site_url: https://spec.nml-lang.org/

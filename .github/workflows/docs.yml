@@ -1,0 +1,123 @@
+name: docs
+
+on:
+  pull_request:
+  push:
+    tags:
+      - "v0.5"
+
+# Least privilege: build runs on PRs and must never be able to write to the repo.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout nml-spec
+        uses: actions/checkout@v4
+        with:
+          path: nml-spec
+          fetch-depth: 0
+
+      - name: Read locked kit revision
+        id: kit
+        run: |
+          sha=$(cat nml-spec/site-kit.lock)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout nml-site-kit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/nml-site-kit
+          ref: ${{ steps.kit.outputs.sha }}
+          path: nml-site-kit
+          fetch-depth: 0
+          token: ${{ secrets.SITE_KIT_TOKEN || github.token }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync site-kit
+        working-directory: nml-spec
+        run: python ../nml-site-kit/scripts/sync-site-kit.py
+
+      - name: Install dependencies
+        working-directory: nml-spec
+        run: pip install -r requirements.txt
+
+      - name: Install browser runtime
+        working-directory: nml-spec/site-kit
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Check site
+        working-directory: nml-spec
+        run: node site-kit/scripts/check-site.mjs .
+
+      - name: Build site meta
+        working-directory: nml-spec
+        run: python site-kit/scripts/build-site-meta.py . --base-url https://spec.nml-lang.org
+
+      - name: Copy assets
+        working-directory: nml-spec
+        run: |
+          rm -rf docs/assets versions/v0.5/assets
+          cp -r site-kit/assets docs/assets
+          cp -r site-kit/assets versions/v0.5/assets
+
+      - name: Build v0.5 site
+        working-directory: nml-spec
+        run: mkdocs build --strict -f mkdocs-v0.5.yml
+
+      - name: Build dev site
+        working-directory: nml-spec
+        run: mkdocs build --strict -f mkdocs.yml
+
+      - name: Test source and preview
+        working-directory: nml-spec
+        run: |
+          python -m unittest discover -s scripts -p '*_test.py'
+          node site-kit/tests/rendered.spec.mjs site-dev
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$GITHUB_REF" == refs/tags/v0.5 ]]; then
+            python scripts/stage_release.py
+            git bundle create ../candidate.bundle refs/heads/nml-candidate
+          else
+            python scripts/stage_release.py --preview
+          fi
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/tags/v0.5'
+        with:
+          name: candidate
+          path: candidate.bundle
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v0.5'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+      - name: Publish verified commit (fast-forward only)
+        run: |
+          git bundle verify candidate.bundle
+          git fetch ./candidate.bundle refs/heads/nml-candidate:refs/heads/nml-candidate
+          git push origin refs/heads/nml-candidate:refs/heads/gh-pages

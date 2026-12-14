@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+{% if page and page.meta and page.meta.status %}
+<aside class="spec-status" data-status="{{ page.meta.status }}">NML {{ page.meta.nml_version }} · {{ {"concept":"概念提案，不构成语言规范", "draft":"工作草案，内容可能调整", "stable":"正式规范"}[page.meta.status] }}</aside>
+{% endif %}
+{{ super() }}
+{% endblock %}

@@ -1,0 +1,16 @@
+INHERIT: site-kit/mkdocs/base.yml
+site_name: NML Specification (dev)
+site_url: https://spec.nml-lang.org/dev/
+docs_dir: docs
+site_dir: site-dev
+hooks:
+  - site-kit/mkdocs/hooks.py
+theme:
+  name: material
+  language: zh
+  custom_dir: overrides
+  font: false
+  features: [navigation.top, search.highlight]
+nav:
+  - 首页: index.md
+  - v0.6 概念: changes/v0.6-concept.md

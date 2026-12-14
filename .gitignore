@@ -1,0 +1,7 @@
+site-kit/
+site-dev/
+site-v0.5/
+__pycache__/
+docs/assets/
+versions/v0.5/assets/
+_meta/

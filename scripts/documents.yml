@@ -1,0 +1,70 @@
+README.md:
+  path: versions/v0.5/index.md
+  id: v0.5-index
+  title: NML规范总览
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-09-14'
+nml-language-spec-v0.5-draft.md:
+  path: versions/v0.5/language-spec.md
+  id: v0.5-language-spec
+  title: NML语言规范
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-09-15'
+nml-ebnf-v0.5-draft.md:
+  path: versions/v0.5/ebnf.md
+  id: v0.5-ebnf
+  title: 词法与语法（EBNF）
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-09-14'
+nml-implementation-profile-v0.5-draft.md:
+  path: versions/v0.5/implementation-profile.md
+  id: v0.5-implementation-profile
+  title: 实现契约与后端规范
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-09-17'
+nml-standard-library-reference-v0.5-draft.md:
+  path: versions/v0.5/reference/standard-library.md
+  id: v0.5-reference-standard-library
+  title: 标准库参考
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-09-14'
+nml-preprocess-file-format-v0.1-draft.md:
+  path: versions/v0.5/reference/preprocess-file-format.md
+  id: v0.5-reference-preprocess-file-format
+  title: 前处理数据文件格式
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-12-13'
+nml-terminology-v0.5-draft.md:
+  path: versions/v0.5/terminology.md
+  id: v0.5-terminology
+  title: 术语与用语规范
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-09-15'
+nml-change-log-v0.5-draft.md:
+  path: versions/v0.5/changes/change-log.md
+  id: v0.5-changes-change-log
+  title: 变更记录
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-12-13'
+nml-language-change-v0.5-draft.md:
+  path: versions/v0.5/changes/v0.5.md
+  id: v0.5-changes-v0.5
+  title: v0.5语言修订草案
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-12-13'
+nml-language-change-v0.6-concept-draft.md:
+  path: docs/changes/v0.6-concept.md
+  id: changes-v0.6-concept
+  title: v0.6概念草案：一切皆函数
+  status: concept
+  nml_version: '0.6'
+  updated: '2026-12-13'
