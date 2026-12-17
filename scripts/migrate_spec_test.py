@@ -25,8 +25,8 @@ class MigrateSpecTest(unittest.TestCase):
             (source / "nml-language-spec-v0.5-draft.md").write_text("# 语言规范\n", encoding="utf-8")
             target = Path(dst)
             migrate(source, target, partial=True)
-            self.assertTrue((target / "versions" / "v0.5" / "language-spec.md").is_file())
-            self.assertIn("canonical: /v0.5/language-spec/", (target / "versions" / "v0.5" / "language-spec.md").read_text(encoding="utf-8"))
+            self.assertTrue((target / "versions" / "v0.5" / "language-spec" / "index.md").is_file())
+            self.assertIn("canonical: /v0.5/language-spec/", (target / "versions" / "v0.5" / "language-spec" / "index.md").read_text(encoding="utf-8"))
 
     def test_rewrites_old_links_and_drops_stale_anchors(self):
         with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
@@ -37,8 +37,8 @@ class MigrateSpecTest(unittest.TestCase):
             )
             target = Path(dst)
             migrate(source, target, partial=True)
-            text = (target / "versions" / "v0.5" / "language-spec.md").read_text(encoding="utf-8")
-            self.assertIn("](ebnf.md)", text)
+            text = (target / "versions" / "v0.5" / "language-spec" / "index.md").read_text(encoding="utf-8")
+            self.assertIn("](../ebnf.md)", text)
             self.assertIn("guide（筹备中）", text)
             self.assertNotIn("nml-ebnf-v0.5-draft.md", text)
             self.assertNotIn("old-anchor", text)
@@ -52,7 +52,7 @@ class MigrateSpecTest(unittest.TestCase):
             target = Path(dst)
             migrate(source, target, partial=True)
             text = (target / "versions" / "v0.5" / "reference" / "standard-library.md").read_text(encoding="utf-8")
-            self.assertIn("](../language-spec.md)", text)
+            self.assertIn("](../language-spec/index.md)", text)
 
     def test_rewrites_in_page_anchors(self):
         with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
@@ -67,6 +67,29 @@ class MigrateSpecTest(unittest.TestCase):
             self.assertIn("](#spec-4-缺失资源硬错误)", text)
             self.assertIn("](#)", text)
             self.assertNotIn("](#4-缺失资源硬错误)", text)
+
+    def test_split_pages_catalog_all_fragments(self):
+        import csv
+        from migrate_spec import catalog
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            landing = target / 'versions/v0.5/language-spec/index.md'
+            chapter = target / 'versions/v0.5/language-spec/expressions.md'
+            landing.parent.mkdir(parents=True)
+            landing.write_text('## 总则 {#spec-总则}\n', encoding='utf8')
+            chapter.write_text('## 第 8 章 {#spec-第-8-章}\n', encoding='utf8')
+            catalog(target)
+            with (target / 'redirects.csv').open(encoding='utf8') as f:
+                rows = list(csv.DictReader(f))
+            by_fragment = {(r['old_file'], r['old_fragment']): r for r in rows}
+            landing_row = by_fragment[('nml-language-spec-v0.5-draft.md', '总则')]
+            chapter_row = by_fragment[('nml-language-spec-v0.5-draft.md', '第-8-章')]
+            self.assertEqual(landing_row['new_url'], '/v0.5/language-spec/')
+            self.assertEqual(chapter_row['new_url'], '/v0.5/language-spec/expressions/')
+            self.assertEqual(chapter_row['new_fragment'], 'spec-第-8-章')
+            checksums = (target / 'SHA256SUMS.txt').read_text('utf8')
+            self.assertIn('versions/v0.5/language-spec/index.md', checksums)
+            self.assertIn('versions/v0.5/language-spec/expressions.md', checksums)
 
     def test_dev_page_links_to_v05_use_absolute_url(self):
         with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:

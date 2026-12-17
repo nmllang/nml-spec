@@ -18,7 +18,11 @@ def run(*cmd, cwd=None):
 
 
 def check_freeze():
-    approved = {doc['path'] for doc in DOCUMENTS.values() if doc['status'] == 'stable' and doc['nml_version'] == '0.5'}
+    from migrate_spec import document_pages
+    approved = set()
+    for doc in DOCUMENTS.values():
+        if doc['status'] == 'stable' and doc['nml_version'] == '0.5':
+            approved.update(document_pages(doc))
     entries = list(pages(Path('.'), 'versions/v0.5'))
     if not approved or approved != {path.as_posix() for path, _ in entries}:
         raise ValueError('v0.5 freeze required for all documents')
@@ -45,24 +49,33 @@ def stage(preview):
             build_meta(Path.cwd(),BASE,out,'versions/v0.5')
             aliases = {}
             samples = {}
+            stubs = {}
+            legacy = {}
             with Path('redirects.csv').open(encoding='utf8') as f:
-                for row in csv.DictReader(f):
-                    url = row['new_url']
-                    if not url.startswith('/v0.5/'):
-                        continue
-                    page = out/url.strip('/')/'index.html'
-                    anchor = row['new_fragment']
-                    if anchor and f'id="{anchor}"' not in page.read_text('utf8'):
-                        raise ValueError(f'Missing anchor {anchor} on {url}')
+                rows = [row for row in csv.DictReader(f) if row['new_url'].startswith('/v0.5/')]
+            for row in rows:
+                url = row['new_url']
+                page = out/url.strip('/')/'index.html'
+                anchor = row['new_fragment']
+                if anchor and f'id="{anchor}"' not in page.read_text('utf8'):
+                    raise ValueError(f'Missing anchor {anchor} on {url}')
+                if row['old_fragment']:
                     aliases.setdefault(url,{})[row['old_fragment']] = anchor
-                    if anchor:
-                        group = samples.setdefault(url, [])
-                        if len(group)<3:
-                            group.append(['/'+row['old_file']+'/#'+row['old_fragment'],url,anchor])
-                    if not anchor:
-                        dest = out/row['old_file']/'index.html'
-                        dest.parent.mkdir(exist_ok=True)
-                        dest.write_text(f'<script>location.replace("{url}"+location.hash)</script><a href="{url}">NML</a>', 'utf8')
+                    legacy.setdefault(row['old_file'],{})[row['old_fragment']] = [url, anchor]
+                    group = samples.setdefault(url, [])
+                    if len(group)<3:
+                        group.append(['/'+row['old_file']+'/#'+row['old_fragment'],url,anchor])
+                else:
+                    stubs[row['old_file']] = url
+            for old_file, landing in stubs.items():
+                dest = out/old_file/'index.html'
+                dest.parent.mkdir(exist_ok=True)
+                stub = ('<script>const routes=' + json.dumps(legacy.get(old_file,{})) + ';' + '''
+const h=decodeURIComponent(location.hash.slice(1));
+const hit=routes[h];
+location.replace((hit?hit[0]:''' + json.dumps(landing) + ''')+'#'+encodeURIComponent(hit?hit[1]:h));
+</script><a href="''' + landing + '">NML</a>')
+                dest.write_text(stub, 'utf8')
             for url, lookup in aliases.items():
                 page = out/url.strip('/')/'index.html'
                 script = '<script>const anchors = '+json.dumps(lookup)+''';

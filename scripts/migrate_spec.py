@@ -85,9 +85,8 @@ def rewrite_links(body: str, current_rel: str) -> str:
         if file_part in MAPPING:
             rel = MAPPING[file_part]
             if rel.startswith("versions/v0.5/"):
-                tail = rel[len("versions/v0.5/"):]
                 if current_rel.startswith("docs/"):
-                    new = "https://spec.nml-lang.org/v0.5/" + tail.removesuffix(".md") + "/"
+                    new = "https://spec.nml-lang.org" + route(rel)
                 else:
                     new = posixpath.relpath(rel, start=posixpath.dirname(current_rel) or ".")
             elif rel.startswith("docs/"):
@@ -103,6 +102,7 @@ def rewrite_links(body: str, current_rel: str) -> str:
 def render(src, body):
     meta = DOCUMENTS[src].copy()
     rel = meta.pop('path')
+    meta.pop('pages', None)
     meta.update(canonical=route(rel), translation=False)
     header = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
     body = re.sub(r'\[([^\]]+)\]\(https://book\.nml-lang\.org/[^)]*\)', r'\1（筹备中）', body)
@@ -120,24 +120,36 @@ def render(src, body):
     return '---\n' + header + '---\n\n' + body.lstrip('\n')
 
 
+def document_pages(doc):
+    if isinstance(doc, str):
+        doc = DOCUMENTS[doc]
+    return doc.get('pages') or [doc['path']]
+
+
 def catalog(target):
     with (target / 'redirects.csv').open('w', encoding='utf8', newline='') as file:
         writer = csv.writer(file, lineterminator='\n')
         writer.writerow(['old_file','old_fragment','new_url','new_fragment'])
         for name, rel in MAPPING.items():
-            if not (target / rel).exists():
+            pages = [p for p in document_pages(name) if (target / p).exists()]
+            if not pages:
                 continue
+            # Only the document's landing page owns the file-level redirect, so
+            # multiple split pages do not compete for the same legacy filename.
             writer.writerow([name, '', route(rel), ''])
             seen = {}
-            for title, anchor in re.findall(r'^#{2,4} (.+?) \{#([^}]+)\}', (target / rel).read_text('utf8'), re.M):
-                original = next((t for t, value in ANCHORS.get(rel, {}).items() if value == anchor), title)
-                key = github_slug(original)
-                count = seen.get(key, 0)
-                seen[key] = count + 1
-                writer.writerow([name, key + (f'-{count}' if count else ''), route(rel), anchor])
+            for page in pages:
+                url = route(page)
+                for title, anchor in re.findall(r'^#{2,4} (.+?) \{#([^}]+)\}', (target / page).read_text('utf8'), re.M):
+                    original = next((t for t, value in ANCHORS.get(page, {}).items() if value == anchor), title)
+                    key = github_slug(original)
+                    count = seen.get(key, 0)
+                    seen[key] = count + 1
+                    writer.writerow([name, key + (f'-{count}' if count else ''), url, anchor])
+    checksummed = [p for name in MAPPING for p in document_pages(name) if (target / p).exists()]
     (target / 'SHA256SUMS.txt').write_text(''.join(
         f'{hashlib.sha256((target / rel).read_bytes()).hexdigest()}  {rel}\n'
-        for rel in MAPPING.values() if (target / rel).exists()), encoding='utf8', newline='\n')
+        for rel in checksummed), encoding='utf8', newline='\n')
 
 
 def migrate(source: Path, target: Path, *, partial=False):

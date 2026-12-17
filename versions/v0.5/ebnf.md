@@ -16,7 +16,7 @@ translation: false
 
 本文件是 NML v0.5-draft 的**唯一完整 EBNF 引用**。它把语言层与未来专用规范引入的语法扩展放在同一份文法里，避免语法分散在多份文档中时容易出现的"文档说它是 NML 资源、核心语法却无法识别"的不一致。
 
-- **语言层的语义约束、可省略公式、可写性规则**见 [NML 语言规范 v0.5-draft](language-spec.md)。
+- **语言层的语义约束、可省略公式、可写性规则**见 [NML 语言规范 v0.5-draft](language-spec/index.md)。
 
 本文档**只**给出表面语法。语义、约束、诊断全部以语言规范为准。
 
@@ -199,7 +199,7 @@ integ_over      = "integ" "(" ident ")" ;
 proj_stmt       = "proj" "(" ident "<-" ident ")" ;
 ```
 
-`sample_layer` 是**封闭三值表**，不接受用户自定义层名——尾部一旦允许 `| ident`，封闭表形同虚设。三值是否**都可用**由后端专用规范决定——核心语言不要求所有执行环境都提供三层存储，所选后端专用规范必须声明它支持的层集合以及省略 `layer` 时的默认值，见 [语言规范 §13.3](language-spec.md)。
+`sample_layer` 是**封闭三值表**，不接受用户自定义层名——尾部一旦允许 `| ident`，封闭表形同虚设。三值是否**都可用**由后端专用规范决定——核心语言不要求所有执行环境都提供三层存储，所选后端专用规范必须声明它支持的层集合以及省略 `layer` 时的默认值，见 [语言规范 §13.3](language-spec/domain.md)。
 
 ## 第 6 章 algorithm {#spec-第-6-章-algorithm}
 
@@ -331,7 +331,7 @@ external_call_stmt = external_call ;
 external_call_expr = external_call ;
 ```
 
-`bc` 的逐步本质边界读写必须走 `bc_target`，不能省略场选择器，也不能把分量列表推广为任意表达式；其位置、分量绑定和读写语义见 [语言规范 §15.4](language-spec.md)。
+`bc` 的逐步本质边界读写必须走 `bc_target`，不能省略场选择器，也不能把分量列表推广为任意表达式；其位置、分量绑定和读写语义见 [语言规范 §15.4](language-spec/domain.md)。
 
 ### 9.4 声明与赋值 {#spec-9-4-声明与赋值}
 
@@ -383,7 +383,7 @@ binary_op = "+" | "-" | "*" | "/" | "^" | "==" | "!=" | "<" | "< " | ">" | ">=" 
 
 **调用与索引的区分**：调用与索引在字面上分离——`call_expr` 使用圆括号，`index_expr` 使用方括号 `index_suffix`。圆括号索引（`call_or_index_expr`）已退役，旧写法触发 `E-INDEX-PAREN-RETIRED`。
 
-**微分糖衣**：`u/x` 在满足 [语言规范 §8.5](language-spec.md) 的条件时可解释为 `d(u, x)`；`u/x/y` 是非法的链式糖衣，发 `E-CHAIN-DERIV`。
+**微分糖衣**：`u/x` 在满足 [语言规范 §8.5](language-spec/expressions.md) 的条件时可解释为 `d(u, x)`；`u/x/y` 是非法的链式糖衣，发 `E-CHAIN-DERIV`。
 
 ### 10.1 内建标准函数 {#spec-10-1-内建标准函数}
 
@@ -395,9 +395,9 @@ builtin_call = ( "sqrt" | "abs" | "exp" | "log" | "sin" | "cos" | "tan"
                "(" [ arg_list ] ")" ;
 ```
 
-`builtin_call` 是 `call_expr` 的特殊形式；签名检查按 [语言规范 §8.7](language-spec.md) 执行。
+`builtin_call` 是 `call_expr` 的特殊形式；签名检查按 [语言规范 §8.7](language-spec/expressions.md) 执行。
 
-> **关于 `frac`：** 它**不在** `builtin_call` 产生式中。`frac(a, b)` 是除法运算符的显式无歧义前缀写法（[语言规范 §8.5.2](language-spec.md)），由 parser 在 `call_expr` / `builtin_call` 之前特判，**不**进函数解析。详见语言规范 §8.5 的"调用形语法的三个范畴"分层。EBNF 中它由 `frac_call` 单列产生式表达：
+> **关于 `frac`：** 它**不在** `builtin_call` 产生式中。`frac(a, b)` 是除法运算符的显式无歧义前缀写法（[语言规范 §8.5.2](language-spec/expressions.md)），由 parser 在 `call_expr` / `builtin_call` 之前特判，**不**进函数解析。详见语言规范 §8.5 的"调用形语法的三个范畴"分层。EBNF 中它由 `frac_call` 单列产生式表达：
 >
 > ```ebnf
 > frac_call = "frac" "(" expr "," expr ")" ;
@@ -418,7 +418,7 @@ literal    = real | integer | string_lit | bool_lit ;
 bool_lit   = "true" | "false" ;
 ```
 
-字面量、词法规则与类型推断边界见 [语言规范 §3.4](language-spec.md)、§5。
+字面量、词法规则与类型推断边界见 [语言规范 §3.4](language-spec/lexical.md)、§5。
 
 ## 第 12 章 通用记号 {#spec-第-12-章-通用记号}
 
@@ -527,7 +527,7 @@ nl = /(\r?\n)+/ ;
 
 | 本文件章节 | 来源 |
 |---|---|
-| §3-§14（程序、顶层资源、model/formula/algorithm/workflow/function、语句、表达式、类型、记号、I/O、词法）| [语言规范 §3-§15](language-spec.md) |
+| §3-§14（程序、顶层资源、model/formula/algorithm/workflow/function、语句、表达式、类型、记号、I/O、词法）| [语言规范 §3-§15](language-spec/lexical.md) |
 | 附录 B 完整文法 | 无外部来源：本文件 §2-§14 产生式的机械汇总 |
 
 ## 附录 B 完整文法 {#spec-附录-b-完整文法}

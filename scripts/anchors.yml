@@ -14,7 +14,7 @@ versions/v0.5/index.md:
   4.3 兼容与退役节奏: spec-5-3-兼容与退役节奏
   5. 版本策略（不变）: spec-6-版本策略-不变
   6. 编写原则: spec-7-编写原则
-versions/v0.5/language-spec.md:
+versions/v0.5/language-spec/index.md:
   前言: spec-前言
   读者与角色: spec-读者与角色
   目录: spec-目录
@@ -28,6 +28,7 @@ versions/v0.5/language-spec.md:
   2.2　术语: spec-2-2-术语
   2.3　语法记法: spec-2-3-语法记法
   2.4　诊断码命名约定: spec-2-4-诊断码命名约定
+versions/v0.5/language-spec/lexical.md:
   第 3 章　源文本与记号: spec-第-3-章-源文本与记号
   3.1　源文本与编码: spec-3-1-源文本与编码
   3.2　注释: spec-3-2-注释
@@ -55,6 +56,7 @@ versions/v0.5/language-spec.md:
   6.2　作用域与可见性: spec-6-2-作用域与可见性
   6.3　名字绑定与角色: spec-6-3-名字绑定与角色
   6.4　可写性: spec-6-4-可写性
+versions/v0.5/language-spec/expressions.md:
   第 7 章　名字解析: spec-第-7-章-名字解析
   7.1　限定名: spec-7-1-限定名
   7.2　资源搜索链: spec-7-2-资源搜索链
@@ -83,6 +85,7 @@ versions/v0.5/language-spec.md:
   10.1　编译单元与顶层结构: spec-10-1-编译单元与顶层结构
   10.2　装配顺序与求值时机: spec-10-2-装配顺序与求值时机
   10.3　状态的生命周期: spec-10-3-状态的生命周期
+versions/v0.5/language-spec/resources.md:
   第 11 章　资源声明: spec-第-11-章-资源声明
   11.1　资源的通用结构: spec-11-1-资源的通用结构
   11.2　`model`: spec-11-2-model
@@ -99,6 +102,7 @@ versions/v0.5/language-spec.md:
   第 12 章　专用规范扩展点: spec-第-12-章-专用规范扩展点
   12.1　扩展机制: spec-12-1-扩展机制
   12.2　扩展资源的声明与引用: spec-12-2-扩展资源的声明与引用
+versions/v0.5/language-spec/domain.md:
   第 13 章　数据来源: spec-第-13-章-数据来源
   13.1　`material` 与 `parameter`: spec-13-1-material-与-parameter
   13.2　`coordinate`: spec-13-2-coordinate
@@ -117,6 +121,7 @@ versions/v0.5/language-spec.md:
   15.2　域清单与读写: spec-15-2-域清单与读写
   15.3　材料历史通道 `mhs`: spec-15-3-材料历史通道-mhs
   15.4　逐步本质边界通道 `bc`: spec-15-4-逐步本质边界通道-bc
+versions/v0.5/language-spec/appendices.md:
   附录 A　弃用与兼容写法对照表: spec-附录-a-弃用与兼容写法对照表
   附录 B　完整 EBNF 入口: spec-附录-b-完整-ebnf-入口
 versions/v0.5/ebnf.md:

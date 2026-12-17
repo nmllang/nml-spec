@@ -19,7 +19,13 @@ extra:
 copyright: NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
 nav:
   - 首页: index.md
-  - 语言规范: language-spec.md
+  - 语言规范:
+      - 总览: language-spec/index.md
+      - 词法、标识符、类型与声明: language-spec/lexical.md
+      - 名字解析、表达式、语句与执行模型: language-spec/expressions.md
+      - 资源声明与扩展点: language-spec/resources.md
+      - 数据来源、计算场与逻辑域: language-spec/domain.md
+      - 附录: language-spec/appendices.md
   - EBNF: ebnf.md
   - 标准库: reference/standard-library.md
   - 预处理格式: reference/preprocess-file-format.md

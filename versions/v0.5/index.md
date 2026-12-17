@@ -25,7 +25,7 @@ translation: false
 | # | 文档 | 作用 | 层 |
 |---|---|---|---|
 | **主规范** | | | |
-| 1 | [NML 语言规范 v0.5-draft](language-spec.md) | 语言的规范性定义：前言、词法、基本概念、类型、声明、表达式、语句、资源（model/formula/algorithm/workflow/function）、资源解析、诊断、版本与兼容。**只规定与目标语言、后端、离散方法无关的 NML 语义。** | 语言层 |
+| 1 | [NML 语言规范 v0.5-draft](language-spec/index.md) | 语言的规范性定义：前言、词法、基本概念、类型、声明、表达式、语句、资源（model/formula/algorithm/workflow/function）、资源解析、诊断、版本与兼容。**只规定与目标语言、后端、离散方法无关的 NML 语义。** | 语言层 |
 | 2 | [NML EBNF 规范 v0.5-draft](ebnf.md) | **全部产生式的唯一来源**：核心语言的全部产生式。规范正文不再重复列出文法。附录 B 把全部产生式机械汇总到一处，供一次性检索与复制。 | 语言层 |
 | **说明性文档** | | | |
 | 3 | NML 编程指南 v0.5-draft（筹备中） | 问题驱动的教学文档：每章从物理问题与控制方程出发写弱形式，再落到 NML。示例全部逐字取自真实语料，以 `models/` 的 23 个完整 `model` 为总源头。 | 语言层（说明性） |
@@ -413,9 +413,9 @@ NML 1.0 之前的兼容策略按以下三层叠加（这是**文档集层面**�
 
 | 层 | 规则出处 | 当前状态 |
 |---|---|---|
-| **关键字别名层** | [语言规范 §4.3](language-spec.md) | 全称与四字符缩写长期并存；[§4.4](language-spec.md) 的 `disp`、`integ` 保留为同义别名 |
-| **符号差异容忍层** | [语言规范 §14.2](language-spec.md) | v0.4.x 不带 `#` 的端口写法**不**保留——`#` 是 v0.5 起的硬约束 |
-| **重大变更退役层** | [语言规范 §8.6](language-spec.md) / [§15.3](language-spec.md) / [§4.4](language-spec.md) | 圆括号索引写法、`matstate` 关键字等不设迁移期，加载即识别为非法写法 |
+| **关键字别名层** | [语言规范 §4.3](language-spec/lexical.md) | 全称与四字符缩写长期并存；[§4.4](language-spec/lexical.md) 的 `disp`、`integ` 保留为同义别名 |
+| **符号差异容忍层** | [语言规范 §14.2](language-spec/domain.md) | v0.4.x 不带 `#` 的端口写法**不**保留——`#` 是 v0.5 起的硬约束 |
+| **重大变更退役层** | [语言规范 §8.6](language-spec/expressions.md) / [§15.3](language-spec/domain.md) / [§4.4](language-spec/lexical.md) | 圆括号索引写法、`matstate` 关键字等不设迁移期，加载即识别为非法写法 |
 
 manifest 必须记录实际生效的兼容层与所用的别名 / 退役兼容代码。已采用的兼容代码在 1.0 后应转为硬错误。
 

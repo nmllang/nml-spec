@@ -6,7 +6,14 @@ README.md:
   nml_version: '0.5'
   updated: '2026-09-14'
 nml-language-spec-v0.5-draft.md:
-  path: versions/v0.5/language-spec.md
+  path: versions/v0.5/language-spec/index.md
+  pages:
+    - versions/v0.5/language-spec/index.md
+    - versions/v0.5/language-spec/lexical.md
+    - versions/v0.5/language-spec/expressions.md
+    - versions/v0.5/language-spec/resources.md
+    - versions/v0.5/language-spec/domain.md
+    - versions/v0.5/language-spec/appendices.md
   id: v0.5-language-spec
   title: NML语言规范
   status: draft

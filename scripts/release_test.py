@@ -19,6 +19,21 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'freeze required'):
                 stage_release.check_freeze()
 
+    def test_freeze_expands_split_pages(self):
+        from unittest.mock import patch
+        import stage_release
+        meta = {'status': 'stable', 'nml_version': '0.5'}
+        docs = {'spec': {'status': 'stable', 'nml_version': '0.5',
+                         'path': 'versions/v0.5/language-spec/index.md',
+                         'pages': ['versions/v0.5/language-spec/index.md',
+                                   'versions/v0.5/language-spec/lexical.md']}}
+        from pathlib import Path
+        with patch.object(stage_release, 'DOCUMENTS', docs), \
+             patch.object(stage_release, 'pages', lambda *a, **k: [
+                 (Path('versions/v0.5/language-spec/index.md'), meta),
+                 (Path('versions/v0.5/language-spec/lexical.md'), meta)]):
+            stage_release.check_freeze()
+
     def test_catalog(self):
         import csv, hashlib
         for line in Path('SHA256SUMS.txt').read_text('utf8').splitlines():
