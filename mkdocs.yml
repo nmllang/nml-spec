@@ -1,5 +1,5 @@
 INHERIT: site-kit/mkdocs/base.yml
-site_name: NML Specification (dev)
+site_name: NML 规范 dev
 site_url: https://spec.nml-lang.org/dev/
 docs_dir: docs
 site_dir: site-dev
@@ -8,9 +8,13 @@ hooks:
 theme:
   name: material
   language: zh
-  custom_dir: overrides
+  custom_dir: site-kit/mkdocs/overrides
   font: false
   features: [navigation.top, search.highlight]
+extra:
+  scope: 规范 dev
+  portal_url: https://nml-lang.org/
+copyright: NML 规范 dev · <a href="https://nml-lang.org/">nml-lang.org</a>
 nav:
   - 首页: index.md
   - v0.6 概念: changes/v0.6-concept.md
