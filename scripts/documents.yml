@@ -19,13 +19,6 @@ nml-ebnf-v0.5-draft.md:
   status: draft
   nml_version: '0.5'
   updated: '2026-09-14'
-nml-implementation-profile-v0.5-draft.md:
-  path: versions/v0.5/implementation-profile.md
-  id: v0.5-implementation-profile
-  title: 实现契约与后端规范
-  status: draft
-  nml_version: '0.5'
-  updated: '2026-09-17'
 nml-standard-library-reference-v0.5-draft.md:
   path: versions/v0.5/reference/standard-library.md
   id: v0.5-reference-standard-library
@@ -47,20 +40,6 @@ nml-terminology-v0.5-draft.md:
   status: draft
   nml_version: '0.5'
   updated: '2026-09-15'
-nml-change-log-v0.5-draft.md:
-  path: versions/v0.5/changes/change-log.md
-  id: v0.5-changes-change-log
-  title: 变更记录
-  status: draft
-  nml_version: '0.5'
-  updated: '2026-12-13'
-nml-language-change-v0.5-draft.md:
-  path: versions/v0.5/changes/v0.5.md
-  id: v0.5-changes-v0.5
-  title: v0.5语言修订草案
-  status: draft
-  nml_version: '0.5'
-  updated: '2026-12-13'
 nml-language-change-v0.6-concept-draft.md:
   path: docs/changes/v0.6-concept.md
   id: changes-v0.6-concept

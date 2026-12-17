@@ -46,24 +46,24 @@ class MigrateSpecTest(unittest.TestCase):
     def test_rewrites_links_from_subdirectory(self):
         with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
             source = Path(src)
-            (source / "nml-change-log-v0.5-draft.md").write_text(
-                "# 变更记录\n\n[spec](nml-language-spec-v0.5-draft.md)\n", encoding="utf-8"
+            (source / "nml-standard-library-reference-v0.5-draft.md").write_text(
+                "# 标准库参考\n\n[spec](nml-language-spec-v0.5-draft.md)\n", encoding="utf-8"
             )
             target = Path(dst)
             migrate(source, target, partial=True)
-            text = (target / "versions" / "v0.5" / "changes" / "change-log.md").read_text(encoding="utf-8")
+            text = (target / "versions" / "v0.5" / "reference" / "standard-library.md").read_text(encoding="utf-8")
             self.assertIn("](../language-spec.md)", text)
 
     def test_rewrites_in_page_anchors(self):
         with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
             source = Path(src)
-            (source / "nml-implementation-profile-v0.5-draft.md").write_text(
-                "# 实现契约\n\n[§4](#4-缺失资源硬错误) [bad](#no-such-section)\n\n## 4. 缺失资源硬错误\n",
+            (source / "nml-ebnf-v0.5-draft.md").write_text(
+                "# 词法与语法\n\n[§4](#4-缺失资源硬错误) [bad](#no-such-section)\n\n## 4. 缺失资源硬错误\n",
                 encoding="utf-8",
             )
             target = Path(dst)
             migrate(source, target, partial=True)
-            text = (target / "versions" / "v0.5" / "implementation-profile.md").read_text(encoding="utf-8")
+            text = (target / "versions" / "v0.5" / "ebnf.md").read_text(encoding="utf-8")
             self.assertIn("](#spec-4-缺失资源硬错误)", text)
             self.assertIn("](#)", text)
             self.assertNotIn("](#4-缺失资源硬错误)", text)

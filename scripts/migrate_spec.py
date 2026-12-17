@@ -107,7 +107,7 @@ def render(src, body):
     header = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
     body = re.sub(r'\[([^\]]+)\]\(https://book\.nml-lang\.org/[^)]*\)', r'\1（筹备中）', body)
     body = body.replace('\x08eta', r'\beta')
-    body = body.replace('**九份文档与一份索引**（本文件）', '**八份已收录文档与一份索引**（另有两份指南筹备中）')
+    body = body.replace('**九份文档与一份索引**（本文件）', '**六份已收录文档与一份索引**（另有两份指南筹备中）')
     def clean(match):
         name = match[1]
         if name in DOCUMENTS and name != 'README.md':

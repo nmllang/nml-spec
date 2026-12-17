@@ -27,4 +27,4 @@ class ReleaseTest(unittest.TestCase):
         with Path('redirects.csv').open(encoding='utf8') as file:
             rows = list(csv.DictReader(file))
         self.assertEqual(len({(r['old_file'],r['old_fragment']) for r in rows}),len(rows))
-        self.assertGreaterEqual(sum(bool(r['new_fragment']) and r['new_url'].startswith('/v0.5/') for r in rows),350)
+        self.assertGreaterEqual(sum(bool(r['new_fragment']) and r['new_url'].startswith('/v0.5/') for r in rows),180)
