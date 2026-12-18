@@ -1,59 +1,39 @@
 # nml-spec
 
-NML 规范的独立仓库，收录 v0.5 规范草案与 v0.6 概念工作稿。
+NML（Numerical PDE Modeling Language，数值 PDE 建模语言）是一门面向偏微分方程数值求解的建模语言。它让研究者用材料属性、方程和求解步骤描述物理问题，把数学模型与特定后端生成的代码分开，使读者可以直接核对数学含义。本仓库收录 NML 语言规范：v0.5 规范草案与 v0.6 概念工作稿。
 
-- `versions/v0.5/`：尚未冻结的 v0.5 规范站点源码，构建到 `https://spec.nml-lang.org/v0.5/`。
-- `docs/`：开发版站点源码，目标地址 `https://spec.nml-lang.org/dev/`，仅收录工作稿与概念变更；CI 只做 `mkdocs build --strict -f mkdocs.yml` 校验，暂不发布。
+## NML 解决什么问题
+
+偏微分方程的求解路径通常是：从几何、材料、载荷和边界条件写出数学模型，再由数值求解器把它转换为离散空间和代数系统。这条路径上，数学形式、计算资源、数值算法和执行流程往往分散在不同程序与文档里，难以互相核对。
+
+NML 为这条路径提供一套统一的建模语言，让四类内容可以在同一份源程序中表达：
+
+- `formula`：域公式，描述弱形式与材料、参数；
+- `model`：模型，组织未知量、系数与对应关系；
+- `algorithm`：算法，描述单元核、积分与求解流程；
+- `workflow`：工作流，组织完整执行步骤。
+
+语言规范只规定与目标语言、后端和离散方法无关的 NML 语义；具体后端的代码生成与工具链行为由其他项目负责。
+
+## NML 与 NForge
+
+NML 是一门开放的语言规范，本仓库只收录规范文档，不提供实现或软件产品。NForge 是遵循 NML 规范的产品：一个面向专业物理计算的软件生成平台，由三个发行组件构成。
+
+- **NForge Core**：实现 NML 的校验与构建，把 NML 项目转换为求解器代码。
+- **NForge Studio**：桌面建模环境，用于编写和管理 NML 模型，并调用 Core 完成生成。
+- **NForge Cloud**：账号服务与产品分发入口，提供注册和下载 Studio 的渠道。
+
+规范与实现分离：NML 定义语言语义，NForge 是在该语义上构建的产品。本仓库规范面向所有 NML 实现者，不绑定于任何特定产品；文中涉及工具链的描述只说明分工边界，不构成对 NForge 功能的规范性定义。需要上手建模时，请到 [NForge Cloud](https://nforge.cn/) 获取 Studio。
+
+## 本仓库内容
+
+- `versions/v0.5/`：v0.5 规范站点源码，发布到 `https://spec.nml-lang.org/v0.5/`。这是已收录的规范文档集：主规范（语言规范、EBNF）、说明性文档（标准库参考）、数据格式（前处理数据文件格式）以及术语规范。
+- `docs/`：开发版站点源码，面向 v0.6 概念工作稿，目标地址 `https://spec.nml-lang.org/dev/`；当前只做构建校验，不发布。
 - `scripts/migrate_spec.py`：从旧版规范文档生成带 frontmatter 与标题锚点的站点页面，并产出 `redirects.csv`、`SHA256SUMS.txt`。
 
-## 同步 site-kit
+## 从哪里开始读
 
-共享站点工具包 `nml-site-kit/` 是与本仓库同级的独立仓库，以复制方式引入（不使用 symlink/junction）。在仓库根目录执行：
-
-```bash
-python ../nml-site-kit/scripts/sync-site-kit.py
-```
-
-脚本把工具包复制到 `site-kit/`，并写入 `SOURCE_SHA` 记录来源提交号。`site-kit/` 已列入 `.gitignore`，不入库。
-
-## 构建与校验
-
-先在仓库根目录安装依赖（本仓库通过 `-r site-kit/requirements.lock` 继承工具包依赖）：
-
-```bash
-pip install -r requirements.txt
-```
-
-复制静态资源到两个站点的文档目录，再做严格构建：
-
-```bash
-cp -r site-kit/assets docs/assets
-cp -r site-kit/assets versions/v0.5/assets
-mkdocs build --strict -f mkdocs-v0.5.yml
-mkdocs build --strict -f mkdocs.yml
-```
-
-站点门禁还包含 `node site-kit/scripts/check-site.mjs .`（链接、镜像与遗留路径检查）和 `python site-kit/scripts/build-site-meta.py . --base-url https://spec.nml-lang.org`（sitemap / 搜索索引）。`qa_math.py` 不参与规范站门禁。
-
-## 迁移脚本测试
-
-```bash
-python -m unittest discover -s scripts -p "*_test.py" -v
-```
-
-从旧规范目录重新生成站点页面：
-
-```bash
-python scripts/migrate_spec.py <旧规范目录> <空的临时目录>
-```
-
-## 发布前检查
-
-`site-kit.lock` 必须指向已验证的工具包提交。本地跨仓联调时允许 `python ../nml-site-kit/scripts/sync-site-kit.py --local`。在同步后进入 `site-kit` 执行 `npm ci` 和 `npx playwright install chromium`，再回到本站根目录运行以下命令。
-
-```sh
-node site-kit/tests/rendered.spec.mjs site-dev
-python scripts/stage_release.py --preview
-```
-
-在临时新克隆中演练，命令会创建本地 nml-candidate 分支。仅已冻结的 v0.5 标签可进入正式部署。预览配置使用版本路径，mike 使用 mkdocs-release.yml 并追加版本。SHA256SUMS.txt 记录目标文件字节，源稿只读。旧仓 URL 需在 P6 添加迁移说明。
+- 要查某条规则怎么写：从 [v0.5 语言规范](https://spec.nml-lang.org/v0.5/language-spec/) 的"范围与符合性"和"词法"开始，语法以 [EBNF 规范](https://spec.nml-lang.org/v0.5/ebnf/) 为唯一来源。
+- 要系统学习语言与求解：阅读[《NML 理论与实践》教程](https://book.nml-lang.org/)。
+- 要理解术语口径：以 [NML 术语与用语规范](https://spec.nml-lang.org/v0.5/terminology/) 为准。
+- 要搭建环境、构建或校验站点：见 [DEVELOPMENT.md](DEVELOPMENT.md)。
