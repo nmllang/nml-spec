@@ -1,39 +1,41 @@
 # nml-spec
 
-NML（Numerical PDE Modeling Language，数值 PDE 建模语言）是一门面向偏微分方程数值求解的建模语言。它让研究者用材料属性、方程和求解步骤描述物理问题，把数学模型与特定后端生成的代码分开，使读者可以直接核对数学含义。本仓库收录 NML 语言规范：v0.5 规范草案与 v0.6 概念工作稿。
+[简体中文](README.zh-CN.md) | English
 
-## NML 解决什么问题
+NML (Numerical PDE Modeling Language) is a modeling language for the numerical solution of partial differential equations. It lets researchers describe physical problems in terms of material properties, equations, and solution steps, keeping the mathematical model separate from code generated for a specific backend so that readers can verify the mathematical meaning directly. This repository contains the NML language specification: the v0.5 draft specification and the v0.6 concept working draft.
 
-偏微分方程的求解路径通常是：从几何、材料、载荷和边界条件写出数学模型，再由数值求解器把它转换为离散空间和代数系统。这条路径上，数学形式、计算资源、数值算法和执行流程往往分散在不同程序与文档里，难以互相核对。
+## What problem does NML solve?
 
-NML 为这条路径提供一套统一的建模语言，让四类内容可以在同一份源程序中表达：
+Solving a partial differential equation usually follows this path: write down a mathematical model from the geometry, materials, loads, and boundary conditions, then have a numerical solver translate it into a discrete space and an algebraic system. Along this path, the mathematical formulation, computational resources, numerical algorithms, and execution flow are often scattered across different programs and documents, making them hard to cross-check.
 
-- `formula`：域公式，描述弱形式与材料、参数；
-- `model`：模型，组织未知量、系数与对应关系；
-- `algorithm`：算法，描述单元核、积分与求解流程；
-- `workflow`：工作流，组织完整执行步骤。
+NML provides a unified modeling language for this path, allowing four kinds of content to be expressed in a single source program:
 
-语言规范只规定与目标语言、后端和离散方法无关的 NML 语义；具体后端的代码生成与工具链行为由其他项目负责。
+- `formula`: domain formulas describing weak-form contributions together with materials and parameters;
+- `model`: model definitions organizing unknowns, coefficients, and their correspondence;
+- `algorithm`: algorithms describing element kernels, integration, and solution procedures;
+- `workflow`: workflows organizing the complete sequence of execution steps.
 
-## NML 与 NForge
+The language specification defines only NML semantics that are independent of the target language, backend, and discretization method; backend-specific code generation and toolchain behavior are handled by other projects.
 
-NML 是一门开放的语言规范，本仓库只收录规范文档，不提供实现或软件产品。NForge 是遵循 NML 规范的产品：一个面向专业物理计算的软件生成平台，由三个发行组件构成。
+## NML and NForge
 
-- **NForge Core**：实现 NML 的校验与构建，把 NML 项目转换为求解器代码。
-- **NForge Studio**：桌面建模环境，用于编写和管理 NML 模型，并调用 Core 完成生成。
-- **NForge Cloud**：账号服务与产品分发入口，提供注册和下载 Studio 的渠道。
+NML is an open language specification. This repository contains specification documents only—no implementation or software product. NForge is a product conforming to the NML specification: a software generation platform for professional physics computing, released in three components.
 
-规范与实现分离：NML 定义语言语义，NForge 是在该语义上构建的产品。本仓库规范面向所有 NML 实现者，不绑定于任何特定产品；文中涉及工具链的描述只说明分工边界，不构成对 NForge 功能的规范性定义。需要上手建模时，请到 [NForge Cloud](https://nforge.cn/) 获取 Studio。
+- **NForge Core**: implements NML validation and builds, translating NML projects into solver code.
+- **NForge Studio**: a desktop modeling environment for writing and managing NML models, invoking Core for code generation.
+- **NForge Cloud**: account services and product distribution, providing registration and downloads for Studio.
 
-## 本仓库内容
+Specification and implementation are separate: NML defines the language semantics, and NForge is a product built on those semantics. The specification in this repository is intended for all NML implementers and is not bound to any specific product; references to toolchains in the text only delineate responsibilities and do not constitute a normative definition of NForge features. To get started with modeling, download Studio from [NForge Cloud](https://nforge.cn/).
 
-- `versions/v0.5/`：v0.5 规范站点源码，发布到 `https://spec.nml-lang.org/v0.5/`。这是已收录的规范文档集：主规范（语言规范、EBNF）、说明性文档（标准库参考）、数据格式（前处理数据文件格式）以及术语规范。
-- `docs/`：开发版站点源码，面向 v0.6 概念工作稿，目标地址 `https://spec.nml-lang.org/dev/`；当前只做构建校验，不发布。
-- `scripts/migrate_spec.py`：从旧版规范文档生成带 frontmatter 与标题锚点的站点页面，并产出 `redirects.csv`、`SHA256SUMS.txt`。
+## Repository contents
 
-## 从哪里开始读
+- `versions/v0.5/`: source of the v0.5 specification site, published at `https://spec.nml-lang.org/v0.5/`. This is the collected specification document set: the main specification (language specification and EBNF), explanatory documents (standard library reference), data format (preprocessing data file format), and terminology specification.
+- `docs/`: source of the development site for the v0.6 concept working draft, targeting `https://spec.nml-lang.org/dev/`; currently build-validated only, not published.
+- `scripts/migrate_spec.py`: generates site pages with frontmatter and heading anchors from the legacy specification documents, and produces `redirects.csv` and `SHA256SUMS.txt`.
 
-- 要查某条规则怎么写：从 [v0.5 语言规范](https://spec.nml-lang.org/v0.5/language-spec/) 的"范围与符合性"和"词法"开始，语法以 [EBNF 规范](https://spec.nml-lang.org/v0.5/ebnf/) 为唯一来源。
-- 要系统学习语言与求解：阅读[《NML 理论与实践》教程](https://book.nml-lang.org/)。
-- 要理解术语口径：以 [NML 术语与用语规范](https://spec.nml-lang.org/v0.5/terminology/) 为准。
-- 要搭建环境、构建或校验站点：见 [DEVELOPMENT.md](DEVELOPMENT.md)。
+## Where to start reading
+
+- To check how a rule is written: start with "Scope and Conformance" and "Lexical" in the [v0.5 language specification](https://spec.nml-lang.org/v0.5/language-spec/); the [EBNF specification](https://spec.nml-lang.org/v0.5/ebnf/) is the sole source of the grammar.
+- To learn the language and solution methods systematically: read the [NML Theory and Practice tutorial](https://book.nml-lang.org/).
+- For terminology: refer to the [NML Terminology and Usage Specification](https://spec.nml-lang.org/v0.5/terminology/).
+- To set up the environment, build, or validate the site: see [DEVELOPMENT.md](DEVELOPMENT.md).
