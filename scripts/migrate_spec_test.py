@@ -39,7 +39,7 @@ class MigrateSpecTest(unittest.TestCase):
             migrate(source, target, partial=True)
             text = (target / "versions" / "v0.5" / "language-spec" / "index.md").read_text(encoding="utf-8")
             self.assertIn("](../ebnf.md)", text)
-            self.assertIn("guide（筹备中）", text)
+            self.assertIn("](../programming-guide.md)", text)
             self.assertNotIn("nml-ebnf-v0.5-draft.md", text)
             self.assertNotIn("old-anchor", text)
 

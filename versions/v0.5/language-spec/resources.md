@@ -340,6 +340,147 @@ end
 ```
 
 `start(#a)` 用于初始化场运行状态。`solve(#a, ...)` 用于执行一次求解或更新。第一个位置参数必须是场符号。
+两个原语的完整语义见 §11.5.1–§11.5.5。
+
+#### 11.5.1 调度原语的共同约束 {#spec-11-5-1-调度原语的共同约束}
+
+`start` 与 `solve` 是 **workflow 层的调度原语**，只出现在 `workflow` 资源体与 `model` 内嵌的 `workflow` 块中（[§9.2](expressions.md#spec-9-2-位置-语句类型允许表)）。`formula` 体内不得出现调度调用；`algorithm` 体同样不得调用调度原语——算法描述的是计算场局部的装配与解更新，调度在算法层是禁区（[§11.4](#spec-11-4-algorithm)）。`function` 体的文法不含这两个原语。
+
+两个原语共用同一条调用形状：
+
+```ebnf
+start_stmt = "start" "(" field_name [ "," named_arg_list ] ")" ;
+solve_stmt = "solve" "(" field_name [ "," named_arg_list ] ")" ;
+```
+
+- **位置实参恰好一个**：第一个位置实参必须是计算场引用 `#name`，它是被调度的**目标场**。其余位置实参不被消费，不得书写。
+- **目标场必须是本 workflow 的场形参**：在顶层 `workflow` 资源中，实参由调用点按形参位置绑定（§14.3），因此目标场只能引用本 workflow 的场形参；引用形参之外的场不合法。
+- **具名实参的键集合由 [§11.5.2](#spec-11-5-2-start-建立计算场的运行状态) / [§11.5.3](#spec-11-5-3-solve-执行一次求解或更新) 规定**，文法（[EBNF 第 7 章](../ebnf.md)）只约束形状，不约束键集合。键名按规范小写书写。
+- **解析期不校验具名键**：未知键、重复键与键值形态都在下译期判定。
+
+#### 11.5.2 `start`：建立计算场的运行状态 {#spec-11-5-2-start-建立计算场的运行状态}
+
+```nml
+// workflow exp — legacy: maclib #exp
+// 显式求解: STARTexp a / SOLVexp a %1
+// legacy a 是目标场, %1 是依赖源场.
+workflow exp(#target, #dep)
+  start(#target, method = exp)
+  solve(#target, method = exp, dep = #dep)
+end
+```
+
+（`D:\fel\workflow\exp.nml`，逐字引用。）
+
+`start(#f)` 把计算场 `#f` 的**运行状态**建立起来：自由度与编号、单元表、装配所需的矩阵与右端缓冲，以及该场的初始条件层。它只发起"把这个场初始化到初始状态"这个动作。
+
+- **`start` 只接受一个具名键 `method`**（语义见 [§11.5.3](#spec-11-5-3-solve-执行一次求解或更新) 第 1 条），其余具名键不得书写。
+- **初值不是 `start` 的参数**：初始条件层由该场所挂 `algorithm` 顶层的 `initial(...)` 声明（其变量个数即初始条件层数），实际初值来自项目输入。
+- **`start` 不是 `solve` 的前置条件**：没有可建立的初始状态的场（应力恢复、显式推进的依赖场等派生场）可以只 `solve` 不 `start`，见 [§11.5.4](#spec-11-5-4-段归属-书写顺序与重复)。
+
+#### 11.5.3 `solve`：执行一次求解或更新 {#spec-11-5-3-solve-执行一次求解或更新}
+
+```nml
+// workflow implm — legacy: maclib #implm
+// 隐式 Lagrange 乘子: 显式 LM 更新 a, 时间推进, 隐式解 b (依赖 a)
+// explm 算法文件待创建(不在 M0a 范围)
+workflow implm(#a, #b)
+  runtime(time, dt)
+  start(#a, method = explm)
+  solve(#a, method = explm)
+  time = time + dt
+  solve(#b, dep = #a)
+end
+```
+
+（`D:\fel\workflow\implm.nml`，逐字引用；最后一条 `solve` 省略 `method`，且 `#b` 只有 `solve` 没有 `start`。）
+
+`solve(#f, ...)` 对计算场 `#f` 执行**一次**求解或更新。一次调用的语义步骤是：
+
+1. 读取依赖场与本场当前状态；
+2. 重算该场 `algorithm` 的 `precompute` 块（重算周期是每次 `solve(#f)` 调用，[§11.4](#spec-11-4-algorithm)）；
+3. 形成并求解离散方程（公式贡献按 [§10.2](expressions.md#spec-10-2-装配顺序与求值时机) 装配）；
+4. 由 `algorithm` 的 `solution` 段更新状态。
+
+具名键：
+
+| 键 | 值 | 含义 |
+|---|---|---|
+| `method` | 裸标识符 | 本次调用选用的调度命令 |
+| `dep` | 场引用 | 本次调用的第一个依赖源场 |
+| `dep2` | 场引用 | 本次调用的第二个依赖源场，只在该 `method` 需要两个依赖实参时合法 |
+| 其余 | 整数字面量 | 由后端命令目录为该 `method` 声明的具名整数实参 |
+
+1. **`method`**：选择本次调用使用的**调度命令**，取值域由后端专用规范规定；省略时取该调用形态的默认条目。`method` **不改变**计算场在 `model` 中绑定的算法——场头算法仍决定该场的装配与核生成，`method` 只决定这一次调度用哪条命令。两者不同名是合法的（`D:\fel\models\cgm.nml` 的 `#a nell` 配 `method = cgm`），实现不得据此推断端口绑定或依赖关系。`method` 的值必须是裸标识符，写成字符串字面量或其它表达式形式不合法。
+
+   取值规则：
+
+   - **取值域不在语言层枚举**：合法取值是后端命令目录中该调用形态（`start` 或 `solve`）登记的条目名，由后端专用规范列出。未登记的组合是硬错误。
+   - **省略 `method` 是取默认条目的唯一写法**：`default` 是保留字，`method = default` 在解析期即被拒绝；要显式写出只能依靠取值的大小写折叠（见下条），新代码一律省略。
+   - **取值按大小写折叠匹配**：`method = STR` 与 `method = str` 命中同一条目；**具名键名本身必须小写**，`Method = str` 不被识别为 `method`（见 [§11.5.5](#spec-11-5-5-诊断) 的静默降级说明）。
+   - **条目状态影响可运行性**：目录条目区分已落地与占位两类，占位条目能通过下译但只生成占位产物、运行期才报错。语言层不规定状态语义，由后端专用规范声明。
+2. **`dep` / `dep2`**：显式声明本次调用的依赖源场。`dep` 必须与 `model` 中该场的端口 / 状态绑定一致（例如 `#b exp(#state = #a)` 对应 `solve(#b, method = exp, dep = #a)`）。未知键、重复键、该 `method` 不接受的键一律是硬错误。
+
+```nml
+// workflow cgm — D4b explicit chain: SOLVcgm primary fine1 fine2,
+// fcgm transfer back to the default/coarse grid, then stress projection.
+// The caller must declare fine1/fine2 on the same non-default mesh and
+// primary on the default mesh. Iteration is expressed by the caller's loop.
+workflow cgm(#primary, #fine1, #fine2, #stress)
+  start(#primary)
+  start(#fine1)
+  start(#fine2)
+  solve(#primary, method = cgm, dep = #fine1, dep2 = #fine2)
+  solve(#fine1, method = fcgm, dep = #primary, act = 0)
+  solve(#fine2, method = fcgm, dep = #primary, act = 1)
+  solve(#stress, method = str, dep = #primary)
+end
+```
+
+（`D:\fel\workflow\cgm.nml`，逐字引用：`dep2` 是第二个依赖实参，`act` 是后端命令目录为 `method = fcgm` 声明的具名整数实参，`#stress` 只有 `solve` 没有 `start`。）
+
+3. **具名整数实参**：由后端命令目录为该 `method` 声明，必须是**整数字面量**且必须给全；目录未声明的整数键不得书写。
+
+`solve` **不接受** `dt`、`time`、`tolerance` 之类描述数值策略的具名参数：时间步长经 `runtime` 变量传递（[§13.4](domain.md#spec-13-4-runtime)），容差与迭代上限属于算法与后端配置。这条限制把"数值策略"留在算法层，把"调用几次"留在流程层。
+
+#### 11.5.4 段归属、书写顺序与重复 {#spec-11-5-4-段归属-书写顺序与重复}
+
+```nml
+// workflow nimp — legacy: maclib #nimp
+// 非线性隐式迭代: START a / itn=1 / itnmax=50 / nend=0 / do while(nend==0) SOLVc a
+workflow nimp(#a)
+  start(#a)
+  itn = 1
+  itnmax = 50
+  nend = 0
+  while nend == 0
+    solve(#a)
+  end
+end
+```
+
+（`D:\fel\workflow\nimp.nml`，逐字引用：同一场在循环内被多次 `solve`。）
+
+- **段归属由原语种类决定，不由书写位置决定**：`start` 建立的运行状态属于**初始化**，在时间推进开始之前完成且只执行一次；`solve` 属于**循环体**，参与时间推进。把 `start` 写在 `solve` 之后、或者写进 `for` / `while` 体内，都不改变这一点——它不会随循环重复执行。具体段位由后端专用规范规定。
+- **同段内按书写顺序执行**：workflow 体是过程语句序列，同一段内的 `start` 之间、`solve` 之间按书写顺序执行。[§10.2](expressions.md#spec-10-2-装配顺序与求值时机)「依赖只来自绑定，不来自书写顺序」约束的是 `model` 声明层的场间依赖推导（拓扑排序），不约束 workflow 语句的执行顺序；两者不得互相推导。
+- **依赖先行**：`dep` / `dep2` 声明的依赖场必须在同一执行路径上先于本场被求解；依赖场在所有路径上都未先行求解是硬错误。
+- **不要求 `start` 先于 `solve`**，也不得因为某场缺少 `start` 而报错。同一场多次 `start`、多次 `solve` 都合法——后者是非线性迭代与子步的常态。
+- **派生场必须显式调度**：只 `solve` 不 `start` 的场，其状态由所依赖场的求解结果经 `solution` 段更新得到。实现不得根据场名、算法名或依赖关系自动插入调度。
+
+#### 11.5.5 诊断 {#spec-11-5-5-诊断}
+
+| 违规 | 处置 |
+|---|---|
+| `formula` 体内出现 `start` / `solve` / `workflow` 调用 | 硬错误 `E-FORMULA-SCHEDULING` |
+| `algorithm` 体内调用调度原语 | 硬错误 `E-ALGO-SCHED` |
+| `dep` 与 `model` 中该场的端口 / 状态绑定不一致 | 硬错误 `E-DEP-MISMATCH` |
+| 依赖场在所有路径上都未先行求解 | 硬错误 `E-DEP-ORDER` |
+| 目标场不是本 workflow 的场形参 | 硬错误 |
+| 未知 / 重复 / 该 `method` 不接受的具名键 | 硬错误，码名由后端专用规范规定 |
+| 未知 `(调用, method)` 组合 | 硬错误，码名由后端专用规范规定 |
+| 目录声明的整数实参缺失 / 重复 / 非整数字面量 / 越界 | 硬错误，码名由后端专用规范规定 |
+
+上述要求的实现现状（哪些码已落地、哪些仍缺，以及已知的静默降级）由实现契约 §2.1 照实记录。
 
 单场 model 的 workflow 调用可以省略场参数。多场 model 省略时必须报歧义错误。
 

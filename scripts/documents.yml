@@ -26,6 +26,13 @@ nml-ebnf-v0.5-draft.md:
   status: draft
   nml_version: '0.5'
   updated: '2026-09-14'
+nml-programming-guide-v0.5-draft.md:
+  path: versions/v0.5/programming-guide.md
+  id: v0.5-programming-guide
+  title: NML 编程指南
+  status: draft
+  nml_version: '0.5'
+  updated: '2026-09-14'
 nml-standard-library-reference-v0.5-draft.md:
   path: versions/v0.5/reference/standard-library.md
   id: v0.5-reference-standard-library

@@ -260,4 +260,4 @@ g = pde.grad(u)
 
 零返回值的函数（如 `singular.rz()`）可以在 formula 的 statement 位置被调用，此时函数体按源码顺序内联进单元子程序前导（清零之后、`do igaus` 之前）。空体 → 内联零行。函数名上的坐标后缀（`rz` / `xy` / …）只是名字，不参与任何判定。
 
-详见 编程指南 §17（函数库 `function`）（筹备中） 与 [语言规范 §11.6](../language-spec/resources.md)。
+详见[编程指南 §17（函数库 `function`）](../programming-guide.md#spec-第-17-章-函数库-function) 与 [语言规范 §11.6](../language-spec/resources.md)。

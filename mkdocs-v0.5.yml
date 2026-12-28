@@ -27,6 +27,7 @@ nav:
       - 数据来源、计算场与逻辑域: language-spec/domain.md
       - 附录: language-spec/appendices.md
   - EBNF: ebnf.md
+  - 编程指南: programming-guide.md
   - 标准库: reference/standard-library.md
   - 预处理格式: reference/preprocess-file-format.md
   - 术语: terminology.md

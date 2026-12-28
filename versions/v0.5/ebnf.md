@@ -253,6 +253,8 @@ workflow_param_list = workflow_param { "," workflow_param } ;
 workflow_param = field_name | ident [ "=" expr ] ;
 ```
 
+`start_stmt` / `solve_stmt` 的**位置实参恰好一个**（目标场），其余位置实参不合法。具名实参的**键集合不在文法里约束**——`named_arg_list` 只约束形状（`name = expr`）；`start` / `solve` 各自接受哪些键、键值必须是场引用、裸标识符还是整数字面量，由语言规范 [§11.5.2](language-spec/resources.md#spec-11-5-2-start-建立计算场的运行状态) / [§11.5.3](language-spec/resources.md#spec-11-5-3-solve-执行一次求解或更新) 规定。解析期不校验键集合。
+
 ## 第 8 章 function {#spec-第-8-章-function}
 
 ```ebnf

@@ -14,7 +14,7 @@ translation: false
 基线：NML v0.5-draft
 更新时间：2026-09-14
 
-> 目录结构按标准编程语言规范层次组织的**六份已收录文档与一份索引**（另有两份指南筹备中）；已接受的修订均已并入正文。
+> 目录结构按标准编程语言规范层次组织的**七份已收录文档与一份索引**（另有一份指南筹备中）；已接受的修订均已并入正文。
 >
 > 注：`matstate` **退役**本身是已接受的修订（诊断码 `E-MATSTATE-REMOVED`，见语言规范 §4.4），不是被否决项。
 
@@ -28,7 +28,7 @@ translation: false
 | 1 | [NML 语言规范 v0.5-draft](language-spec/index.md) | 语言的规范性定义：前言、词法、基本概念、类型、声明、表达式、语句、资源（model/formula/algorithm/workflow/function）、资源解析、诊断、版本与兼容。**只规定与目标语言、后端、离散方法无关的 NML 语义。** | 语言层 |
 | 2 | [NML EBNF 规范 v0.5-draft](ebnf.md) | **全部产生式的唯一来源**：核心语言的全部产生式。规范正文不再重复列出文法。附录 B 把全部产生式机械汇总到一处，供一次性检索与复制。 | 语言层 |
 | **说明性文档** | | | |
-| 3 | NML 编程指南 v0.5-draft（筹备中） | 问题驱动的教学文档：每章从物理问题与控制方程出发写弱形式，再落到 NML。示例全部逐字取自真实语料，以 `models/` 的 23 个完整 `model` 为总源头。 | 语言层（说明性） |
+| 3 | [NML 编程指南](programming-guide.md) | 问题驱动的教学文档：每章从物理问题与控制方程出发写弱形式，再落到 NML。示例全部逐字取自真实语料，以 `models/` 的 23 个完整 `model` 为总源头。 | 语言层（说明性） |
 | 4 | NML 迁移指南 v0.5-draft（筹备中） | 面向 FEPG 遗留资产的迁移：`.mac` → `model`、`.pde`/`.vde`/`.cde`/`.fde` → 域公式、`.fbc` → 边界公式、`.sch` → `algorithm`、`.gcn` → `workflow`、`geslib`/`gaus.pnt` → `element`/`quadrature`、`pde.lib` → `function`，以及数据侧（`.mdi`/`.io`/`.pre`/`.pos`）与产物（`.ges`/`.nfe`）的处置。 | 跨层 |
 | 5 | [NML 标准库参考 v0.5-draft](reference/standard-library.md) | 标准库的资源目录组织、命名规则与查找键；`element` / `quadrature` 只给目录组织与查找键。 | 各层 |
 | **元** | | | |
@@ -243,11 +243,9 @@ translation: false
   第 14 章 热-力耦合家族（hel / hev / hep / hepv / hfini）
 
 第四部分 扩展语言能力
-  第 15 章 写自己的单元 element（t3 / q4 / lh2）
-  第 16 章 积分规则 quadrature（gauss.g2 / lobatto.q4 / mid.t3）
   第 17 章 函数库 function（pdelib calculus、纯函数 vs 外部过程）
   第 18 章 算法 algorithm（结构、全库一览、lumped 的坑、domain）
-  第 19 章 工作流 workflow 与离散局部覆盖（全库一览、超参 elsp.nml）
+  第 19 章 工作流 workflow（全库一览、非线性循环、I/O 逻辑域）
 
 附录 A  物理方程 → NML 速查
 附录 B  常见错误与纠正

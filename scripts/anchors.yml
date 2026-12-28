@@ -98,6 +98,11 @@ versions/v0.5/language-spec/resources.md:
   11.4.1 计算场端口与 `unod`: spec-11-4-1-计算场端口与-unod
   11.4.2 algorithm 级 `coef`: spec-11-4-2-algorithm-级-coef
   11.5　`workflow`: spec-11-5-workflow
+  11.5.1 调度原语的共同约束: spec-11-5-1-调度原语的共同约束
+  11.5.2 `start`：建立计算场的运行状态: spec-11-5-2-start-建立计算场的运行状态
+  11.5.3 `solve`：执行一次求解或更新: spec-11-5-3-solve-执行一次求解或更新
+  11.5.4 段归属、书写顺序与重复: spec-11-5-4-段归属-书写顺序与重复
+  11.5.5 诊断: spec-11-5-5-诊断
   11.6　`function`: spec-11-6-function
   第 12 章　专用规范扩展点: spec-第-12-章-专用规范扩展点
   12.1　扩展机制: spec-12-1-扩展机制

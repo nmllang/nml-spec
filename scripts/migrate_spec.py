@@ -20,7 +20,6 @@ ANCHORS = yaml.safe_load((HERE / 'anchors.yml').read_text('utf8'))
 MAPPING = {name: doc['path'] for name, doc in DOCUMENTS.items()}
 
 EXTERNAL = {
-    "nml-programming-guide-v0.5-draft.md": "https://book.nml-lang.org/guide/",
     "nml-migration-guide-v0.5-draft.md": "https://book.nml-lang.org/migration/",
 }
 
@@ -107,7 +106,7 @@ def render(src, body):
     header = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
     body = re.sub(r'\[([^\]]+)\]\(https://book\.nml-lang\.org/[^)]*\)', r'\1（筹备中）', body)
     body = body.replace('\x08eta', r'\beta')
-    body = body.replace('**九份文档与一份索引**（本文件）', '**六份已收录文档与一份索引**（另有两份指南筹备中）')
+    body = body.replace('**九份文档与一份索引**（本文件）', '**七份已收录文档与一份索引**（另有一份指南筹备中）')
     def clean(match):
         name = match[1]
         if name in DOCUMENTS and name != 'README.md':
@@ -115,7 +114,7 @@ def render(src, body):
         return match[0]
     body = re.sub(r'`([^`\n]+?draft\.md)`', clean, body)
     body = re.sub(r'\[([^\]\n]+-draft\.md)\]\(', lambda m: '[' + DOCUMENTS[m[1]]['title'] + '](' if m[1] in DOCUMENTS else m[0],body)
-    body = body.replace('### 2.4 `nml-programming-guide-v0.5-draft.md`','### 2.4 编程指南（筹备中）').replace('### 2.5 `nml-migration-guide-v0.5-draft.md`','### 2.5 迁移指南（筹备中）')
+    body = body.replace('### 2.5 `nml-migration-guide-v0.5-draft.md`','### 2.5 迁移指南（筹备中）')
     body = body.replace('全部已接受的修订  \n','全部已接受的修订<br>\n')
     return '---\n' + header + '---\n\n' + body.lstrip('\n')
 
@@ -152,6 +151,24 @@ def catalog(target):
         for rel in checksummed), encoding='utf8', newline='\n')
 
 
+def trim_programming_guide(body: str) -> str:
+    """Drop custom-discretization sections; v0.5 spec site does not cover that profile."""
+    body = re.sub(r'^### 11\.7 .*?(?=^---\s*\n+\s*## 第 12 章)', '', body, flags=re.M | re.S)
+    body = re.sub(r'^## 第 15 章.*?(?=^---\s*\n+\s*## 第 17 章)', '', body, flags=re.M | re.S)
+    body = re.sub(r'^### 19\.4 .*?(?=^### 19\.5 )', '', body, flags=re.M | re.S)
+    body = body.replace('- 第 15 章　写自己的单元 `element`\n', '')
+    body = body.replace('- 第 16 章　求积规则 `quadrature`\n', '')
+    body = body.replace('第 19 章　工作流 `workflow` 与离散局部覆盖', '第 19 章　工作流 `workflow`')
+    body = body.replace(
+        '前三部分用的是现成资源。这一部分讲**这些资源本身怎么写**——当你需要的单元、求积规则、函数、算法、调度不在库里时，怎么造。',
+        '前三部分用的是现成资源。这一部分讲函数库、算法与工作流这些核心语言资源的组织方式，以及它们如何配合完成建模与调度。')
+    body = body.replace('省略时用单元 `q4` 的默认规则（见第 16 章）',
+                        '省略时用单元 `q4` 的默认规则（资源目录见《标准库参考》）')
+    body = body.replace('由 `element` 资源提供（第 15 章）',
+                        '由 `element` 资源提供（资源目录见《标准库参考》）')
+    return body
+
+
 def migrate(source: Path, target: Path, *, partial=False):
     missing = [name for name in MAPPING if not (source / name).is_file()]
     if missing and not partial:
@@ -163,6 +180,8 @@ def migrate(source: Path, target: Path, *, partial=False):
             continue
         body = (source / name).read_text('utf8')
         body = re.sub(r'^---\n[\s\S]*?\n---\n?', '', body, count=1)
+        if name == 'nml-programming-guide-v0.5-draft.md':
+            body = trim_programming_guide(body)
         dest = target / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(name, add_ids(rewrite_links(body, rel), rel)), encoding='utf8', newline='\n')
