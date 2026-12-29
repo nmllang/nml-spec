@@ -12,11 +12,27 @@ class ReleaseTest(unittest.TestCase):
         meta = yaml.safe_load(text.split('---')[1])
         self.assertEqual((meta['status'],meta['nml_version'],meta['canonical']), ('concept','0.6','/dev/changes/v0.6-concept/'))
 
-    def test_draft_blocks_release(self):
+    def test_draft_release_allowed(self):
         from unittest.mock import patch
         import stage_release
-        with patch.object(stage_release, 'DOCUMENTS', {'draft': {'status':'draft'}}):
-            with self.assertRaisesRegex(ValueError,'freeze required'):
+        from pathlib import Path
+        meta = {'status': 'draft', 'nml_version': '0.5'}
+        docs = {'spec': {'status': 'draft', 'nml_version': '0.5',
+                         'path': 'versions/v0.5/index.md'}}
+        with patch.object(stage_release, 'DOCUMENTS', docs), \
+             patch.object(stage_release, 'pages', lambda *a, **k: [
+                 (Path('versions/v0.5/index.md'), meta)]):
+            stage_release.check_freeze()
+
+    def test_mixed_status_blocks_release(self):
+        from unittest.mock import patch
+        import stage_release
+        docs = {'a': {'status': 'draft', 'nml_version': '0.5',
+                      'path': 'versions/v0.5/index.md'},
+                'b': {'status': 'stable', 'nml_version': '0.5',
+                      'path': 'versions/v0.5/ebnf.md'}}
+        with patch.object(stage_release, 'DOCUMENTS', docs):
+            with self.assertRaisesRegex(ValueError, 'consistent status'):
                 stage_release.check_freeze()
 
     def test_freeze_expands_split_pages(self):

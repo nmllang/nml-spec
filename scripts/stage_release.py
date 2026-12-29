@@ -20,15 +20,20 @@ def run(*cmd, cwd=None):
 def check_freeze():
     from migrate_spec import document_pages
     approved = set()
+    statuses = set()
     for doc in DOCUMENTS.values():
-        if doc['status'] == 'stable' and doc['nml_version'] == '0.5':
-            approved.update(document_pages(doc))
+        if doc['nml_version'] == '0.5':
+            statuses.add(doc['status'])
+            if doc['status'] in ('stable', 'draft'):
+                approved.update(document_pages(doc))
     entries = list(pages(Path('.'), 'versions/v0.5'))
-    if not approved or approved != {path.as_posix() for path, _ in entries}:
-        raise ValueError('v0.5 freeze required for all documents')
+    if (not approved or approved != {path.as_posix() for path, _ in entries}
+            or statuses not in ({'draft'}, {'stable'})):
+        raise ValueError('v0.5 release requires consistent status for all documents')
+    status = next(iter(statuses))
     for path, meta in entries:
-        if path.as_posix() not in approved or meta['status'] != 'stable' or meta['nml_version'] != '0.5':
-            raise ValueError(f'{path}: v0.5 freeze required')
+        if path.as_posix() not in approved or meta['status'] != status or meta['nml_version'] != '0.5':
+            raise ValueError(f'{path}: v0.5 release requires consistent status')
 
 
 def stage(preview):

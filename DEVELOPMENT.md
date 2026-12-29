@@ -52,4 +52,4 @@ node site-kit/tests/rendered.spec.mjs site-dev
 python scripts/stage_release.py --preview
 ```
 
-在临时新克隆中演练，命令会创建本地 nml-candidate 分支。仅已冻结的 v0.5 标签可进入正式部署。预览配置使用版本路径，mike 使用 mkdocs-release.yml 并追加版本。SHA256SUMS.txt 记录目标文件字节，源稿只读。旧仓 URL 需在 P6 添加迁移说明。
+在临时新克隆中演练，命令会创建本地 nml-candidate 分支。仅 `v0.5` 标签可进入部署；文档状态必须全部一致（全为 `draft` 或全为 `stable`），草案发布时页面横幅显示“工作草案，内容可能调整”。预览配置使用版本路径，mike 使用 mkdocs-release.yml 并追加版本。SHA256SUMS.txt 记录目标文件字节，源稿只读。旧仓 URL 需在 P6 添加迁移说明。
