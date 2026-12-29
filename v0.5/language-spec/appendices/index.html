@@ -1017,5 +1017,11 @@
         <script src="../../assets/js/theme.js"></script>
       
     
-  </body>
+  <script>const anchors = {"\u9644\u5f55-a-\u5f03\u7528\u4e0e\u517c\u5bb9\u5199\u6cd5\u5bf9\u7167\u8868": "spec-\u9644\u5f55-a-\u5f03\u7528\u4e0e\u517c\u5bb9\u5199\u6cd5\u5bf9\u7167\u8868", "\u9644\u5f55-b-\u5b8c\u6574-ebnf-\u5165\u53e3": "spec-\u9644\u5f55-b-\u5b8c\u6574-ebnf-\u5165\u53e3"};
+function resolveOldAnchor(){
+  const id=anchors[decodeURIComponent(location.hash.slice(1))];
+  if(id && !document.getElementById(decodeURIComponent(location.hash.slice(1)))) location.replace('#'+encodeURIComponent(id));
+}
+addEventListener('hashchange',resolveOldAnchor);
+resolveOldAnchor();</script></body>
 </html>

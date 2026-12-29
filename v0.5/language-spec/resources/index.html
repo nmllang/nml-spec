@@ -2003,5 +2003,11 @@ equation
         <script src="../../assets/js/theme.js"></script>
       
     
-  </body>
+  <script>const anchors = {"\u7b2c-11-\u7ae0-\u8d44\u6e90\u58f0\u660e": "spec-\u7b2c-11-\u7ae0-\u8d44\u6e90\u58f0\u660e", "111-\u8d44\u6e90\u7684\u901a\u7528\u7ed3\u6784": "spec-11-1-\u8d44\u6e90\u7684\u901a\u7528\u7ed3\u6784", "112-model": "spec-11-2-model", "1121-\u8ba1\u7b97\u573a\u58f0\u660e": "spec-11-2-1-\u8ba1\u7b97\u573a\u58f0\u660e", "113-formula": "spec-11-3-formula", "1131-\u516c\u5f0f\u8ba1\u7b97\u573a\u7aef\u53e3-\u8c03\u7528\u4e0e\u5185\u8054\u516c\u5f0f": "spec-11-3-1-\u516c\u5f0f\u8ba1\u7b97\u573a\u7aef\u53e3-\u8c03\u7528\u4e0e\u5185\u8054\u516c\u5f0f", "1132-\u8fb9\u754c\u516c\u5f0f": "spec-11-3-2-\u8fb9\u754c\u516c\u5f0f", "1133-\u5185\u8054\u516c\u5f0f": "spec-11-3-3-\u5185\u8054\u516c\u5f0f", "114-algorithm": "spec-11-4-algorithm", "1141-\u8ba1\u7b97\u573a\u7aef\u53e3\u4e0e-unod": "spec-11-4-1-\u8ba1\u7b97\u573a\u7aef\u53e3\u4e0e-unod", "1142-algorithm-\u7ea7-coef": "spec-11-4-2-algorithm-\u7ea7-coef", "115-workflow": "spec-11-5-workflow", "1151-\u8c03\u5ea6\u539f\u8bed\u7684\u5171\u540c\u7ea6\u675f": "spec-11-5-1-\u8c03\u5ea6\u539f\u8bed\u7684\u5171\u540c\u7ea6\u675f", "1152-start-\u5efa\u7acb\u8ba1\u7b97\u573a\u7684\u8fd0\u884c\u72b6\u6001": "spec-11-5-2-start-\u5efa\u7acb\u8ba1\u7b97\u573a\u7684\u8fd0\u884c\u72b6\u6001", "1153-solve-\u6267\u884c\u4e00\u6b21\u6c42\u89e3\u6216\u66f4\u65b0": "spec-11-5-3-solve-\u6267\u884c\u4e00\u6b21\u6c42\u89e3\u6216\u66f4\u65b0", "1154-\u6bb5\u5f52\u5c5e-\u4e66\u5199\u987a\u5e8f\u4e0e\u91cd\u590d": "spec-11-5-4-\u6bb5\u5f52\u5c5e-\u4e66\u5199\u987a\u5e8f\u4e0e\u91cd\u590d", "1155-\u8bca\u65ad": "spec-11-5-5-\u8bca\u65ad", "116-function": "spec-11-6-function", "\u7b2c-12-\u7ae0-\u4e13\u7528\u89c4\u8303\u6269\u5c55\u70b9": "spec-\u7b2c-12-\u7ae0-\u4e13\u7528\u89c4\u8303\u6269\u5c55\u70b9", "121-\u6269\u5c55\u673a\u5236": "spec-12-1-\u6269\u5c55\u673a\u5236", "122-\u6269\u5c55\u8d44\u6e90\u7684\u58f0\u660e\u4e0e\u5f15\u7528": "spec-12-2-\u6269\u5c55\u8d44\u6e90\u7684\u58f0\u660e\u4e0e\u5f15\u7528"};
+function resolveOldAnchor(){
+  const id=anchors[decodeURIComponent(location.hash.slice(1))];
+  if(id && !document.getElementById(decodeURIComponent(location.hash.slice(1)))) location.replace('#'+encodeURIComponent(id));
+}
+addEventListener('hashchange',resolveOldAnchor);
+resolveOldAnchor();</script></body>
 </html>
