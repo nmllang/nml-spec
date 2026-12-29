@@ -1,0 +1,2374 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://spec.nml-lang.org/v0.5/ebnf/">
+      
+      
+        <link rel="prev" href="../language-spec/appendices/">
+      
+      
+        <link rel="next" href="../programming-guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>词法与语法（EBNF） - NML 规范 v0.5</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/css/tokens.css">
+    
+      <link rel="stylesheet" href="../assets/css/spec.css">
+    
+      <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("规范 v0.5",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nml-ebnf-v05-draft" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      <header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="页眉">
+    <a href="https://nml-lang.org/" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">规范 v0.5</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NML 规范 v0.5" class="md-nav__button md-logo" aria-label="NML 规范 v0.5" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NML 规范 v0.5
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言规范
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言规范
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/lexical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/domain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-1-章-阅读约定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 章 阅读约定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 1 章 阅读约定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-1-ebnf-标记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 EBNF 标记
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-2-词法层共享" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 词法层共享
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-2-章-程序结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章 程序结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-3-章-顶层资源" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 章 顶层资源
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-4-章-model-与计算场" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 章 model 与计算场
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 4 章 model 与计算场">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-1-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-2-计算场声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 计算场声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-5-章-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 章 formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 5 章 formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-1-声明与项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 声明与项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-2-formula_item-详细产生式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 formula_item 详细产生式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-6-章-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 章 algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-7-章-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 章 workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-8-章-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 章 function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-9-章-语句与控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 章 语句与控制流
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 9 章 语句与控制流">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-1-共享-statement-基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 共享 statement 基础
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-2-控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 控制流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-3-i-o-与外部调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 I/O 与外部调用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-4-声明与赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 声明与赋值
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-10-章-表达式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10 章 表达式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 10 章 表达式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-1-内建标准函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 内建标准函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-11-章-类型与字面量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 11 章 类型与字面量
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-12-章-通用记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 12 章 通用记号
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-13-章-i-o-逻辑域" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 13 章 I/O 逻辑域
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-14-章-词法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 14 章 词法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 14 章 词法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-1-标识符与限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 标识符与限定名
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-2-字面量正则" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 字面量正则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-3-注释" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 注释
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-4-关键字" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 关键字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-5-换行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 换行
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-15-章-保留扩展槽位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 15 章 保留扩展槽位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-a-本文件与既有规范文档的对应关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 A 本文件与既有规范文档的对应关系
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-b-完整文法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 B 完整文法
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../programming-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准库
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/preprocess-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预处理格式
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-1-章-阅读约定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 章 阅读约定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 1 章 阅读约定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-1-ebnf-标记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 EBNF 标记
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-2-词法层共享" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 词法层共享
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-2-章-程序结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章 程序结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-3-章-顶层资源" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 章 顶层资源
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-4-章-model-与计算场" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 章 model 与计算场
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 4 章 model 与计算场">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-1-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-2-计算场声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 计算场声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-5-章-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 章 formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 5 章 formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-1-声明与项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 声明与项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-2-formula_item-详细产生式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 formula_item 详细产生式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-6-章-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 章 algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-7-章-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 章 workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-8-章-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 章 function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-9-章-语句与控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 章 语句与控制流
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 9 章 语句与控制流">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-1-共享-statement-基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 共享 statement 基础
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-2-控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 控制流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-3-i-o-与外部调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 I/O 与外部调用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-4-声明与赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 声明与赋值
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-10-章-表达式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10 章 表达式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 10 章 表达式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-1-内建标准函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 内建标准函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-11-章-类型与字面量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 11 章 类型与字面量
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-12-章-通用记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 12 章 通用记号
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-13-章-i-o-逻辑域" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 13 章 I/O 逻辑域
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-14-章-词法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 14 章 词法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 14 章 词法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-1-标识符与限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 标识符与限定名
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-2-字面量正则" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 字面量正则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-3-注释" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 注释
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-4-关键字" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 关键字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-5-换行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 换行
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-15-章-保留扩展槽位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 15 章 保留扩展槽位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-a-本文件与既有规范文档的对应关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 A 本文件与既有规范文档的对应关系
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-b-完整文法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 B 完整文法
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+<aside class="spec-status" data-status="draft">NML 0.5 · 工作草案，内容可能调整</aside>
+
+
+                  
+
+
+
+<h1 id="nml-ebnf-v05-draft">NML EBNF 规范 v0.5-draft</h1>
+<p>状态：草案
+基线：NML v0.5-draft
+更新时间：2026-09-14</p>
+<p>本文件是 NML v0.5-draft 的<strong>唯一完整 EBNF 引用</strong>。它把语言层与未来专用规范引入的语法扩展放在同一份文法里，避免语法分散在多份文档中时容易出现的"文档说它是 NML 资源、核心语法却无法识别"的不一致。</p>
+<ul>
+<li><strong>语言层的语义约束、可省略公式、可写性规则</strong>见 <a href="../language-spec/">NML 语言规范 v0.5-draft</a>。</li>
+</ul>
+<p>本文档<strong>只</strong>给出表面语法。语义、约束、诊断全部以语言规范为准。</p>
+<h2 id="spec-目录">目录</h2>
+<ul>
+<li>第 1 章 阅读约定</li>
+<li>第 2 章 程序结构</li>
+<li>第 3 章 顶层资源</li>
+<li>第 4 章 model 与计算场</li>
+<li>第 5 章 formula</li>
+<li>第 6 章 algorithm</li>
+<li>第 7 章 workflow</li>
+<li>第 8 章 function</li>
+<li>第 9 章 语句与控制流</li>
+<li>第 10 章 表达式</li>
+<li>第 11 章 类型与字面量</li>
+<li>第 12 章 通用记号</li>
+<li>第 13 章 I/O 逻辑域</li>
+<li>第 14 章 词法</li>
+<li>第 15 章 保留扩展槽位</li>
+<li>附录 A 本文件与既有规范文档的对应关系</li>
+<li>附录 B 完整文法</li>
+</ul>
+<h2 id="spec-第-1-章-阅读约定">第 1 章 阅读约定</h2>
+<h3 id="spec-1-1-ebnf-标记">1.1 EBNF 标记</h3>
+<table>
+<thead>
+<tr>
+<th>标记</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>产生式定义</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>多选一</td>
+</tr>
+<tr>
+<td><code>{ ... }</code></td>
+<td>零次或多次重复</td>
+</tr>
+<tr>
+<td><code>[ ... ]</code></td>
+<td>零次或一次（可省略）</td>
+</tr>
+<tr>
+<td><code>( ... )</code></td>
+<td>分组（仅在 EBNF 内部使用，<strong>不</strong>是 NML 源代码字符）</td>
+</tr>
+<tr>
+<td><code>"..."</code></td>
+<td>字面字符串（关键字或符号）</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>产生式结束</td>
+</tr>
+<tr>
+<td><code>(* ... *)</code></td>
+<td>行内注释</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spec-1-2-词法层共享">1.2 词法层共享</h3>
+<p>所有顶层资源与表达式共享同一份词法（关键字、标识符、字面量）。词法定义见 §14。</p>
+<h2 id="spec-第-2-章-程序结构">第 2 章 程序结构</h2>
+<div class="highlight"><pre><span></span><code><span class="n">program</span> = <span class="k">{</span> <span class="n">top_level</span> <span class="k">}</span> ;
+</code></pre></div>
+<p>一个 NML 源文件由零个或多个顶层资源组成。源文件按 UTF-8 编码读取，换行符作为语句分隔符（<code>nl</code> 见 §14.5）。</p>
+<h2 id="spec-第-3-章-顶层资源">第 3 章 顶层资源</h2>
+<div class="highlight"><pre><span></span><code><span class="n">top_level</span> =
+    <span class="n">model_decl</span>
+  <span class="k">|</span> <span class="n">formula_decl</span>
+  <span class="k">|</span> <span class="n">algorithm_decl</span>
+  <span class="k">|</span> <span class="n">workflow_decl</span>
+  <span class="k">|</span> <span class="n">function_decl</span> ;
+</code></pre></div>
+<h2 id="spec-第-4-章-model-与计算场">第 4 章 model 与计算场</h2>
+<h3 id="spec-4-1-model">4.1 model</h3>
+<div class="highlight"><pre><span></span><code><span class="n">model_decl</span> = <span class="s">"model"</span> <span class="n">ident</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">model_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">model_item</span> = <span class="n">attr_assign</span> <span class="k">|</span> <span class="n">field_block</span> <span class="k">|</span> <span class="n">model_workflow_block</span> <span class="k">|</span> <span class="n">legacy_bare_field_decl</span> ;
+<span class="n">attr_assign</span> = <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> ;
+<span class="n">field_block</span> = <span class="s">"field"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">field_decl</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">legacy_bare_field_decl</span> = <span class="n">field_decl</span> ;   <span class="cm">(* 废弃兼容：等价于隐式 field 块，见本节末 *)</span>
+</code></pre></div>
+<p><code>model_workflow_block</code> 复用 <code>workflow</code> 体（见 §8.2），区别仅在于它嵌在 <code>model</code> 体内。</p>
+<p><code>field_block</code> 是计算场声明的容器，语义约束有三条：</p>
+<ol>
+<li>一个 <code>model</code> <strong>至多一个</strong> <code>field</code> 块；</li>
+<li>模型有多个场时，<strong>所有</strong>场声明都必须写进同一个 <code>field</code> 块；</li>
+<li>模型没有场时，整块省略——文法上允许空块，但规范不写空块。</li>
+</ol>
+<p><code>field_decl</code> 自身的形式见 §4.2。<code>legacy_bare_field_decl</code> 是把场声明直接写在 <code>model</code> 体下的旧写法，解析器仍接受（等价于把它放进一个隐式 <code>field</code> 块），但已废弃，新代码不得使用。</p>
+<h3 id="spec-4-2-计算场声明">4.2 计算场声明</h3>
+<p>本节只给<strong>单条</strong>计算场声明的形式。它出现的位置是 §4.1 的 <code>field</code> 块；直接写在 <code>model</code> 体下是废弃兼容位置 <code>legacy_bare_field_decl</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="n">field_decl</span> = <span class="n">field_head</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">field_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">field_head</span> = <span class="n">canonical_field_head</span> <span class="k">|</span> <span class="n">legacy_field_head</span> ;
+<span class="n">canonical_field_head</span> = <span class="n">field_name</span> <span class="n">algorithm_call</span> ;
+<span class="n">legacy_field_head</span> = <span class="n">field_name</span> <span class="n">algorithm_call</span> <span class="s">"&lt;-"</span> <span class="n">field_list</span> ;
+
+<span class="n">field_name</span> = <span class="s">"#"</span> <span class="n">ident</span> ;
+<span class="n">field_list</span> = <span class="n">field_name</span> <span class="k">{</span> <span class="n">field_name</span> <span class="k">}</span> ;
+<span class="n">algorithm_call</span> = <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> ;
+
+<span class="n">field_item</span> = <span class="n">formula_call</span> <span class="k">|</span> <span class="n">inline_formula_decl</span> <span class="k">|</span> <span class="n">attr_assign</span> ;
+<span class="n">formula_call</span> = <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">formula_call_arg_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="k">|</span> <span class="n">ref_call</span> <span class="k">|</span> <span class="n">legacy_hyphen_ref</span> ;
+<span class="n">formula_call_arg_list</span> = <span class="n">formula_call_arg</span> <span class="k">{</span> <span class="s">","</span> <span class="n">formula_call_arg</span> <span class="k">}</span> ;
+<span class="n">formula_call_arg</span> = <span class="n">field_name</span> <span class="k">|</span> <span class="n">named_field_arg</span> ;
+<span class="n">named_field_arg</span> = <span class="n">field_name</span> <span class="s">"="</span> <span class="n">field_name</span> ;
+<span class="n">inline_formula_decl</span> = <span class="s">"formula"</span> <span class="k">[</span> <span class="s">":"</span> <span class="n">formula_kind</span> <span class="k">]</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">inline_formula_input_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">formula_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">inline_formula_input_list</span> = <span class="n">inline_formula_input</span> <span class="k">{</span> <span class="s">","</span> <span class="n">inline_formula_input</span> <span class="k">}</span> ;
+<span class="n">inline_formula_input</span> = <span class="n">field_name</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+
+<span class="n">ref_call</span> = <span class="s">"ref"</span> <span class="s">"("</span> <span class="n">string_lit</span> <span class="s">")"</span> ;
+<span class="n">legacy_hyphen_ref</span> = <span class="n">ident</span> <span class="s">"-"</span> <span class="n">ident</span> <span class="k">{</span> <span class="s">"-"</span> <span class="n">ident</span> <span class="k">}</span> ;
+</code></pre></div>
+<p><code>legacy_field_head</code>（<code>#b str &lt;- #a</code>）与 <code>legacy_hyphen_ref</code>（如裸写的 <code>d3hc-afi</code>）是仍接受但不推荐的兼容形式。</p>
+<p><code>field_name</code> 的 <code>ident</code> 部分不得是保留字（§14.4），故 <code>#field</code> <strong>不是</strong>合法场名。规范正文中出现的 <code>#field(...)</code> 是<strong>元记号</strong>（表示"任一场端口名"，作用类似 <code>#foo</code>），不是可书写的代码。</p>
+<h2 id="spec-第-5-章-formula">第 5 章 formula</h2>
+<h3 id="spec-5-1-声明与项">5.1 声明与项</h3>
+<div class="highlight"><pre><span></span><code><span class="n">formula_decl</span> = <span class="s">"formula"</span> <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">formula_port_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="k">[</span> <span class="s">":"</span> <span class="n">formula_kind</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">formula_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+
+<span class="n">formula_kind</span>       = <span class="s">"domain"</span> <span class="k">|</span> <span class="s">"boundary"</span> <span class="k">|</span> <span class="s">"interface"</span> <span class="k">|</span> <span class="s">"source"</span> ;
+<span class="n">formula_port_list</span>  = <span class="n">formula_port</span> <span class="k">{</span> <span class="s">","</span> <span class="n">formula_port</span> <span class="k">}</span> ;
+<span class="n">formula_port</span>       = <span class="n">field_ref</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">field_ref</span>          = <span class="s">"#"</span> <span class="n">ident</span> ;
+
+<span class="n">formula_item</span> =
+    <span class="n">coor_decl</span>
+  <span class="k">|</span> <span class="n">unknown_stmt</span>
+  <span class="k">|</span> <span class="n">material_stmt</span>
+  <span class="k">|</span> <span class="n">parameter_stmt</span>
+  <span class="k">|</span> <span class="n">runtime_stmt</span>
+  <span class="k">|</span> <span class="n">sample_stmt</span>
+  <span class="k">|</span> <span class="n">quadrature_stmt</span>
+  <span class="k">|</span> <span class="n">array_stmt</span>
+  <span class="k">|</span> <span class="n">weak_stmt</span>
+  <span class="k">|</span> <span class="n">proj_stmt</span>
+  <span class="k">|</span> <span class="n">elem_over</span>
+  <span class="k">|</span> <span class="n">integ_over</span>
+  <span class="k">|</span> <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span>
+  <span class="k">|</span> <span class="n">mhs_io_stmt</span> ;
+</code></pre></div>
+<p>如果省略类型，默认就是 <code>domain</code>。</p>
+<h3 id="spec-5-2-formula_item-详细产生式">5.2 formula_item 详细产生式</h3>
+<div class="highlight"><pre><span></span><code><span class="n">coor_decl</span>       = ( <span class="s">"coordinate"</span> <span class="k">|</span> <span class="s">"coor"</span> ) <span class="s">"("</span> <span class="n">ident_list</span>
+                  <span class="k">[</span> <span class="s">","</span> <span class="s">"source"</span> <span class="s">"="</span> <span class="n">ident</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">unknown_stmt</span>    = ( <span class="s">"unknown"</span> <span class="k">|</span> <span class="s">"unkn"</span> ) <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">material_stmt</span>   = ( <span class="s">"material"</span> <span class="k">|</span> <span class="s">"mate"</span> ) <span class="s">"("</span> <span class="k">[</span> <span class="n">named_value_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">parameter_stmt</span>  = ( <span class="s">"parameter"</span> <span class="k">|</span> <span class="s">"para"</span> ) <span class="s">"("</span> <span class="k">[</span> <span class="n">named_value_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">named_value_list</span> = <span class="n">named_value</span> <span class="k">{</span> <span class="s">","</span> <span class="n">named_value</span> <span class="k">}</span> ;
+<span class="n">named_value</span>     = <span class="n">ident</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+<span class="n">runtime_stmt</span>    = ( <span class="s">"runtime"</span> <span class="k">|</span> <span class="s">"runt"</span> ) <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+
+<span class="n">sample_stmt</span>     = <span class="s">"sample"</span> <span class="s">"("</span> <span class="n">sample_binding</span> <span class="k">{</span> <span class="s">","</span> <span class="n">sample_binding</span> <span class="k">}</span>
+                  <span class="k">[</span> <span class="s">","</span> <span class="s">"layer"</span> <span class="s">"="</span> <span class="n">sample_layer</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">sample_binding</span>  = <span class="n">ident</span> <span class="s">"&lt;-"</span> <span class="n">expr</span> ;
+<span class="n">sample_layer</span>    = <span class="s">"iterate"</span> <span class="k">|</span> <span class="s">"previous"</span> <span class="k">|</span> <span class="s">"committed"</span> ;
+
+<span class="n">quadrature_stmt</span> = ( <span class="s">"quadrature"</span> <span class="k">|</span> <span class="s">"quad"</span> ) <span class="s">"("</span> <span class="n">ident</span> <span class="s">")"</span> ;
+
+<span class="n">array_stmt</span>      = <span class="s">"array"</span> <span class="s">"("</span> <span class="n">array_decl</span> <span class="k">{</span> <span class="s">","</span> <span class="n">array_decl</span> <span class="k">}</span> <span class="s">")"</span> ;
+<span class="n">array_decl</span>      = <span class="n">ident</span> <span class="s">"("</span> <span class="n">integer</span> <span class="k">{</span> <span class="s">","</span> <span class="n">integer</span> <span class="k">}</span> <span class="s">")"</span> ;
+
+<span class="n">mhs_io_stmt</span>     = ( <span class="s">"read"</span> <span class="k">|</span> <span class="s">"write"</span> ) <span class="s">"("</span> <span class="s">"mhs"</span> <span class="s">","</span> <span class="n">ident</span> <span class="s">")"</span> ;
+
+<span class="n">weak_stmt</span>       = <span class="n">weak_slot</span> <span class="k">[</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> <span class="k">]</span> <span class="s">"="</span> <span class="n">expr</span> ;
+<span class="n">weak_slot</span>       = <span class="s">"mass"</span> <span class="k">|</span> <span class="s">"damp"</span> <span class="k">|</span> <span class="s">"stif"</span> <span class="k">|</span> <span class="s">"stiffness"</span> <span class="k">|</span> <span class="s">"load"</span> <span class="k">|</span> <span class="s">"residual"</span> <span class="k">|</span> <span class="s">"jacobian"</span> ;
+
+<span class="n">elem_over</span>        = <span class="s">"elem"</span> <span class="s">"("</span> <span class="n">elem_atom</span> <span class="k">{</span> <span class="s">","</span> <span class="n">elem_atom</span> <span class="k">}</span> <span class="s">")"</span> ;
+<span class="n">elem_atom</span>       = <span class="n">ident</span> <span class="k">|</span> <span class="n">ident</span> <span class="s">"-&gt;"</span> <span class="n">ident</span> ;
+<span class="n">integ_over</span>      = <span class="s">"integ"</span> <span class="s">"("</span> <span class="n">ident</span> <span class="s">")"</span> ;
+
+<span class="n">proj_stmt</span>       = <span class="s">"proj"</span> <span class="s">"("</span> <span class="n">ident</span> <span class="s">"&lt;-"</span> <span class="n">ident</span> <span class="s">")"</span> ;
+</code></pre></div>
+<p><code>sample_layer</code> 是<strong>封闭三值表</strong>，不接受用户自定义层名——尾部一旦允许 <code>| ident</code>，封闭表形同虚设。三值是否<strong>都可用</strong>由后端专用规范决定——核心语言不要求所有执行环境都提供三层存储，所选后端专用规范必须声明它支持的层集合以及省略 <code>layer</code> 时的默认值，见 <a href="../language-spec/domain/">语言规范 §13.3</a>。</p>
+<h2 id="spec-第-6-章-algorithm">第 6 章 algorithm</h2>
+<div class="highlight"><pre><span></span><code><span class="n">algorithm_decl</span> = <span class="s">"algorithm"</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">algorithm_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">algorithm_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+
+<span class="n">algorithm_item</span> =
+    <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">attr_assign</span>
+  <span class="k">|</span> <span class="n">initial_stmt</span>
+  <span class="k">|</span> <span class="n">precompute_block</span>
+  <span class="k">|</span> <span class="n">equation_block</span>
+  <span class="k">|</span> <span class="n">solution_block</span>
+  <span class="k">|</span> <span class="n">domain_attr</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span> ;
+
+<span class="n">domain_attr</span>        = <span class="s">"domain"</span> <span class="s">"="</span> ( <span class="s">"volume"</span> <span class="k">|</span> <span class="s">"boundary"</span> <span class="k">|</span> <span class="n">ident</span> ) ;
+<span class="n">initial_stmt</span>       = <span class="s">"initial"</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">precompute_block</span>   = <span class="s">"precompute"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">equation_block</span>     = <span class="s">"equation"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">solution_block</span>     = <span class="s">"solution"</span> <span class="n">ident</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+
+<span class="n">algorithm_param_list</span> = <span class="n">algorithm_param</span> <span class="k">{</span> <span class="s">","</span> <span class="n">algorithm_param</span> <span class="k">}</span> ;
+<span class="n">algorithm_param</span>      = <span class="n">field_name</span> <span class="k">|</span> <span class="n">legacy_field_param</span> <span class="k">|</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+<span class="n">legacy_field_param</span>   = <span class="n">ident</span> <span class="s">"::"</span> <span class="s">"field"</span> ;
+</code></pre></div>
+<p><code>legacy_field_param</code>（如 <code>state::field</code>）是 <code>algorithm exp(#state)</code> 的弃用兼容写法。<code>field</code> 现为保留关键字（§14.4），<code>::field</code> 是它在文法中<strong>唯一的非块位置</strong>（另一处是 §4.1 的 <code>field_block</code>）——该形态仍属弃用兼容，新代码写 <code>algorithm exp(#state)</code>。</p>
+<h2 id="spec-第-7-章-workflow">第 7 章 workflow</h2>
+<div class="highlight"><pre><span></span><code><span class="n">workflow_decl</span> = <span class="s">"workflow"</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">workflow_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">workflow_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">model_workflow_block</span> = <span class="s">"workflow"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">workflow_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+
+<span class="n">workflow_item</span> =
+    <span class="n">workflow_call</span>
+  <span class="k">|</span> <span class="n">start_stmt</span>
+  <span class="k">|</span> <span class="n">solve_stmt</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span> ;
+
+<span class="n">workflow_call</span> = <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> ;
+<span class="n">start_stmt</span>    = <span class="s">"start"</span>  <span class="s">"("</span> <span class="n">field_name</span> <span class="k">[</span> <span class="s">","</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">solve_stmt</span>    = <span class="s">"solve"</span>  <span class="s">"("</span> <span class="n">field_name</span> <span class="k">[</span> <span class="s">","</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+
+<span class="n">workflow_param_list</span> = <span class="n">workflow_param</span> <span class="k">{</span> <span class="s">","</span> <span class="n">workflow_param</span> <span class="k">}</span> ;
+<span class="n">workflow_param</span> = <span class="n">field_name</span> <span class="k">|</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+</code></pre></div>
+<p><code>start_stmt</code> / <code>solve_stmt</code> 的<strong>位置实参恰好一个</strong>（目标场），其余位置实参不合法。具名实参的<strong>键集合不在文法里约束</strong>——<code>named_arg_list</code> 只约束形状（<code>name = expr</code>）；<code>start</code> / <code>solve</code> 各自接受哪些键、键值必须是场引用、裸标识符还是整数字面量，由语言规范 <a href="../language-spec/resources/#spec-11-5-2-start-建立计算场的运行状态">§11.5.2</a> / <a href="../language-spec/resources/#spec-11-5-3-solve-执行一次求解或更新">§11.5.3</a> 规定。解析期不校验键集合。</p>
+<h2 id="spec-第-8-章-function">第 8 章 function</h2>
+<div class="highlight"><pre><span></span><code><span class="n">function_decl</span> = <span class="s">"function"</span> <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">function_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">[</span> <span class="n">type_annot</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">function_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+
+<span class="n">function_item</span> =
+    <span class="n">coor_decl</span>
+  <span class="k">|</span> <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">return_stmt</span>
+  <span class="k">|</span> <span class="n">call_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span> ;
+
+<span class="n">return_stmt</span> = <span class="s">"return"</span> <span class="k">[</span> <span class="n">expr_list</span> <span class="k">]</span> ;
+<span class="n">call_stmt</span>   = <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+
+<span class="n">function_param_list</span> = <span class="n">function_param</span> <span class="k">{</span> <span class="s">","</span> <span class="n">function_param</span> <span class="k">}</span> ;
+<span class="n">function_param</span>      = <span class="n">ident</span> <span class="n">type_annot</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+</code></pre></div>
+<p><code>function_param</code> 必须显式 <code>::type</code>。返回类型可显式 <code>::type</code>，也可由第一次 <code>return expr</code> 推断。</p>
+<h2 id="spec-第-9-章-语句与控制流">第 9 章 语句与控制流</h2>
+<h3 id="spec-9-1-共享-statement-基础">9.1 共享 statement 基础</h3>
+<div class="highlight"><pre><span></span><code><span class="n">statement</span> =
+    <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">preset_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">call_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span>
+  <span class="k">|</span> <span class="n">control_stmt</span> ;
+</code></pre></div>
+<p><code>resource_specific_stmt</code>（<code>weak_stmt</code>、<code>proj_stmt</code>、<code>precompute_block</code>、<code>equation_block</code>、<code>solution_block</code>、<code>initial_stmt</code>、<code>domain_attr</code>、<code>workflow_call</code>、<code>start_stmt</code>、<code>solve_stmt</code>、<code>return_stmt</code>、<code>mhs_io_stmt</code>）由各资源在 <code>statement</code> 之外单独列出。</p>
+<h3 id="spec-9-2-控制流">9.2 控制流</h3>
+<div class="highlight"><pre><span></span><code><span class="n">control_stmt</span> = <span class="n">if_stmt</span> <span class="k">|</span> <span class="n">for_stmt</span> <span class="k">|</span> <span class="n">while_stmt</span> <span class="k">|</span> <span class="n">repeat_stmt</span> <span class="k">|</span> <span class="n">match_stmt</span> <span class="k">|</span> <span class="n">with_stmt</span> ;
+<span class="n">if_stmt</span>      = <span class="s">"if"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="k">[</span> <span class="s">"else"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="k">]</span> <span class="s">"end"</span> ;
+<span class="n">for_stmt</span>     = <span class="s">"for"</span> <span class="n">ident</span> <span class="s">"in"</span> <span class="n">range_expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">range_expr</span>   = <span class="n">expr</span> <span class="s">":"</span> <span class="n">expr</span> ;
+<span class="n">while_stmt</span>   = <span class="s">"while"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">repeat_stmt</span>  = <span class="s">"repeat"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"until"</span> <span class="n">expr</span> ;
+<span class="n">match_stmt</span>   = <span class="s">"match"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">case_clause</span> <span class="k">}</span> <span class="k">[</span> <span class="n">default_clause</span> <span class="k">]</span> <span class="s">"end"</span> ;
+<span class="n">case_clause</span>  = <span class="s">"case"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> ;
+<span class="n">default_clause</span> = <span class="s">"default"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> ;
+<span class="n">with_stmt</span>    = <span class="s">"with"</span> <span class="n">named_assign_list</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+</code></pre></div>
+<h3 id="spec-9-3-i-o-与外部调用">9.3 I/O 与外部调用</h3>
+<div class="highlight"><pre><span></span><code><span class="n">io_stmt</span>     = ( <span class="s">"read"</span> <span class="k">|</span> <span class="s">"write"</span> ) <span class="s">"("</span>
+              ( <span class="n">io_target</span> <span class="k">[</span> <span class="s">","</span> <span class="n">io_arg_list</span> <span class="k">]</span>
+              <span class="k">|</span> <span class="n">bc_target</span> <span class="s">","</span> <span class="n">ident_list</span> ) <span class="s">")"</span> ;
+<span class="n">preset_stmt</span> = <span class="s">"preset"</span> <span class="s">"("</span> <span class="n">io_target</span> <span class="s">","</span> <span class="n">preset_assign_list</span> <span class="s">")"</span> ;
+<span class="n">preset_assign_list</span> = <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">io_target</span>   = <span class="s">"sys"</span> <span class="k">|</span> <span class="s">"mesh"</span> <span class="k">|</span> <span class="s">"mat"</span> <span class="k">|</span> <span class="s">"result"</span> <span class="k">|</span> <span class="s">"log"</span> <span class="k">|</span> <span class="n">state_target</span> <span class="k">|</span> <span class="n">ident</span> ;
+<span class="n">bc_target</span>   = <span class="s">"bc"</span> <span class="s">"("</span> <span class="n">field_name</span> <span class="s">")"</span> ;
+<span class="n">state_target</span> = <span class="s">"unod"</span> <span class="k">[</span> <span class="s">"("</span> <span class="n">state_owner</span> <span class="s">")"</span> <span class="k">]</span> ;
+<span class="n">state_owner</span>  = <span class="s">"self"</span> <span class="k">|</span> <span class="n">field_name</span> ;
+<span class="n">log_stmt</span>     = <span class="s">"log"</span> <span class="s">"("</span> <span class="n">log_level</span> <span class="s">","</span> <span class="n">arg_list</span> <span class="s">")"</span> ;
+<span class="n">log_level</span>    = <span class="s">"info"</span> <span class="k">|</span> <span class="s">"warn"</span> <span class="k">|</span> <span class="s">"warning"</span> <span class="k">|</span> <span class="s">"error"</span> ;
+
+<span class="n">external_call</span>      = <span class="s">"$"</span> <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">external_call_stmt</span> = <span class="n">external_call</span> ;
+<span class="n">external_call_expr</span> = <span class="n">external_call</span> ;
+</code></pre></div>
+<p><code>bc</code> 的逐步本质边界读写必须走 <code>bc_target</code>，不能省略场选择器，也不能把分量列表推广为任意表达式；其位置、分量绑定和读写语义见 <a href="../language-spec/domain/">语言规范 §15.4</a>。</p>
+<h3 id="spec-9-4-声明与赋值">9.4 声明与赋值</h3>
+<div class="highlight"><pre><span></span><code><span class="n">decl_stmt</span> = <span class="n">ident</span> <span class="k">{</span> <span class="n">type_annot</span> <span class="k">}</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+<span class="n">assignment</span> = <span class="n">lhs</span> <span class="n">assign_op</span> <span class="n">expr</span> ;
+<span class="n">lhs</span> = <span class="n">index_lhs</span> <span class="k">|</span> <span class="n">typed_lhs</span> <span class="k">|</span> <span class="n">tuple_lhs</span> <span class="k">|</span> <span class="n">ident</span> ;
+<span class="n">typed_lhs</span>  = <span class="n">ident</span> <span class="n">type_annot</span> <span class="k">{</span> <span class="n">type_annot</span> <span class="k">}</span> ;
+<span class="n">tuple_lhs</span>  = <span class="n">ident</span> <span class="s">","</span> <span class="n">ident</span> <span class="k">{</span> <span class="s">","</span> <span class="n">ident</span> <span class="k">}</span> ;
+<span class="n">index_lhs</span>  = <span class="n">qualified_name</span> <span class="n">index_suffix</span> ;
+<span class="n">assign_op</span>  = <span class="s">"="</span> <span class="k">|</span> <span class="s">"+="</span> <span class="k">|</span> <span class="s">"-="</span> <span class="k">|</span> <span class="s">"*="</span> <span class="k">|</span> <span class="s">"/="</span> ;
+</code></pre></div>
+<h2 id="spec-第-10-章-表达式">第 10 章 表达式</h2>
+<div class="highlight"><pre><span></span><code><span class="n">expr</span> =
+    <span class="n">literal</span>
+  <span class="k">|</span> <span class="n">ident</span>
+  <span class="k">|</span> <span class="n">field_name</span>
+  <span class="k">|</span> <span class="n">tensor_expr</span>
+  <span class="k">|</span> <span class="n">complex_expr</span>
+  <span class="k">|</span> <span class="n">weak_test_expr</span>
+  <span class="k">|</span> <span class="n">weak_pair_expr</span>
+  <span class="k">|</span> <span class="n">call_expr</span>
+  <span class="k">|</span> <span class="n">index_expr</span>
+  <span class="k">|</span> <span class="n">external_call_expr</span>
+  <span class="k">|</span> <span class="n">unary_expr</span>
+  <span class="k">|</span> <span class="n">binary_expr</span>
+  <span class="k">|</span> <span class="s">"("</span> <span class="n">expr</span> <span class="s">")"</span> ;
+
+<span class="n">tensor_expr</span>      = <span class="s">"ten"</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">tensor_items</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">tensor_items</span>     = <span class="n">tensor_item</span> <span class="k">{</span> <span class="s">","</span> <span class="n">tensor_item</span> <span class="k">}</span> ;
+<span class="n">tensor_item</span>      = <span class="n">expr</span> <span class="k">|</span> <span class="s">"("</span> <span class="n">tensor_items</span> <span class="s">")"</span> ;
+<span class="n">complex_expr</span>     = <span class="s">"|"</span> <span class="n">expr</span> <span class="s">";"</span> <span class="n">expr</span> <span class="s">"|"</span> ;
+<span class="n">weak_test_expr</span>   = <span class="s">"["</span> <span class="n">expr</span> <span class="s">"]"</span> ;
+<span class="n">weak_pair_expr</span>   = <span class="s">"["</span> <span class="n">expr</span> <span class="s">";"</span> <span class="n">expr</span> <span class="s">"]"</span> ;
+
+<span class="n">call_expr</span>        = <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">index_expr</span>       = <span class="n">expr</span> <span class="n">index_suffix</span> ;
+<span class="n">index_suffix</span>     = <span class="s">"["</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">"]"</span> ;
+<span class="n">index_list</span>       = <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">expr</span> <span class="k">}</span> ;
+
+<span class="n">unary_expr</span> = <span class="n">unary_op</span> <span class="n">expr</span> ;
+<span class="n">binary_expr</span> = <span class="n">expr</span> <span class="n">binary_op</span> <span class="n">expr</span> ;
+<span class="n">unary_op</span>  = <span class="s">"+"</span> <span class="k">|</span> <span class="s">"-"</span> <span class="k">|</span> <span class="s">"!"</span> ;
+<span class="n">binary_op</span> = <span class="s">"+"</span> <span class="k">|</span> <span class="s">"-"</span> <span class="k">|</span> <span class="s">"*"</span> <span class="k">|</span> <span class="s">"/"</span> <span class="k">|</span> <span class="s">"^"</span> <span class="k">|</span> <span class="s">"=="</span> <span class="k">|</span> <span class="s">"!="</span> <span class="k">|</span> <span class="s">"&lt;"</span> <span class="k">|</span> <span class="s">"&lt; "</span> <span class="k">|</span> <span class="s">"&gt;"</span> <span class="k">|</span> <span class="s">"&gt;="</span> <span class="k">|</span> <span class="s">"&amp;&amp;"</span> <span class="k">|</span> <span class="s">"||"</span> ;
+</code></pre></div>
+<p><strong>调用与索引的区分</strong>：调用与索引在字面上分离——<code>call_expr</code> 使用圆括号，<code>index_expr</code> 使用方括号 <code>index_suffix</code>。圆括号索引（<code>call_or_index_expr</code>）已退役，旧写法触发 <code>E-INDEX-PAREN-RETIRED</code>。</p>
+<p><strong>微分糖衣</strong>：<code>u/x</code> 在满足 <a href="../language-spec/expressions/">语言规范 §8.5</a> 的条件时可解释为 <code>d(u, x)</code>；<code>u/x/y</code> 是非法的链式糖衣，发 <code>E-CHAIN-DERIV</code>。</p>
+<h3 id="spec-10-1-内建标准函数">10.1 内建标准函数</h3>
+<div class="highlight"><pre><span></span><code><span class="n">builtin_call</span> = ( <span class="s">"sqrt"</span> <span class="k">|</span> <span class="s">"abs"</span> <span class="k">|</span> <span class="s">"exp"</span> <span class="k">|</span> <span class="s">"log"</span> <span class="k">|</span> <span class="s">"sin"</span> <span class="k">|</span> <span class="s">"cos"</span> <span class="k">|</span> <span class="s">"tan"</span>
+               <span class="k">|</span> <span class="s">"asin"</span> <span class="k">|</span> <span class="s">"acos"</span> <span class="k">|</span> <span class="s">"atan"</span>
+               <span class="k">|</span> <span class="s">"atan2"</span> <span class="k">|</span> <span class="s">"mod"</span> <span class="k">|</span> <span class="s">"sign"</span>
+               <span class="k">|</span> <span class="s">"max"</span> <span class="k">|</span> <span class="s">"min"</span> )
+               <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+</code></pre></div>
+<p><code>builtin_call</code> 是 <code>call_expr</code> 的特殊形式；签名检查按 <a href="../language-spec/expressions/">语言规范 §8.7</a> 执行。</p>
+<blockquote>
+<p><strong>关于 <code>frac</code>：</strong> 它<strong>不在</strong> <code>builtin_call</code> 产生式中。<code>frac(a, b)</code> 是除法运算符的显式无歧义前缀写法（<a href="../language-spec/expressions/">语言规范 §8.5.2</a>），由 parser 在 <code>call_expr</code> / <code>builtin_call</code> 之前特判，<strong>不</strong>进函数解析。详见语言规范 §8.5 的"调用形语法的三个范畴"分层。EBNF 中它由 <code>frac_call</code> 单列产生式表达：</p>
+<div class="highlight"><pre><span></span><code><span class="n">frac_call</span> = <span class="s">"frac"</span> <span class="s">"("</span> <span class="n">expr</span> <span class="s">","</span> <span class="n">expr</span> <span class="s">")"</span> ;
+</code></pre></div>
+<p>此产生式与 <code>call_expr</code> / <code>builtin_call</code> 互斥，由 parser 顺序判定。</p>
+</blockquote>
+<h2 id="spec-第-11-章-类型与字面量">第 11 章 类型与字面量</h2>
+<div class="highlight"><pre><span></span><code><span class="n">type_annot</span> = <span class="s">"::"</span> <span class="n">type_spec</span> ;
+<span class="n">type_spec</span>  = <span class="s">"int"</span> <span class="k">|</span> <span class="s">"real"</span> <span class="k">|</span> <span class="s">"bool"</span> <span class="k">|</span> <span class="s">"string"</span> <span class="k">|</span> <span class="s">"cplx"</span> <span class="k">|</span> <span class="s">"ten"</span> <span class="s">"("</span> <span class="n">type_rank</span> <span class="s">")"</span> ;
+<span class="n">type_rank</span>  = <span class="n">integer</span> <span class="k">|</span> <span class="n">ident</span> ;
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">literal</span>    = <span class="n">real</span> <span class="k">|</span> <span class="n">integer</span> <span class="k">|</span> <span class="n">string_lit</span> <span class="k">|</span> <span class="n">bool_lit</span> ;
+<span class="n">bool_lit</span>   = <span class="s">"true"</span> <span class="k">|</span> <span class="s">"false"</span> ;
+</code></pre></div>
+<p>字面量、词法规则与类型推断边界见 <a href="../language-spec/lexical/">语言规范 §3.4</a>、§5。</p>
+<h2 id="spec-第-12-章-通用记号">第 12 章 通用记号</h2>
+<div class="highlight"><pre><span></span><code><span class="n">named_arg_list</span>     = <span class="n">named_arg</span> <span class="k">{</span> <span class="s">","</span> <span class="n">named_arg</span> <span class="k">}</span> ;
+<span class="n">named_arg</span>          = ( <span class="n">field_ref</span> <span class="k">|</span> <span class="n">ident</span> ) <span class="s">"="</span> <span class="n">expr</span> ;
+<span class="n">named_assign_list</span> = <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">arg_list</span>           = <span class="n">arg</span> <span class="k">{</span> <span class="s">","</span> <span class="n">arg</span> <span class="k">}</span> ;
+<span class="n">arg</span>                = <span class="n">expr</span> <span class="k">|</span> <span class="n">named_arg</span> ;
+<span class="n">io_arg_list</span>        = <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">expr_list</span>          = <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">ident_list</span>         = <span class="n">ident</span> <span class="k">{</span> <span class="s">","</span> <span class="n">ident</span> <span class="k">}</span> ;
+</code></pre></div>
+<p><code>named_arg</code> 用于<strong>公式调用</strong>的具名键必须带 <code>#</code>，即 <code>field_ref "=" arg</code>，否则触发 <code>E-FORMULA-PORT</code>。<code>material</code> / <code>parameter</code> 等声明内的 <code>named_value = ident [ "=" expr ]</code> 不受影响。</p>
+<h2 id="spec-第-13-章-i-o-逻辑域">第 13 章 I/O 逻辑域</h2>
+<div class="highlight"><pre><span></span><code><span class="n">io_target_ext</span> = <span class="s">"mhs"</span> ;
+</code></pre></div>
+<p><code>io_target</code> 在 §9.3 中定义；<code>mhs</code> 是 I/O 逻辑域之一，由 <code>mhs_io_stmt</code>（§5.2）单独产生式引用。</p>
+<h2 id="spec-第-14-章-词法">第 14 章 词法</h2>
+<h3 id="spec-14-1-标识符与限定名">14.1 标识符与限定名</h3>
+<div class="highlight"><pre><span></span><code><span class="n">ident</span>          = /<span class="k">[</span><span class="n">A-Za-z_</span><span class="k">][</span><span class="n">A-Za-z0-9_</span><span class="k">]</span>*/ ;
+<span class="n">qualified_name</span> = <span class="n">ident</span> <span class="k">{</span> <span class="s">"."</span> <span class="n">ident</span> <span class="k">}</span> ;
+<span class="n">field_ref</span>      = <span class="s">"#"</span> <span class="n">ident</span> ;
+<span class="n">field_name</span>     = <span class="s">"#"</span> <span class="n">ident</span> ;   <span class="cm">(* 与 field_ref 等价的别名 *)</span>
+</code></pre></div>
+<p><code>qualified_name</code> 中的点号是逻辑名的一部分，不表示成员访问。</p>
+<p><code>ident</code> 不含保留关键字（§14.4），因此 <code>#field</code>、<code>#model</code> 之类不是合法场名；规范正文中的 <code>#field(...)</code> 只是元记号（§4.2）。</p>
+<h3 id="spec-14-2-字面量正则">14.2 字面量正则</h3>
+<div class="highlight"><pre><span></span><code><span class="n">string_lit</span> = /<span class="s">"([^"</span>\\<span class="k">]|</span>\\.)*"/ ;
+<span class="n">integer</span>    = /<span class="k">[</span>0-9<span class="k">]</span>+/ ;
+<span class="n">real</span>       = /<span class="k">[</span>0-9<span class="k">]</span>+ <span class="s">"."</span> <span class="k">[</span>0-9<span class="k">]</span>* (<span class="k">[</span><span class="n">eE</span><span class="k">]</span> <span class="k">[</span>+-<span class="k">]</span>? <span class="k">[</span>0-9<span class="k">]</span>+)?/ ;
+</code></pre></div>
+<p>复数与张量由构造器（<code>|re; im|</code>、<code>ten(...)</code>）生成，不是字面量。</p>
+<h3 id="spec-14-3-注释">14.3 注释</h3>
+<div class="highlight"><pre><span></span><code><span class="o">//</span> 行注释
+<span class="o">/*</span> 块注释 <span class="o">*/</span>
+</code></pre></div>
+<p>遗留的 <code>\</code>、<code>$cc</code>、<code>$c6</code> 之类写法不是 NML 注释。</p>
+<h3 id="spec-14-4-关键字">14.4 关键字</h3>
+<p>下列字符串在 NML 中是保留关键字，不能用作 <code>ident</code>：</p>
+<div class="highlight"><pre><span></span><code>model formula algorithm workflow function element quadrature
+field
+coordinate coor unknown unkn material mate parameter para
+runtime runt sample
+stiffness stif damping damp mass load residual jacobian
+initial precompute equation solution
+start solve read write log
+default
+if else for in while repeat until match case with end
+return
+int real bool string cplx ten true false
+unod self mhs sys mesh mat bc result info warn warning error
+ref
+</code></pre></div>
+<p><code>field</code> 在文法中只出现在两处：<code>model</code> 体内的 <code>field_block</code> 块头（§4.1）与弃用的 <code>legacy_field_param</code>（§6）。</p>
+<h3 id="spec-14-5-换行">14.5 换行</h3>
+<div class="highlight"><pre><span></span><code><span class="n">nl</span> = /(\<span class="n">r</span>?\<span class="n">n</span>)+/ ;
+</code></pre></div>
+<p><code>nl</code> 是语句分隔符，匹配一个或多个换行。块结构（<code>... end</code>）的 <code>end</code> 单独占一行。</p>
+<h2 id="spec-第-15-章-保留扩展槽位">第 15 章 保留扩展槽位</h2>
+<p>下列槽位是为尚未定义的专用规范预留的语法位置，<strong>当前未启用</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>槽位</th>
+<th>拟支持的资源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top_level</code> 的新增分支</td>
+<td>例如 <code>fvm-transport</code> 专用规范下的 <code>flux</code> 资源</td>
+</tr>
+</tbody>
+</table>
+<p>专用规范在引入新的 <code>top_level</code> 分支时，必须：</p>
+<ol>
+<li>写出完整的 EBNF 产生式，作为本文件 <code>top_level</code> 多选的一支。</li>
+<li>在该专用规范的文档中给出语义约束、诊断码与示例。</li>
+<li>在该专用规范的文档中登记新扩展，并明确对核心语言的最小侵入面。</li>
+</ol>
+<hr />
+<h2 id="spec-附录-a-本文件与既有规范文档的对应关系">附录 A 本文件与既有规范文档的对应关系</h2>
+<table>
+<thead>
+<tr>
+<th>本文件章节</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§3-§14（程序、顶层资源、model/formula/algorithm/workflow/function、语句、表达式、类型、记号、I/O、词法）</td>
+<td><a href="../language-spec/lexical/">语言规范 §3-§15</a></td>
+</tr>
+<tr>
+<td>附录 B 完整文法</td>
+<td>无外部来源：本文件 §2-§14 产生式的机械汇总</td>
+</tr>
+</tbody>
+</table>
+<h2 id="spec-附录-b-完整文法">附录 B 完整文法</h2>
+<p>本附录把 §2-§14 出现的全部产生式<strong>机械汇总</strong>到一处，便于一次性检索、复制进 parser 生成器或做交叉校验。
+它不引入任何新产生式：<strong>权威仍在各章正文</strong>，本附录与正文不一致时以正文为准（正文含每个产生式的语义说明与约束）。
+同一产生式在正文多章出现时（<code>field_ref</code> / <code>field_name</code>），此处只列首次定义。</p>
+<div class="highlight"><pre><span></span><code><span class="cm">(* ===== 第 2 章 程序结构 ===== *)</span>
+<span class="n">program</span> = <span class="k">{</span> <span class="n">top_level</span> <span class="k">}</span> ;
+
+<span class="cm">(* ===== 第 3 章 顶层资源 ===== *)</span>
+<span class="n">top_level</span> =
+    <span class="n">model_decl</span>
+  <span class="k">|</span> <span class="n">formula_decl</span>
+  <span class="k">|</span> <span class="n">algorithm_decl</span>
+  <span class="k">|</span> <span class="n">workflow_decl</span>
+  <span class="k">|</span> <span class="n">function_decl</span> ;
+
+<span class="cm">(* ===== 第 4 章 model 与计算场 ===== *)</span>
+<span class="n">model_decl</span> = <span class="s">"model"</span> <span class="n">ident</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">model_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">model_item</span> = <span class="n">attr_assign</span> <span class="k">|</span> <span class="n">field_block</span> <span class="k">|</span> <span class="n">model_workflow_block</span> <span class="k">|</span> <span class="n">legacy_bare_field_decl</span> ;
+<span class="n">attr_assign</span> = <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> ;
+<span class="n">field_block</span> = <span class="s">"field"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">field_decl</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">legacy_bare_field_decl</span> = <span class="n">field_decl</span> ;
+<span class="n">field_decl</span> = <span class="n">field_head</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">field_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">field_head</span> = <span class="n">canonical_field_head</span> <span class="k">|</span> <span class="n">legacy_field_head</span> ;
+<span class="n">canonical_field_head</span> = <span class="n">field_name</span> <span class="n">algorithm_call</span> ;
+<span class="n">legacy_field_head</span> = <span class="n">field_name</span> <span class="n">algorithm_call</span> <span class="s">"&lt;-"</span> <span class="n">field_list</span> ;
+<span class="n">field_name</span> = <span class="s">"#"</span> <span class="n">ident</span> ;
+<span class="n">field_list</span> = <span class="n">field_name</span> <span class="k">{</span> <span class="n">field_name</span> <span class="k">}</span> ;
+<span class="n">algorithm_call</span> = <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> ;
+<span class="n">field_item</span> = <span class="n">formula_call</span> <span class="k">|</span> <span class="n">inline_formula_decl</span> <span class="k">|</span> <span class="n">attr_assign</span> ;
+<span class="n">formula_call</span> = <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">formula_call_arg_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="k">|</span> <span class="n">ref_call</span> <span class="k">|</span> <span class="n">legacy_hyphen_ref</span> ;
+<span class="n">formula_call_arg_list</span> = <span class="n">formula_call_arg</span> <span class="k">{</span> <span class="s">","</span> <span class="n">formula_call_arg</span> <span class="k">}</span> ;
+<span class="n">formula_call_arg</span> = <span class="n">field_name</span> <span class="k">|</span> <span class="n">named_field_arg</span> ;
+<span class="n">named_field_arg</span> = <span class="n">field_name</span> <span class="s">"="</span> <span class="n">field_name</span> ;
+<span class="n">inline_formula_decl</span> = <span class="s">"formula"</span> <span class="k">[</span> <span class="s">":"</span> <span class="n">formula_kind</span> <span class="k">]</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">inline_formula_input_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">formula_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">inline_formula_input_list</span> = <span class="n">inline_formula_input</span> <span class="k">{</span> <span class="s">","</span> <span class="n">inline_formula_input</span> <span class="k">}</span> ;
+<span class="n">inline_formula_input</span> = <span class="n">field_name</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">ref_call</span> = <span class="s">"ref"</span> <span class="s">"("</span> <span class="n">string_lit</span> <span class="s">")"</span> ;
+<span class="n">legacy_hyphen_ref</span> = <span class="n">ident</span> <span class="s">"-"</span> <span class="n">ident</span> <span class="k">{</span> <span class="s">"-"</span> <span class="n">ident</span> <span class="k">}</span> ;
+
+<span class="cm">(* ===== 第 5 章 formula ===== *)</span>
+<span class="n">formula_decl</span> = <span class="s">"formula"</span> <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">formula_port_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="k">[</span> <span class="s">":"</span> <span class="n">formula_kind</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">formula_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">formula_kind</span>       = <span class="s">"domain"</span> <span class="k">|</span> <span class="s">"boundary"</span> <span class="k">|</span> <span class="s">"interface"</span> <span class="k">|</span> <span class="s">"source"</span> ;
+<span class="n">formula_port_list</span>  = <span class="n">formula_port</span> <span class="k">{</span> <span class="s">","</span> <span class="n">formula_port</span> <span class="k">}</span> ;
+<span class="n">formula_port</span>       = <span class="n">field_ref</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">field_ref</span>          = <span class="s">"#"</span> <span class="n">ident</span> ;
+<span class="n">formula_item</span> =
+    <span class="n">coor_decl</span>
+  <span class="k">|</span> <span class="n">unknown_stmt</span>
+  <span class="k">|</span> <span class="n">material_stmt</span>
+  <span class="k">|</span> <span class="n">parameter_stmt</span>
+  <span class="k">|</span> <span class="n">runtime_stmt</span>
+  <span class="k">|</span> <span class="n">sample_stmt</span>
+  <span class="k">|</span> <span class="n">quadrature_stmt</span>
+  <span class="k">|</span> <span class="n">array_stmt</span>
+  <span class="k">|</span> <span class="n">weak_stmt</span>
+  <span class="k">|</span> <span class="n">proj_stmt</span>
+  <span class="k">|</span> <span class="n">elem_over</span>
+  <span class="k">|</span> <span class="n">integ_over</span>
+  <span class="k">|</span> <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span>
+  <span class="k">|</span> <span class="n">mhs_io_stmt</span> ;
+<span class="n">coor_decl</span>       = ( <span class="s">"coordinate"</span> <span class="k">|</span> <span class="s">"coor"</span> ) <span class="s">"("</span> <span class="n">ident_list</span>
+                  <span class="k">[</span> <span class="s">","</span> <span class="s">"source"</span> <span class="s">"="</span> <span class="n">ident</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">unknown_stmt</span>    = ( <span class="s">"unknown"</span> <span class="k">|</span> <span class="s">"unkn"</span> ) <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">material_stmt</span>   = ( <span class="s">"material"</span> <span class="k">|</span> <span class="s">"mate"</span> ) <span class="s">"("</span> <span class="k">[</span> <span class="n">named_value_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">parameter_stmt</span>  = ( <span class="s">"parameter"</span> <span class="k">|</span> <span class="s">"para"</span> ) <span class="s">"("</span> <span class="k">[</span> <span class="n">named_value_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">named_value_list</span> = <span class="n">named_value</span> <span class="k">{</span> <span class="s">","</span> <span class="n">named_value</span> <span class="k">}</span> ;
+<span class="n">named_value</span>     = <span class="n">ident</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+<span class="n">runtime_stmt</span>    = ( <span class="s">"runtime"</span> <span class="k">|</span> <span class="s">"runt"</span> ) <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">sample_stmt</span>     = <span class="s">"sample"</span> <span class="s">"("</span> <span class="n">sample_binding</span> <span class="k">{</span> <span class="s">","</span> <span class="n">sample_binding</span> <span class="k">}</span>
+                  <span class="k">[</span> <span class="s">","</span> <span class="s">"layer"</span> <span class="s">"="</span> <span class="n">sample_layer</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">sample_binding</span>  = <span class="n">ident</span> <span class="s">"&lt;-"</span> <span class="n">expr</span> ;
+<span class="n">sample_layer</span>    = <span class="s">"iterate"</span> <span class="k">|</span> <span class="s">"previous"</span> <span class="k">|</span> <span class="s">"committed"</span> ;
+<span class="n">quadrature_stmt</span> = ( <span class="s">"quadrature"</span> <span class="k">|</span> <span class="s">"quad"</span> ) <span class="s">"("</span> <span class="n">ident</span> <span class="s">")"</span> ;
+<span class="n">array_stmt</span>      = <span class="s">"array"</span> <span class="s">"("</span> <span class="n">array_decl</span> <span class="k">{</span> <span class="s">","</span> <span class="n">array_decl</span> <span class="k">}</span> <span class="s">")"</span> ;
+<span class="n">array_decl</span>      = <span class="n">ident</span> <span class="s">"("</span> <span class="n">integer</span> <span class="k">{</span> <span class="s">","</span> <span class="n">integer</span> <span class="k">}</span> <span class="s">")"</span> ;
+<span class="n">mhs_io_stmt</span>     = ( <span class="s">"read"</span> <span class="k">|</span> <span class="s">"write"</span> ) <span class="s">"("</span> <span class="s">"mhs"</span> <span class="s">","</span> <span class="n">ident</span> <span class="s">")"</span> ;
+<span class="n">weak_stmt</span>       = <span class="n">weak_slot</span> <span class="k">[</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> <span class="k">]</span> <span class="s">"="</span> <span class="n">expr</span> ;
+<span class="n">weak_slot</span>       = <span class="s">"mass"</span> <span class="k">|</span> <span class="s">"damp"</span> <span class="k">|</span> <span class="s">"stif"</span> <span class="k">|</span> <span class="s">"stiffness"</span> <span class="k">|</span> <span class="s">"load"</span> <span class="k">|</span> <span class="s">"residual"</span> <span class="k">|</span> <span class="s">"jacobian"</span> ;
+<span class="n">elem_over</span>        = <span class="s">"elem"</span> <span class="s">"("</span> <span class="n">elem_atom</span> <span class="k">{</span> <span class="s">","</span> <span class="n">elem_atom</span> <span class="k">}</span> <span class="s">")"</span> ;
+<span class="n">elem_atom</span>       = <span class="n">ident</span> <span class="k">|</span> <span class="n">ident</span> <span class="s">"-&gt;"</span> <span class="n">ident</span> ;
+<span class="n">integ_over</span>      = <span class="s">"integ"</span> <span class="s">"("</span> <span class="n">ident</span> <span class="s">")"</span> ;
+<span class="n">proj_stmt</span>       = <span class="s">"proj"</span> <span class="s">"("</span> <span class="n">ident</span> <span class="s">"&lt;-"</span> <span class="n">ident</span> <span class="s">")"</span> ;
+
+<span class="cm">(* ===== 第 6 章 algorithm ===== *)</span>
+<span class="n">algorithm_decl</span> = <span class="s">"algorithm"</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">algorithm_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">algorithm_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">algorithm_item</span> =
+    <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">attr_assign</span>
+  <span class="k">|</span> <span class="n">initial_stmt</span>
+  <span class="k">|</span> <span class="n">precompute_block</span>
+  <span class="k">|</span> <span class="n">equation_block</span>
+  <span class="k">|</span> <span class="n">solution_block</span>
+  <span class="k">|</span> <span class="n">domain_attr</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span> ;
+<span class="n">domain_attr</span>        = <span class="s">"domain"</span> <span class="s">"="</span> ( <span class="s">"volume"</span> <span class="k">|</span> <span class="s">"boundary"</span> <span class="k">|</span> <span class="n">ident</span> ) ;
+<span class="n">initial_stmt</span>       = <span class="s">"initial"</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+<span class="n">precompute_block</span>   = <span class="s">"precompute"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">equation_block</span>     = <span class="s">"equation"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">solution_block</span>     = <span class="s">"solution"</span> <span class="n">ident</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">algorithm_param_list</span> = <span class="n">algorithm_param</span> <span class="k">{</span> <span class="s">","</span> <span class="n">algorithm_param</span> <span class="k">}</span> ;
+<span class="n">algorithm_param</span>      = <span class="n">field_name</span> <span class="k">|</span> <span class="n">legacy_field_param</span> <span class="k">|</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+<span class="n">legacy_field_param</span>   = <span class="n">ident</span> <span class="s">"::"</span> <span class="s">"field"</span> ;
+
+<span class="cm">(* ===== 第 7 章 workflow ===== *)</span>
+<span class="n">workflow_decl</span> = <span class="s">"workflow"</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">workflow_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">workflow_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">model_workflow_block</span> = <span class="s">"workflow"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">workflow_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">workflow_item</span> =
+    <span class="n">workflow_call</span>
+  <span class="k">|</span> <span class="n">start_stmt</span>
+  <span class="k">|</span> <span class="n">solve_stmt</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span> ;
+<span class="n">workflow_call</span> = <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> ;
+<span class="n">start_stmt</span>    = <span class="s">"start"</span>  <span class="s">"("</span> <span class="n">field_name</span> <span class="k">[</span> <span class="s">","</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">solve_stmt</span>    = <span class="s">"solve"</span>  <span class="s">"("</span> <span class="n">field_name</span> <span class="k">[</span> <span class="s">","</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">workflow_param_list</span> = <span class="n">workflow_param</span> <span class="k">{</span> <span class="s">","</span> <span class="n">workflow_param</span> <span class="k">}</span> ;
+<span class="n">workflow_param</span> = <span class="n">field_name</span> <span class="k">|</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+
+<span class="cm">(* ===== 第 8 章 function ===== *)</span>
+<span class="n">function_decl</span> = <span class="s">"function"</span> <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">function_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">[</span> <span class="n">type_annot</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">function_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">function_item</span> =
+    <span class="n">coor_decl</span>
+  <span class="k">|</span> <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">return_stmt</span>
+  <span class="k">|</span> <span class="n">call_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span> ;
+<span class="n">return_stmt</span> = <span class="s">"return"</span> <span class="k">[</span> <span class="n">expr_list</span> <span class="k">]</span> ;
+<span class="n">call_stmt</span>   = <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">function_param_list</span> = <span class="n">function_param</span> <span class="k">{</span> <span class="s">","</span> <span class="n">function_param</span> <span class="k">}</span> ;
+<span class="n">function_param</span>      = <span class="n">ident</span> <span class="n">type_annot</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+
+<span class="cm">(* ===== 第 9 章 语句与控制流 ===== *)</span>
+<span class="n">statement</span> =
+    <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">call_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span>
+  <span class="k">|</span> <span class="n">control_stmt</span> ;
+<span class="n">control_stmt</span> = <span class="n">if_stmt</span> <span class="k">|</span> <span class="n">for_stmt</span> <span class="k">|</span> <span class="n">while_stmt</span> <span class="k">|</span> <span class="n">repeat_stmt</span> <span class="k">|</span> <span class="n">match_stmt</span> <span class="k">|</span> <span class="n">with_stmt</span> ;
+<span class="n">if_stmt</span>      = <span class="s">"if"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="k">[</span> <span class="s">"else"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="k">]</span> <span class="s">"end"</span> ;
+<span class="n">for_stmt</span>     = <span class="s">"for"</span> <span class="n">ident</span> <span class="s">"in"</span> <span class="n">range_expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">range_expr</span>   = <span class="n">expr</span> <span class="s">":"</span> <span class="n">expr</span> ;
+<span class="n">while_stmt</span>   = <span class="s">"while"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">repeat_stmt</span>  = <span class="s">"repeat"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"until"</span> <span class="n">expr</span> ;
+<span class="n">match_stmt</span>   = <span class="s">"match"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">case_clause</span> <span class="k">}</span> <span class="k">[</span> <span class="n">default_clause</span> <span class="k">]</span> <span class="s">"end"</span> ;
+<span class="n">case_clause</span>  = <span class="s">"case"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> ;
+<span class="n">default_clause</span> = <span class="s">"default"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> ;
+<span class="n">with_stmt</span>    = <span class="s">"with"</span> <span class="n">named_assign_list</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">io_stmt</span>     = ( <span class="s">"read"</span> <span class="k">|</span> <span class="s">"write"</span> ) <span class="s">"("</span>
+              ( <span class="n">io_target</span> <span class="k">[</span> <span class="s">","</span> <span class="n">io_arg_list</span> <span class="k">]</span>
+              <span class="k">|</span> <span class="n">bc_target</span> <span class="s">","</span> <span class="n">ident_list</span> ) <span class="s">")"</span> ;
+<span class="n">io_target</span>   = <span class="s">"sys"</span> <span class="k">|</span> <span class="s">"mesh"</span> <span class="k">|</span> <span class="s">"mat"</span> <span class="k">|</span> <span class="s">"result"</span> <span class="k">|</span> <span class="s">"log"</span> <span class="k">|</span> <span class="n">state_target</span> <span class="k">|</span> <span class="n">ident</span> ;
+<span class="n">bc_target</span>   = <span class="s">"bc"</span> <span class="s">"("</span> <span class="n">field_name</span> <span class="s">")"</span> ;
+<span class="n">state_target</span> = <span class="s">"unod"</span> <span class="k">[</span> <span class="s">"("</span> <span class="n">state_owner</span> <span class="s">")"</span> <span class="k">]</span> ;
+<span class="n">state_owner</span>  = <span class="s">"self"</span> <span class="k">|</span> <span class="n">field_name</span> ;
+<span class="n">log_stmt</span>     = <span class="s">"log"</span> <span class="s">"("</span> <span class="n">log_level</span> <span class="s">","</span> <span class="n">arg_list</span> <span class="s">")"</span> ;
+<span class="n">log_level</span>    = <span class="s">"info"</span> <span class="k">|</span> <span class="s">"warn"</span> <span class="k">|</span> <span class="s">"warning"</span> <span class="k">|</span> <span class="s">"error"</span> ;
+<span class="n">external_call</span>      = <span class="s">"$"</span> <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">external_call_stmt</span> = <span class="n">external_call</span> ;
+<span class="n">external_call_expr</span> = <span class="n">external_call</span> ;
+<span class="n">decl_stmt</span> = <span class="n">ident</span> <span class="k">{</span> <span class="n">type_annot</span> <span class="k">}</span> <span class="k">[</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">]</span> ;
+<span class="n">assignment</span> = <span class="n">lhs</span> <span class="n">assign_op</span> <span class="n">expr</span> ;
+<span class="n">lhs</span> = <span class="n">index_lhs</span> <span class="k">|</span> <span class="n">typed_lhs</span> <span class="k">|</span> <span class="n">tuple_lhs</span> <span class="k">|</span> <span class="n">ident</span> ;
+<span class="n">typed_lhs</span>  = <span class="n">ident</span> <span class="n">type_annot</span> <span class="k">{</span> <span class="n">type_annot</span> <span class="k">}</span> ;
+<span class="n">tuple_lhs</span>  = <span class="n">ident</span> <span class="s">","</span> <span class="n">ident</span> <span class="k">{</span> <span class="s">","</span> <span class="n">ident</span> <span class="k">}</span> ;
+<span class="n">index_lhs</span>  = <span class="n">qualified_name</span> <span class="n">index_suffix</span> ;
+<span class="n">assign_op</span>  = <span class="s">"="</span> <span class="k">|</span> <span class="s">"+="</span> <span class="k">|</span> <span class="s">"-="</span> <span class="k">|</span> <span class="s">"*="</span> <span class="k">|</span> <span class="s">"/="</span> ;
+
+<span class="cm">(* ===== 第 10 章 表达式 ===== *)</span>
+<span class="n">expr</span> =
+    <span class="n">literal</span>
+  <span class="k">|</span> <span class="n">ident</span>
+  <span class="k">|</span> <span class="n">field_name</span>
+  <span class="k">|</span> <span class="n">tensor_expr</span>
+  <span class="k">|</span> <span class="n">complex_expr</span>
+  <span class="k">|</span> <span class="n">weak_test_expr</span>
+  <span class="k">|</span> <span class="n">weak_pair_expr</span>
+  <span class="k">|</span> <span class="n">call_expr</span>
+  <span class="k">|</span> <span class="n">index_expr</span>
+  <span class="k">|</span> <span class="n">external_call_expr</span>
+  <span class="k">|</span> <span class="n">unary_expr</span>
+  <span class="k">|</span> <span class="n">binary_expr</span>
+  <span class="k">|</span> <span class="s">"("</span> <span class="n">expr</span> <span class="s">")"</span> ;
+<span class="n">tensor_expr</span>      = <span class="s">"ten"</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">tensor_items</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">tensor_items</span>     = <span class="n">tensor_item</span> <span class="k">{</span> <span class="s">","</span> <span class="n">tensor_item</span> <span class="k">}</span> ;
+<span class="n">tensor_item</span>      = <span class="n">expr</span> <span class="k">|</span> <span class="s">"("</span> <span class="n">tensor_items</span> <span class="s">")"</span> ;
+<span class="n">complex_expr</span>     = <span class="s">"|"</span> <span class="n">expr</span> <span class="s">";"</span> <span class="n">expr</span> <span class="s">"|"</span> ;
+<span class="n">weak_test_expr</span>   = <span class="s">"["</span> <span class="n">expr</span> <span class="s">"]"</span> ;
+<span class="n">weak_pair_expr</span>   = <span class="s">"["</span> <span class="n">expr</span> <span class="s">";"</span> <span class="n">expr</span> <span class="s">"]"</span> ;
+<span class="n">call_expr</span>        = <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">index_expr</span>       = <span class="n">expr</span> <span class="n">index_suffix</span> ;
+<span class="n">index_suffix</span>     = <span class="s">"["</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">"]"</span> ;
+<span class="n">index_list</span>       = <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">unary_expr</span> = <span class="n">unary_op</span> <span class="n">expr</span> ;
+<span class="n">binary_expr</span> = <span class="n">expr</span> <span class="n">binary_op</span> <span class="n">expr</span> ;
+<span class="n">unary_op</span>  = <span class="s">"+"</span> <span class="k">|</span> <span class="s">"-"</span> <span class="k">|</span> <span class="s">"!"</span> ;
+<span class="n">binary_op</span> = <span class="s">"+"</span> <span class="k">|</span> <span class="s">"-"</span> <span class="k">|</span> <span class="s">"*"</span> <span class="k">|</span> <span class="s">"/"</span> <span class="k">|</span> <span class="s">"^"</span> <span class="k">|</span> <span class="s">"=="</span> <span class="k">|</span> <span class="s">"!="</span> <span class="k">|</span> <span class="s">"&lt;"</span> <span class="k">|</span> <span class="s">"&lt; "</span> <span class="k">|</span> <span class="s">"&gt;"</span> <span class="k">|</span> <span class="s">"&gt;="</span> <span class="k">|</span> <span class="s">"&amp;&amp;"</span> <span class="k">|</span> <span class="s">"||"</span> ;
+<span class="n">builtin_call</span> = ( <span class="s">"sqrt"</span> <span class="k">|</span> <span class="s">"abs"</span> <span class="k">|</span> <span class="s">"exp"</span> <span class="k">|</span> <span class="s">"log"</span> <span class="k">|</span> <span class="s">"sin"</span> <span class="k">|</span> <span class="s">"cos"</span> <span class="k">|</span> <span class="s">"tan"</span>
+               <span class="k">|</span> <span class="s">"asin"</span> <span class="k">|</span> <span class="s">"acos"</span> <span class="k">|</span> <span class="s">"atan"</span>
+               <span class="k">|</span> <span class="s">"atan2"</span> <span class="k">|</span> <span class="s">"mod"</span> <span class="k">|</span> <span class="s">"sign"</span>
+               <span class="k">|</span> <span class="s">"max"</span> <span class="k">|</span> <span class="s">"min"</span> )
+               <span class="s">"("</span> <span class="k">[</span> <span class="n">arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">frac_call</span> = <span class="s">"frac"</span> <span class="s">"("</span> <span class="n">expr</span> <span class="s">","</span> <span class="n">expr</span> <span class="s">")"</span> ;
+
+<span class="cm">(* ===== 第 11 章 类型与字面量 ===== *)</span>
+<span class="n">type_annot</span> = <span class="s">"::"</span> <span class="n">type_spec</span> ;
+<span class="n">type_spec</span>  = <span class="s">"int"</span> <span class="k">|</span> <span class="s">"real"</span> <span class="k">|</span> <span class="s">"bool"</span> <span class="k">|</span> <span class="s">"string"</span> <span class="k">|</span> <span class="s">"cplx"</span> <span class="k">|</span> <span class="s">"ten"</span> <span class="s">"("</span> <span class="n">type_rank</span> <span class="s">")"</span> ;
+<span class="n">type_rank</span>  = <span class="n">integer</span> <span class="k">|</span> <span class="n">ident</span> ;
+<span class="n">literal</span>    = <span class="n">real</span> <span class="k">|</span> <span class="n">integer</span> <span class="k">|</span> <span class="n">string_lit</span> <span class="k">|</span> <span class="n">bool_lit</span> ;
+<span class="n">bool_lit</span>   = <span class="s">"true"</span> <span class="k">|</span> <span class="s">"false"</span> ;
+
+<span class="cm">(* ===== 第 12 章 通用记号 ===== *)</span>
+<span class="n">named_arg_list</span>     = <span class="n">named_arg</span> <span class="k">{</span> <span class="s">","</span> <span class="n">named_arg</span> <span class="k">}</span> ;
+<span class="n">named_arg</span>          = ( <span class="n">field_ref</span> <span class="k">|</span> <span class="n">ident</span> ) <span class="s">"="</span> <span class="n">expr</span> ;
+<span class="n">named_assign_list</span> = <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">ident</span> <span class="s">"="</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">arg_list</span>           = <span class="n">arg</span> <span class="k">{</span> <span class="s">","</span> <span class="n">arg</span> <span class="k">}</span> ;
+<span class="n">arg</span>                = <span class="n">expr</span> <span class="k">|</span> <span class="n">named_arg</span> ;
+<span class="n">io_arg_list</span>        = <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">expr_list</span>          = <span class="n">expr</span> <span class="k">{</span> <span class="s">","</span> <span class="n">expr</span> <span class="k">}</span> ;
+<span class="n">ident_list</span>         = <span class="n">ident</span> <span class="k">{</span> <span class="s">","</span> <span class="n">ident</span> <span class="k">}</span> ;
+
+<span class="cm">(* ===== 第 13 章 I/O 逻辑域 ===== *)</span>
+<span class="n">io_target_ext</span> = <span class="s">"mhs"</span> ;
+
+<span class="cm">(* ===== 第 14 章 词法 ===== *)</span>
+<span class="n">ident</span>          = /<span class="k">[</span><span class="n">A-Za-z_</span><span class="k">][</span><span class="n">A-Za-z0-9_</span><span class="k">]</span>*/ ;
+<span class="n">qualified_name</span> = <span class="n">ident</span> <span class="k">{</span> <span class="s">"."</span> <span class="n">ident</span> <span class="k">}</span> ;
+<span class="n">string_lit</span> = /<span class="s">"([^"</span>\\<span class="k">]|</span>\\.)*"/ ;
+<span class="n">integer</span>    = /<span class="k">[</span>0-9<span class="k">]</span>+/ ;
+<span class="n">real</span>       = /<span class="k">[</span>0-9<span class="k">]</span>+ <span class="s">"."</span> <span class="k">[</span>0-9<span class="k">]</span>* (<span class="k">[</span><span class="n">eE</span><span class="k">]</span> <span class="k">[</span>+-<span class="k">]</span>? <span class="k">[</span>0-9<span class="k">]</span>+)?/ ;
+<span class="n">nl</span> = /(\<span class="n">r</span>?\<span class="n">n</span>)+/ ;
+</code></pre></div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="../assets/js/render-katex.js"></script>
+      
+        <script src="../assets/js/theme.js"></script>
+      
+    
+  </body>
+</html>

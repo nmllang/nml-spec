@@ -1,0 +1,3114 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://spec.nml-lang.org/v0.5/terminology/">
+      
+      
+        <link rel="prev" href="../reference/preprocess-file-format/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>术语与用语规范 - NML 规范 v0.5</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/css/tokens.css">
+    
+      <link rel="stylesheet" href="../assets/css/spec.css">
+    
+      <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("规范 v0.5",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nml-v05-draft" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      <header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="页眉">
+    <a href="https://nml-lang.org/" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">规范 v0.5</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NML 规范 v0.5" class="md-nav__button md-logo" aria-label="NML 规范 v0.5" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NML 规范 v0.5
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言规范
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言规范
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/lexical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/domain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-spec/appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebnf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../programming-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准库
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/preprocess-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预处理格式
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-1-章-术语表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 章 术语表
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 1 章 术语表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-1-语言层-核心语言与资源" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 语言层：核心语言与资源
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-2-数学基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 数学基础
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-3-状态-逻辑域与生命周期" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 状态、逻辑域与生命周期
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-4-学科与算例用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 学科与算例用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-2-章-用语对照" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章 用语对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 2 章 用语对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-1-数学用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 数学用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-2-译名与写法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 译名与写法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-3-编程用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 编程用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-3-章-代码标识与旧称索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 章 代码标识与旧称索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-a-中英索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 A 中英索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-b-英中索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 B 英中索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-1-章-术语表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 章 术语表
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 1 章 术语表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-1-语言层-核心语言与资源" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 语言层：核心语言与资源
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-2-数学基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 数学基础
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-3-状态-逻辑域与生命周期" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 状态、逻辑域与生命周期
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-4-学科与算例用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 学科与算例用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-2-章-用语对照" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章 用语对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 2 章 用语对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-1-数学用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 数学用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-2-译名与写法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 译名与写法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-3-编程用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 编程用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-3-章-代码标识与旧称索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 章 代码标识与旧称索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-a-中英索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 A 中英索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-附录-b-英中索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录 B 英中索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+<aside class="spec-status" data-status="draft">NML 0.5 · 工作草案，内容可能调整</aside>
+
+
+                  
+
+
+
+<h1 id="nml-v05-draft">NML v0.5-draft 术语与用语规范</h1>
+<p>状态：草案
+层：<strong>元层</strong>（横切全部文档，不定义语言语义）
+更新时间：2026-09-15</p>
+<blockquote>
+<p>本文件是 NML 文档集的<strong>唯一术语权威</strong>。它做三件事：给出每个术语的中英文对照与定义、规定全文档集统一采用的中文表达、提供按代码标识与旧称反查术语的索引。</p>
+<p><strong>本文件不定义语言语义。</strong> 术语的定义只说明"这个词指什么"，不说明"语言怎么处理它"——后者归<a href="../language-spec/">语言规范</a>与各层专用规范。二者冲突时，以规范正文为准，并回修本文件。</p>
+</blockquote>
+<h2 id="spec-目录">目录</h2>
+<ul>
+<li>第 1 章　术语表</li>
+<li>第 2 章　用语对照</li>
+<li>第 3 章　代码标识与旧称索引</li>
+<li>附录 A　中英索引</li>
+<li>附录 B　英中索引</li>
+</ul>
+<hr />
+<h2 id="spec-第-1-章-术语表">第 1 章　术语表</h2>
+<p>词条按所属层分节：1.1 语言层与资源、1.2 数学基础、1.3 状态与逻辑域、1.4 学科与算例用语。</p>
+<p><strong>三层术语体系</strong>：<strong>数学层</strong>（1.2 数学基础中的对象）尽量直接采用国际计算数学已经稳定的名称，不另造同义词；
+<strong>NML 组织层</strong>（1.1 语言层与资源）是 NML 自己的程序组织概念；<strong>运行时层</strong>（1.3 状态与逻辑域）采用软件工程与 CAE 领域的通行语言，
+不与数学对象混用。1.4 为学科与算例用语。</p>
+<p><strong>命名纪律的适用边界</strong>：通用的命名直觉（<code>field</code> 指数学场、<code>domain</code> 指数学或几何区域、<code>form</code> 指变分形式、<code>state</code> 指运行与历史状态）
+<strong>只约束本文件今后新增的词条</strong>；对已经全库落地的既有名称一律<strong>豁免</strong>。既有名称与国际用法发生字面对撞时，采用
+"<strong>定义内澄清</strong>"处理——在定义与适用范围列写明它不是什么、边界在哪里，而不是付全库改名的代价。
+本文件已按此处理的既有名称：<code>计算场</code>（不是数学意义上的场，见 §1.1）、<code>逻辑域</code>（"域"指数据分类与生成期分派，不是 <span class="arithmatex">\(\Omega\)</span>，见 §1.3）、
+<code>积分测度因子</code>（源自坐标变换与降维，不是体积，见 §1.2）。</p>
+<p>各列含义：<strong>中文</strong>为全文档集统一采用的名称；<strong>英文</strong>为对照名称（英文出现在索引中，不因此成为可用的代码别名）；<strong>标识</strong>为代码中可见的记号；<strong>定义</strong>回答"它是什么"；<strong>适用范围与区别</strong>给出易混点、使用检查提示与已裁定的结论。</p>
+<h3 id="spec-1-1-语言层-核心语言与资源">1.1 语言层：核心语言与资源</h3>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>标识</th>
+<th>定义</th>
+<th>适用范围与区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资源</td>
+<td>resource</td>
+<td>—</td>
+<td>供模型引用的具名声明单元，用于描述公式、单元、算法等可复用内容</td>
+<td>引用时须同时核对种类、名称、坐标要求、参数和版本；名字相同不保证不同库中的内容相同。本表不据此规定核心语言的资源种类总数</td>
+</tr>
+<tr>
+<td>领域资源</td>
+<td>domain resource</td>
+<td><code>formula</code> / <code>model</code> / <code>algorithm</code> / <code>workflow</code></td>
+<td>承载领域语义的顶层资源：弱形式装配体、分析模型、局部装配与解更新、分析调度各占一类</td>
+<td>顶层资源共五种：这四类加通用程序单位 <code>function</code>。<code>function</code> 不是领域资源（它是任何语言都有的通用概念），<code>element</code> / <code>quadrature</code> 也不是领域资源。计数时「顶层五种」与「领域四类」并存，必须写明所指，不得只说「五类核心资源」</td>
+</tr>
+<tr>
+<td>通用程序单位</td>
+<td>function（通用）</td>
+<td><code>function</code></td>
+<td>把一项可复用计算组织为具名调用的顶层资源，不承载领域语义、不参与领域绑定</td>
+<td>与「辅助函数」条互补：本条说明它在资源分类中的位置（非领域资源），那条说明调用与副作用约定</td>
+</tr>
+<tr>
+<td>编译单元</td>
+<td>compilation unit</td>
+<td>—</td>
+<td>一个 NML 源文件，其中可含多个资源声明</td>
+<td>文件名用于定位源文件，资源名称用于引用声明，两者不是同一个标识。不据此推断导入、链接与缓存规则</td>
+</tr>
+<tr>
+<td>模型定义</td>
+<td>model definition</td>
+<td><code>model</code></td>
+<td>说明计算任务由哪些资源和计算场组成，以及这些对象如何关联</td>
+<td>模型定义组织计算；模型文本是算例的一部分，不等于已配齐数据的可运行交付</td>
+</tr>
+<tr>
+<td>算例</td>
+<td>case</td>
+<td>模型＋数据＋版本＋运行配置</td>
+<td>具有明确模型、输入数据、版本、运行配置和结果验收依据的具体计算问题</td>
+<td>交付时应让接收者找到模型、数据、版本、命令和预期检查结果；模板文件不等于已经运行的算例</td>
+</tr>
+<tr>
+<td>一次运行</td>
+<td>run</td>
+<td>—</td>
+<td>按指定输入和配置执行某个算例的过程及其记录</td>
+<td>同一版本下执行同一算例两次产生两次运行记录；失败运行也保留记录。本词用于区分算例与执行记录，不新增关键字或运行接口</td>
+</tr>
+<tr>
+<td>公式资源</td>
+<td>formula resource</td>
+<td><code>formula</code></td>
+<td>声明未知量、输入数据，以及弱形式中的一项或多项贡献</td>
+<td>须与数学问题逐项对照（积分域、变量、系数、单位、边界符号）；完整问题还需要函数空间、数据、离散方法和求解安排</td>
+</tr>
+<tr>
+<td>计算场</td>
+<td>computational field</td>
+<td><code>#a</code>（引用）；声明见<a href="../language-spec/resources/">语言规范 §11.2.1</a></td>
+<td>将一组未知量、相关公式贡献和求解算法组织在一起的计算单元</td>
+<td><strong><code>field</code> 一词在 NML 里另有所指</strong>：它是 <code>model</code> 体内包裹计算场声明的容器块关键字（见本表「场容器」），不是计算场本身；语料注释里的 <code>#field</code> 只是端口形参占位名（<code>solve(exp, #field, #dep)</code>）。<code>unknown(u, v)</code> 声明的是<strong>场内未知量</strong>，不是计算场本身（T1）。<strong>它不是数学意义上的"场"</strong>，可理解为一次求解的组织单元（solve unit）；一个计算场不必只对应一种物理量。数据记录中的成员仍称"字段"。本名维持不更名（审计报告 §5.3 建议的 <code>solve block</code> 不采纳，理由同 §1.3 的逻辑域）</td>
+</tr>
+<tr>
+<td>场容器</td>
+<td>field block</td>
+<td><code>field</code> … <code>end</code></td>
+<td><code>model</code> 体内包裹计算场声明的语法容器</td>
+<td>它是容器不是计算场，自身不携带语义：一个 <code>model</code> 至多一个，多个场必须写在同一块里，没有场时整块省略。把场声明直接写在 <code>model</code> 体下（不套 <code>field</code>）是废弃兼容写法，新代码不得使用。声明细节见<a href="../language-spec/resources/">语言规范 §11.2.1</a></td>
+</tr>
+<tr>
+<td>场引用</td>
+<td>field reference</td>
+<td><code>#name</code></td>
+<td>在表达式或调用中指向某个计算场的写法</td>
+<td>先确定引用对象，再检查它是否在当前作用域内可见，以及引用处是否具有所需权限。规范层不存在"是场但不带 <code>#</code>"的位置</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>port</td>
+<td><code>formula</code> / <code>algorithm</code> 的 <code>#</code> 参数（如 <code>#mechanical</code>、<code>#thermal</code>、<code>#state</code>）</td>
+<td>资源与外部计算场之间的参数接口，说明需要读取的数据或允许写入的目标</td>
+<td>端口绑定表达关联，<strong>不自动完成插值、投影、单位换算或读写授权</strong>。NML 端口<strong>不等同于 Modelica 的 connector</strong>，不自动生成守恒型连接方程；它只说明数据来源与去向。<code>sel(#mechanical = #a)</code> 绑定来源，<code>exp(#state = #a)</code> 指定目标，两者职责不同</td>
+</tr>
+<tr>
+<td>算法</td>
+<td>algorithm</td>
+<td><code>algorithm</code></td>
+<td>规定怎样使用公式贡献形成代数方程、怎样求解、怎样更新状态并判断结果是否接受</td>
+<td>算法资源与线性代数求解器不等同；工作流安排调用顺序，算法描述相应求解步</td>
+</tr>
+<tr>
+<td>工作流</td>
+<td>workflow</td>
+<td><code>workflow</code>、<code>start</code>、<code>solve</code>、<code>write(result)</code></td>
+<td>规定初始化、求解、时间推进、迭代和结果输出等操作的执行顺序</td>
+<td><code>result</code> 是数据逻辑域名称，<code>write(result)</code> 才是写出操作；<strong>不推定系统会自动重排所有调用</strong>。调度顺序归工作流，收敛判据归算法</td>
+</tr>
+<tr>
+<td>启动原语</td>
+<td>start</td>
+<td><code>start(#场[, method = ...])</code></td>
+<td>在 workflow 中把一个计算场初始化到初始状态、建立其运行状态的调度原语</td>
+<td>只出现在 <code>workflow</code> 与 <code>model</code> 内嵌 <code>workflow</code> 块；<code>formula</code> / <code>algorithm</code> 体内禁止。初值来自该场 <code>algorithm</code> 的 <code>initial(...)</code> 声明与项目输入，不是 <code>start</code> 的参数；它<strong>不是</strong> <code>solve</code> 的前置条件（派生场可以只 <code>solve</code> 不 <code>start</code>）。语义见<a href="../language-spec/resources/#spec-11-5-2-start-建立计算场的运行状态">语言规范 §11.5.2</a></td>
+</tr>
+<tr>
+<td>求解原语</td>
+<td>solve</td>
+<td><code>solve(#场[, method = ..., dep = #场, ...])</code></td>
+<td>在 workflow 中对一个计算场执行一次求解或更新的调度原语</td>
+<td>第一个位置实参是目标场；<code>method</code> 选本次调用的调度命令（<strong>不改变</strong>场头绑定的算法），<code>dep</code> / <code>dep2</code> 显式声明依赖源场；不接受 <code>dt</code> / <code>time</code> / <code>tolerance</code> 之类数值策略参数。语义见<a href="../language-spec/resources/#spec-11-5-3-solve-执行一次求解或更新">语言规范 §11.5.3</a></td>
+</tr>
+<tr>
+<td>调度命令</td>
+<td>dispatch command</td>
+<td><code>method = &lt;名字&gt;</code></td>
+<td>后端命令目录中为 <code>start</code> / <code>solve</code> 登记的条目，决定这一次调度调用哪条 legacy 命令、生成哪些核</td>
+<td>取值域由后端专用规范规定，语言层不枚举；<code>method</code> 只选命令，<strong>不改变</strong>计算场在 <code>model</code> 中绑定的算法。省略 <code>method</code> 取默认条目；取值按大小写折叠匹配，而具名键名 <code>method</code> 必须小写。目录条目区分已落地与占位两类，占位条目能通过下译但只生成占位产物。清单见实现契约 §15.1</td>
+</tr>
+<tr>
+<td>辅助函数</td>
+<td>function</td>
+<td><code>function</code></td>
+<td>把一项可复用的计算组织为具名调用，明确参数、返回值形状、坐标约定和副作用</td>
+<td>用函数包装过程不消除被调用过程的副作用；需要求导的输入不能只提供一个独立点值</td>
+</tr>
+<tr>
+<td>弱形式贡献</td>
+<td>form contribution</td>
+<td>数学；经 <code>mass</code> <code>damp</code> <code>stif</code> <code>load</code> 等写出</td>
+<td>弱形式中按其在当前半离散方程里的角色划分的一项积分或配对，例如刚度贡献、质量贡献、阻尼贡献、载荷贡献</td>
+<td>这是数学与有限元层的概念，<strong>不是输出位置</strong>。同一算式在不同算法下可能承担不同角色。刚度、质量、阻尼、载荷四类是<strong>经典有限元的贡献类别，不是所有变分问题唯一可能的数学分类</strong>；一般非线性问题以 <code>residual</code>、<code>jacobian</code> 作为更基础的统一接口</td>
+</tr>
+<tr>
+<td>贡献槽</td>
+<td>contribution slot</td>
+<td><code>mass</code> <code>damp</code> <code>stif</code> <code>load</code> <code>residual</code> <code>jacobian</code></td>
+<td>公式资源中按用途命名的贡献输出位置，承载相应弱形式贡献</td>
+<td>槽是语法输出位置，不等于最终系数矩阵，也不等于弱形式贡献本身。<code>residual</code>、<code>jacobian</code> 两个输出名的实现支持另行登记。<strong>不要把 <code>slot</code> 当作一级数学术语</strong>：讲数学概念时说"弱形式贡献"，讲语法位置时说"贡献槽"</td>
+</tr>
+<tr>
+<td>装配</td>
+<td>assembly</td>
+<td>—</td>
+<td>按局部与整体自由度的对应关系，将单元或边界上的局部贡献组合为整体离散系统的过程</td>
+<td>由 <code>algorithm</code> 驱动，不是公式的自发行为；本定义不要求所有后端显式存储同一种矩阵</td>
+</tr>
+<tr>
+<td>专用规范</td>
+<td>专用规范</td>
+<td><code>profile</code></td>
+<td>针对某一目标（一个后端，或一种特定方法），在核心规范留出的扩展点、选项与参数上作出选定所形成的一套配套规范</td>
+<td>不是数学定理，也不自动适用于其他目标；引用时须说明版本、适用范围与支持限制。文档文件名中的 <code>profile</code> 是改名前的遗留，仍是本类的标识</td>
+</tr>
+<tr>
+<td>扩展点</td>
+<td>extension point</td>
+<td>—</td>
+<td>核心语言留给专用规范声明新资源种类的位置</td>
+<td>扩展点只开放种类，不放宽核心语义；允许增加内容不等于允许改变既有表达式或状态转换的含义</td>
+</tr>
+<tr>
+<td>作用域</td>
+<td>scope</td>
+<td>—</td>
+<td>程序中一个名称可以被引用的文本区域</td>
+<td>作用域不等于生命周期：名称不可见时，其对应数据未必已经销毁</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spec-1-2-数学基础">1.2 数学基础</h3>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>标识</th>
+<th>定义</th>
+<th>适用范围与区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弱形式</td>
+<td>weak form</td>
+<td><code>formula</code> 及数学叙述</td>
+<td>用对检验函数成立的积分或对偶关系表达方程；完整弱形式问题还指定待求函数集合、检验空间、边界条件和数据</td>
+<td>常见写法：求 <span class="arithmatex">\(u\in V_g\)</span>，使 <span class="arithmatex">\(R(u;w)=0\)</span> 对所有 <span class="arithmatex">\(w\in W\)</span> 成立；线性问题可写为 <span class="arithmatex">\(a(u,w)=\ell(w)\)</span>。<strong>"求"与"对所有"不能互换</strong>。一条 <code>stif</code> 不构成完整的弱形式问题</td>
+</tr>
+<tr>
+<td>试探函数（待求函数）</td>
+<td>trial function (unknown function)</td>
+<td>数学；NML 中对应 <code>unknown</code></td>
+<td>在允许的函数集合中选取的候选函数；待求函数即需由方程确定的那一个</td>
+<td>强制非齐次狄利克雷条件时可写 <span class="arithmatex">\(V_g=\{v\in H^1(\Omega): v\vert_{\Gamma_D}=g\}\)</span>。不要把任意检验函数称为待求函数，也不要把一般非齐次候选集合一律称为线性空间。数学试探函数、符号未知量和离散解向量须按上下文分别说明</td>
+</tr>
+<tr>
+<td>检验函数</td>
+<td>test function</td>
+<td>数学；配对右侧</td>
+<td>在指定检验空间内任意选取、用来表达弱形式成立条件的函数</td>
+<td>对强制温度边界的热传导问题，检验空间为 <span class="arithmatex">\(V_0=\{w\in H^1(\Omega): w\vert_{\Gamma_D}=0\}\)</span>。NML 配对两侧与试探函数、检验函数的对应关系仍需验证；用非对称贡献检查转置问题</td>
+</tr>
+<tr>
+<td>线性形式</td>
+<td>linear form</td>
+<td>数学</td>
+<td>线性空间到标量域的线性映射；泛函分析语境优先称<strong>线性泛函</strong>，本表在有限元弱形式语境中称线性形式</td>
+<td>固定 <span class="arithmatex">\(f\)</span> 后 <span class="arithmatex">\(\ell(w)=\int_\Omega fw\,d\Omega\)</span> 关于 <span class="arithmatex">\(w\)</span> 线性；固定 <span class="arithmatex">\(u\)</span> 后 <span class="arithmatex">\(R(u;w)=\int_\Omega(u^2-f)w\,d\Omega\)</span> 关于 <span class="arithmatex">\(w\)</span> 线性、但关于 <span class="arithmatex">\(u\)</span> 不线性。必须说明"关于哪个变量线性、哪些系数已固定"</td>
+</tr>
+<tr>
+<td>双线性形式</td>
+<td>bilinear form</td>
+<td>数学</td>
+<td>两个线性空间笛卡尔积上的标量值映射，且对两个变量分别线性</td>
+<td>对固定导热系数 <span class="arithmatex">\(k\)</span>，<span class="arithmatex">\(a(v,w)=\int_\Omega k\nabla v\cdot\nabla w\,d\Omega\)</span> 是实函数空间上的双线性形式；系数依赖待求量时需重新判断线性。复问题还要说明共轭在哪一侧——对一个参数线性、对另一个共轭线性的形式称为<strong>半双线性形式</strong>（sesquilinear form）</td>
+</tr>
+<tr>
+<td>离散内积</td>
+<td>discrete inner product</td>
+<td>算法 <code>[ue; du]</code></td>
+<td>有限维向量空间上满足内积性质的标量配对；采用哪种内积必须给出定义</td>
+<td>实向量欧氏内积为 <span class="arithmatex">\(u^{\mathsf T}v\)</span>，带对称正定矩阵 <span class="arithmatex">\(M\)</span> 的内积为 <span class="arithmatex">\(u^{\mathsf T}Mv\)</span>，复向量常取共轭转置 <span class="arithmatex">\(u^{*}v\)</span>。本库实向量参照采用 <span class="arithmatex">\(u_e^{\mathsf T}\delta u\)</span>。算法内积不自动包含空间积分</td>
+</tr>
+<tr>
+<td>积分测度因子</td>
+<td>integration measure factor</td>
+<td><code>vol</code></td>
+<td>选定坐标变换或降维积分中，用来形成积分测度的乘法因子</td>
+<td><strong>它不是体积</strong>：称"测度"正是因为它源自坐标变换与降维（笛卡尔取 1、轴对称取 <span class="arithmatex">\(r\)</span>、球坐标取 <span class="arithmatex">\(r^2\\sin s\)</span>），在二维面积分、一维线积分下"体积"讲不通（T2）。它不普遍替代单元映射的雅可比行列式或微分算子中的逆度量系数。与求积系数、单元映射因子分别相乘，每个几何变换恰好计入一次</td>
+</tr>
+<tr>
+<td>雅可比行列式</td>
+<td>Jacobian determinant</td>
+<td>单元映射</td>
+<td>雅可比矩阵为方阵时的行列式；可逆等维映射 <span class="arithmatex">\(x=F(\xi)\)</span> 的积分换元使用 <span class="arithmatex">\(\lvert\det J\rvert\)</span></td>
+<td>核对映射的起点与终点，并确认同一变换未被重复计入；嵌入高维空间的曲面映射不是方阵时不能直接套用普通行列式</td>
+</tr>
+<tr>
+<td>雅可比矩阵</td>
+<td>Jacobian matrix</td>
+<td><code>jacobian</code> 槽</td>
+<td>向量值函数的一阶偏导数组成的矩阵，<span class="arithmatex">\(J_{ij}=\partial F_i/\partial x_j\)</span></td>
+<td>几何映射的导数矩阵与残量对待求量的导数矩阵是不同对象；矩阵可以不是方阵。讨论积分换元时用雅可比行列式</td>
+</tr>
+<tr>
+<td>参考坐标</td>
+<td>reference coordinate</td>
+<td>单元定义中的 <code>coor(...)</code>；数学记号常写 <span class="arithmatex">\(\widehat{\boldsymbol x}\)</span>、<span class="arithmatex">\((\xi,\eta,\zeta)\)</span></td>
+<td>参考单元内用来定义形函数、求积点和几何映射的坐标</td>
+<td>与「几何坐标」相对：形函数在参考坐标上定义，雅可比矩阵由参考坐标到几何坐标的映射导出。它只在定义单元、形函数和求积规则时使用；写控制方程或施加边界条件时说的是几何坐标。局部面参数、全局编号与参考坐标是不同对象</td>
+</tr>
+<tr>
+<td>几何坐标</td>
+<td>physical coordinate</td>
+<td><code>coordinate</code> / <code>coor</code></td>
+<td>在指定坐标系中表示几何点位置的坐标量</td>
+<td>须区分边界局部参数与父区域物理坐标（<code>coor(x, source = local)</code> 与 <code>coordinate(r, z, source = parent)</code>）；几何坐标可由节点坐标插值得到。本表英文采用 <code>physical coordinate</code>，与「参考坐标」配对；<code>geometric coordinate</code> 为旧英文，不再使用。有限变形中讨论 spatial / material 构形时，本词指前者</td>
+</tr>
+<tr>
+<td>坐标系</td>
+<td>coordinate system</td>
+<td><code>xy</code> / <code>rz</code> / <code>rtt</code> 等后缀；模型层 <code>coor</code></td>
+<td>在所考察区域内用一组有序坐标表示几何点位置的规则，包括坐标取值范围及其与几何点的对应关系</td>
+<td>更换坐标系时分别核对坐标范围、微分算子、积分测度和单元映射。坐标系名称不改变资源后缀，也不能据此省略算子或测度检查。<strong>记号 <code>coor</code> 存在语义重载</strong>：模型层的 <code>coor = xy</code> 表示<strong>选择坐标系</strong>，而 <code>coor(x, y)</code> 表示<strong>声明坐标变量</strong>；两者是同一记号的两种语义，须按出现位置判断。把它拆成 <code>coordinate_system</code> 与 <code>coordinates</code> 属关键字演进，不在本表的语义范围内</td>
+</tr>
+<tr>
+<td>刚度贡献</td>
+<td>stiffness contribution</td>
+<td><code>stif</code>（<code>stiffness</code> 的缩写）</td>
+<td>用于形成当前算法所用空间算子或切线算子的贡献；"刚度"不只用于结构力学</td>
+<td>热传导的刚度贡献含 <span class="arithmatex">\(\int_\Omega k\nabla u\cdot\nabla w\,d\Omega\)</span>；后向欧拉的 <span class="arithmatex">\(M+\Delta t\,K\)</span> 说明完整矩阵不等于 <span class="arithmatex">\(K\)</span>。真实语料一律写 <code>stif</code>（T4 已裁定）</td>
+</tr>
+<tr>
+<td>质量贡献</td>
+<td>mass contribution</td>
+<td><code>mass</code></td>
+<td>带系数的函数配对，离散后形成质量矩阵；也可用于投影或其他代数关系</td>
+<td>热传导常见 <span class="arithmatex">\(\int_\Omega\rho c\,u w\,d\Omega\)</span>，结构动力学常见 <span class="arithmatex">\(\int_\Omega\rho\,\boldsymbol u\cdot\boldsymbol w\,d\Omega\)</span>；时间导数阶数由完整方程和算法确定。须核对一致质量或集中质量的选择</td>
+</tr>
+<tr>
+<td>阻尼贡献</td>
+<td>damping contribution</td>
+<td><code>damp</code></td>
+<td>在所声明动力学方程中与速度或一阶时间导数相联系的贡献</td>
+<td>如 <span class="arithmatex">\(M\ddot U+C\dot U+KU=F\)</span> 中的 <span class="arithmatex">\(C\dot U\)</span>。<strong>不要仅因"含一阶时间导数"就改名为阻尼</strong>——热传导的一阶时间导数项通常经质量贡献组织</td>
+</tr>
+<tr>
+<td>载荷贡献</td>
+<td>load contribution</td>
+<td><code>load</code></td>
+<td>当前求解方程中右端项的贡献，可来自外载、源项、边界数据或在该步骤中固定的状态</td>
+<td>非线性迭代中的载荷也可能依赖上一迭代状态。须核对所用数据是否已固定、单位与符号是否一致、边界外法向是否定义明确；名称相同不意味不同算法采用相同载荷时层</td>
+</tr>
+<tr>
+<td>残量</td>
+<td>residual</td>
+<td><code>residual</code></td>
+<td>把给定近似状态代入所声明方程后得到的不平衡量</td>
+<td>对 <span class="arithmatex">\(AU=F\)</span> 可约定 <span class="arithmatex">\(r(U)=AU-F\)</span>。<strong>求解器残量很小，只表明它较好地满足了实际求解的那组方程</strong>，仍应同时检查方程、边界条件和独立参照</td>
+</tr>
+<tr>
+<td>本质边界条件</td>
+<td>essential boundary condition</td>
+<td>数学（狄利克雷条件是典型对应，不是等同关系）</td>
+<td>在所采用的弱形式中，对待求函数相应边界迹施加的约束</td>
+<td>边界迹可理解为函数在边界上的值或所需分量。强制施加时约束进入候选集合和检验空间；弱施加时须说明相应附加项。<code>essential = eliminate</code> 只是一种处理选择，不能代表所有离散方法。<strong>具体分类依赖所选弱形式与函数空间</strong>，不由边界条件的名称单独决定；高阶方程还可能存在以导数形式出现的本质条件</td>
+</tr>
+<tr>
+<td>自然边界条件</td>
+<td>natural boundary condition</td>
+<td>数学（诺伊曼条件是典型对应，不是等同关系）</td>
+<td>在选定弱形式中通过边界项表达的边界关系，其形式取决于微分算子与检验空间</td>
+<td>省略边界贡献前先推导这会留下什么条件——通常隐含相应的齐次自然条件，不等于"边界没有条件"。给定通量时按外法向约定处理符号。具体分类依赖所选弱形式与函数空间。<strong>罗宾条件不在本条范围内</strong>，见下表独立词条</td>
+</tr>
+<tr>
+<td>罗宾边界条件</td>
+<td>Robin boundary condition</td>
+<td>数学</td>
+<td>在选定弱形式中，边界项把待求函数的迹与其通量或其他导数线性地联系在一起</td>
+<td><strong>它不是自然边界条件的子类</strong>：Robin 项对双线性形式与线性形式<strong>两侧都有贡献</strong>（含迹的部分进入 <span class="arithmatex">\(a(\cdot,\cdot)\)</span>，数据部分进入 <span class="arithmatex">\(\ell(\cdot)\)</span>）。典型形式为 <span class="arithmatex">\(\alpha u+\beta\,\partial_n u=g\)</span>（<span class="arithmatex">\(\beta\ne0\)</span>），第三类边界条件、对流换热边界均属此类。<span class="arithmatex">\(\beta=0\)</span> 时退化为本质条件，<span class="arithmatex">\(\alpha=0\)</span> 时退化为自然条件——因此应先写出实际边界项再判断种类</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spec-1-3-状态-逻辑域与生命周期">1.3 状态、逻辑域与生命周期</h3>
+<p><strong>为什么会有多个逻辑域</strong>：划分的直接动因是代码生成——不同用途的数据在生成结果里必须落到不同的变量族，因此需要在语言层用一个名字把它们区分开。
+例如 <code>unod</code> 在 FEPG 后端按计算场名分立（<code>#a</code> → <code>unoda</code>，<code>#b</code> → <code>unodb</code>），<code>mhs</code> 按核名基分立（<code>s&lt;基&gt;</code> / <code>inelm&lt;基&gt;</code> / <code>bdmhs&lt;基&gt;</code>），
+二者不是同一个变量。逻辑域就是这一分派的语言层依据。</p>
+<p><strong>为什么不改名为 data store</strong>：「逻辑域」中的"域"指数据分类与生成期分派，与偏微分方程的计算区域 <span class="arithmatex">\(\Omega\)</span> 无关；
+中文的"逻辑"二字已起限定作用。审计建议的 <code>data store</code> 偏重运行时存放形态，反而丢掉"它是生成期分派键"这一层含义，
+且更名涉及全库八份文档约 60 处。<strong>本条维持 <code>logical domain</code> / 逻辑域，仅在定义内澄清，不更名。</strong></p>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>标识</th>
+<th>定义</th>
+<th>适用范围与区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑域</td>
+<td>logical domain</td>
+<td><code>sys</code> <code>mesh</code> <code>mat</code> <code>bc</code> <code>result</code> <code>unod</code> <code>mhs</code> 等</td>
+<td>按用途区分数据来源、去向或保存位置的抽象分类，同时是后端生成代码把数据分派到不同变量族的依据</td>
+<td>是分类标签，不等于物理存储布局；不能从它推断一定访问或一定不访问文件系统。须核对读写对象及其布局、单位、版本和权限。此处的"域"是数据分类，不是计算区域 <span class="arithmatex">\(\Omega\)</span></td>
+</tr>
+<tr>
+<td>计算场持久状态域</td>
+<td>field persistent state domain</td>
+<td><code>unod</code></td>
+<td>保存需要在多次求解调用之间保留的离散解及节点相关状态的逻辑数据域</td>
+<td>须核对状态属于哪个计算场、读取哪一层、写入后是否已接受、拒绝时如何恢复。布局、状态层和归属仍需由实现确认。后端按计算场名分立变量（<code>unoda</code>、<code>unodb</code> 等，属后端产物名）</td>
+</tr>
+<tr>
+<td>材料历史域</td>
+<td>material history domain</td>
+<td><code>mhs</code></td>
+<td>保存本构计算在求积点上需保留的路径相关状态的逻辑数据域，与 <code>unod</code> 分属不同变量族</td>
+<td>弹塑性模型可保存塑性应变或硬化变量。数组长度相同不表示材料状态相同；求积规则变化时还要处理历史状态迁移。后端按核名基分立存储（<code>s&lt;基&gt;</code> / <code>inelm&lt;基&gt;</code> / <code>bdmhs&lt;基&gt;</code>，属后端产物名）</td>
+</tr>
+<tr>
+<td>算法持久控制量</td>
+<td>persistent algorithm control state</td>
+<td><code>::state</code></td>
+<td>在规定的多次调用之间保留、用于控制求解过程的状态量</td>
+<td>须说明初始化时机、所属算法实例、保留范围和重置条件，不能把所有局部变量都视为持久量。<code>gu</code> 是向量，不作为持久标量示例</td>
+</tr>
+<tr>
+<td>采样层</td>
+<td>sampled state layer</td>
+<td><code>sample</code> / <code>layer</code></td>
+<td>指定求值或求导时使用离散场的哪个状态版本</td>
+<td>当前迭代值、上一时间层值和最近接受的值可能不同（<code>iterate</code>、<code>previous</code>、<code>committed</code>）。<strong>它表示状态层级（state level）</strong>，与神经网络层、几何层、软件分层无关。需要求导时须确认所用对象保留了离散场信息，而不只是某个点的数值</td>
+</tr>
+<tr>
+<td>试算状态</td>
+<td>trial state</td>
+<td>行为约定</td>
+<td>在当前求解步骤中形成、尚未通过接受条件的候选状态</td>
+<td>该步骤失败时可保留这些数据用于诊断，但不得冒充已接受结果；重复装配不应重复累加同一材料历史增量</td>
+</tr>
+<tr>
+<td>已接受状态</td>
+<td>accepted state</td>
+<td>行为约定</td>
+<td>已满足所声明接受条件、可作为后续计算起点的状态；此时<strong>尚未必写入路径历史</strong>，也不自动成为后续路径相关计算的基准</td>
+<td>接受之后还须<strong>提交</strong>（见「状态提交」「已提交状态」）。读取检查点时，须确认场值、材料历史、时间、控制量和布局版本来自同一个已接受状态</td>
+</tr>
+<tr>
+<td>已提交状态</td>
+<td>committed state</td>
+<td>行为约定</td>
+<td>已经正式成为后续路径相关计算基准的状态，涵盖场值、材料历史、时间与相关控制量</td>
+<td><strong>接受不等于提交</strong>：接受由接受条件判定，提交由提交操作完成，两者不应自动等同。回滚或重算时须确认基准停在哪个状态；检查点被覆盖前不得假定旧状态仍可取回</td>
+</tr>
+<tr>
+<td>状态提交</td>
+<td>state commit</td>
+<td>行为约定，不新增关键字</td>
+<td>把已接受状态确立为后续路径相关计算基准的操作；它使 <code>accepted</code> 成为 <code>committed</code>，<strong>不改变状态本身的取值</strong></td>
+<td>与「接受」不是同一个动作：接受由接受条件判定，提交由本操作完成，二者不应自动等同。须检查重复调用是否会重复推进历史、失败或回滚时是否保留原状态、检查点覆盖后旧基准能否取回。执行 <code>write</code> 既不等于结果已被接受，更不等于已提交</td>
+</tr>
+<tr>
+<td>状态归属</td>
+<td>state ownership</td>
+<td>—</td>
+<td>说明由哪个模型、计算场、本构实例或其他明确对象持有和管理一份状态</td>
+<td>数组长度不能确定状态的所属实例；两个材料实例即使都保存同长度数组，也各有归属，不允许共享</td>
+</tr>
+<tr>
+<td>状态标识</td>
+<td>state identifier</td>
+<td>—</td>
+<td>用于唯一指明所管理范围内某一份状态的标记</td>
+<td>可由实例、通道、单元、求积点、版本等信息共同定位，具体组成取决于实现。与"状态归属"配合使用：前者说明由谁管理，后者说明是哪一份状态</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spec-1-4-学科与算例用语">1.4 学科与算例用语</h3>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>标识</th>
+<th>定义</th>
+<th>适用范围与区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应力恢复</td>
+<td>stress recovery</td>
+<td><code>sel</code> / <code>str</code></td>
+<td>从已求得的位移、应变或其他离散数据计算并表达应力的后处理过程</td>
+<td>L² 投影是一种方法，不是应力恢复的唯一含义。恢复不保证提高精度，应力图更平滑也不自动表示结果更准确；<strong>只读恢复不应推进材料历史</strong></td>
+</tr>
+<tr>
+<td>工程剪应变</td>
+<td>engineering shear strain</td>
+<td><code>exy</code></td>
+<td>小变形理论中，相应张量剪应变分量的两倍</td>
+<td>二维直角坐标下位移为 <span class="arithmatex">\((u,v)\)</span> 时 <span class="arithmatex">\(\gamma_{xy}=\partial u/\partial y+\partial v/\partial x=2\varepsilon_{xy}\)</span>。不能与张量剪应变 <span class="arithmatex">\(\varepsilon_{xy}\)</span> 混用；本构矩阵须与所采用的应变记号匹配</td>
+</tr>
+<tr>
+<td>正应力</td>
+<td>normal stress</td>
+<td>应力张量分量</td>
+<td>给定截面上应力向量沿该截面单位法向的分量，<span class="arithmatex">\(\sigma_n=\boldsymbol n^{\mathsf T}\boldsymbol\sigma\boldsymbol n\)</span></td>
+<td>在本库热弹性本构语境下用"正应力"；讨论接触面时按实际法向解释，不机械替换为某个坐标分量</td>
+</tr>
+<tr>
+<td>总水头</td>
+<td>hydraulic head</td>
+<td><code>dam</code> 中的 <code>u</code></td>
+<td>具有长度量纲，等于位置高程与压力水头之和 <span class="arithmatex">\(h=z+p/\gamma\)</span>；本词可简称"水头"</td>
+<td>已由 SG6 无压渗流算例（<code>Dacyflow/dam</code>）确证；二维中竖直坐标写作 <code>y</code>，三维写作 <code>z</code>。使用时应先说明参考高程、压力基准、密度和适用假设，不能把水头、压力和高程混为同一个量</td>
+</tr>
+<tr>
+<td>孔隙水压力导出场</td>
+<td>pore-water pressure derived field</td>
+<td><code>gra</code></td>
+<td>由总水头 <span class="arithmatex">\(u\)</span> 与竖直坐标换算的导出量 <span class="arithmatex">\(p=\gamma\,(u-z)\)</span>，自由面以上（<span class="arithmatex">\(u&lt;z\)</span>）截断为零，再经集中质量投影输出为节点量</td>
+<td>不含任何空间导数，<strong>不是</strong>水力梯度（T3 已裁定）；它是与 <code>dam</code> 耦合的后处理公式（<code>menu</code>：<code>static dam dam c graf n</code>；<code>mac/elmlib</code>：<code>gra darcyflow\dam\ graf fde</code>）。缩写 <code>gra</code> 的来源无文档依据，规范不展开缩写</td>
+</tr>
+<tr>
+<td>水力梯度</td>
+<td>hydraulic gradient</td>
+<td>本库无对应资源记号</td>
+<td>描述水头随空间位置的变化率，本表用 <span class="arithmatex">\(\nabla h\)</span> 表示；各向同性、正水力传导系数 <span class="arithmatex">\(K_h\)</span> 的达西定律 <span class="arithmatex">\(\boldsymbol q=-K_h\nabla h\)</span> 中负号给出流动方向</td>
+<td><strong>不得</strong>用作 <code>gra</code> 的译名（T3 已裁定，见本表「孔隙水压力导出场」）。恒定水头的梯度为零；须核对输出是否真的包含空间变化率</td>
+</tr>
+<tr>
+<td>温差</td>
+<td>temperature difference</td>
+<td><code>tn</code></td>
+<td>两个温度之差；热应变计算中通常指当前温度与指定参考温度之差</td>
+<td><span class="arithmatex">\(\Delta T=T-T_{\mathrm{ref}}\)</span>，参考温度下 <span class="arithmatex">\(\Delta T=0\)</span>，相应热应变应为零。温差不等于未说明参考温度的绝对温度 <span class="arithmatex">\(T\)</span>；须核对传入的是温度还是已算好的温差。本表英文采用 <code>temperature difference</code>；<strong>明确强调</strong>相对参考状态的变化时才写 <code>temperature change</code>。<code>temperature change</code> 作为旧英文不再作主称谓</td>
+</tr>
+<tr>
+<td>相量约定</td>
+<td>phasor convention</td>
+<td><code>emf</code> 资源数学接口</td>
+<td>说明怎样用复数幅值表示简谐时间变化，包括指数符号、实部取法、峰值或有效值约定和变量缩放</td>
+<td><span class="arithmatex">\(f(t)=\operatorname{Re}\{\widehat f e^{i\omega t}\}\)</span> 对应 <span class="arithmatex">\(\partial_t\mapsto i\omega\)</span>；采用 <span class="arithmatex">\(e^{-i\omega t}\)</span> 时对应 <span class="arithmatex">\(-i\omega\)</span>。不能将不同相量约定下的局部公式直接拼接</td>
+</tr>
+<tr>
+<td>自适应松弛</td>
+<td>adaptive relaxation</td>
+<td><code>ellp</code> 中的 <code>cc</code></td>
+<td>依据迭代过程调整松弛系数，从而改变候选增量的采用比例</td>
+<td>更新写作 <span class="arithmatex">\(u_{k+1}=u_k+c_k\Delta u_k\)</span> 时，调整 <span class="arithmatex">\(c_k\)</span> 属于松弛调整，与调整时间步长 <span class="arithmatex">\(\Delta t\)</span> 是两件事。达到迭代上限只表示停止原因之一，不自动表示收敛</td>
+</tr>
+<tr>
+<td>位移—速度后向欧拉格式</td>
+<td>backward Euler displacement–velocity scheme</td>
+<td><code>waveUr</code></td>
+<td>将二阶动力学方程写为位移和速度的一阶系统，并在新时间层使用后向欧拉离散</td>
+<td>对 <span class="arithmatex">\(\dot U=V\)</span> 与 <span class="arithmatex">\(M\dot V+CV+KU=F\)</span>，一步格式为 <span class="arithmatex">\(U_{n+1}=U_n+\Delta t\,V_{n+1}\)</span> 与 <span class="arithmatex">\(M(V_{n+1}-V_n)/\Delta t+CV_{n+1}+KU_{n+1}=F_{n+1}\)</span>。在 <span class="arithmatex">\(S=K\)</span> 约定下由 <code>waveUr</code> 所示方程推出，其中 <span class="arithmatex">\(C=b_1M+b_2K\)</span>；不将其中参数称为 Newmark 参数</td>
+</tr>
+<tr>
+<td>Newmark 平均加速度格式</td>
+<td>average-acceleration Newmark method</td>
+<td><code>newmark</code> 的展示设置</td>
+<td>Newmark 法取 <span class="arithmatex">\(\gamma=1/2\)</span>、<span class="arithmatex">\(\beta=1/4\)</span> 时得到的时间积分格式</td>
+<td>该设置给出 <span class="arithmatex">\(U_{n+1}=U_n+\Delta t V_n+\Delta t^2(A_n+A_{n+1})/4\)</span> 与 <span class="arithmatex">\(V_{n+1}=V_n+\Delta t(A_n+A_{n+1})/2\)</span>。时间积分参数不同于瑞利阻尼系数；首词保留 Newmark 名称，代码标识不翻译</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="spec-第-2-章-用语对照">第 2 章　用语对照</h2>
+<p>下表规定本库统一采用的表达。左列为<strong>不采用</strong>的写法，右列为<strong>采用</strong>的写法。本表不将其他教材中的同义词判为错误，也不将本库的描述性名称当作国家标准术语。</p>
+<h3 id="spec-2-1-数学用语">2.1 数学用语</h3>
+<table>
+<thead>
+<tr>
+<th>不采用</th>
+<th>采用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>坐标族</td>
+<td>坐标系</td>
+<td>坐标系的名称不改变资源后缀</td>
+</tr>
+<tr>
+<td>笛卡尔坐标族</td>
+<td>直角坐标系（笛卡尔坐标系）</td>
+<td><code>xy</code>、<code>xyz</code> 等代码标识保持原样</td>
+</tr>
+<tr>
+<td>极坐标族／柱坐标族／球坐标族</td>
+<td>极坐标系／柱坐标系／球坐标系</td>
+<td>不能根据坐标系名称省略算子或测度检查</td>
+</tr>
+<tr>
+<td>矢量场</td>
+<td>向量场</td>
+<td>数学叙述统一用"向量"；电磁学中的"矢势"按学科用语保留</td>
+</tr>
+<tr>
+<td>弱式；弱问题</td>
+<td>弱形式；弱形式问题</td>
+<td>弱形式、弱解和完整数学问题分别说明</td>
+</tr>
+<tr>
+<td>测试函数</td>
+<td>检验函数</td>
+<td>与试探函数分别使用，不按代码左右位置猜测</td>
+</tr>
+<tr>
+<td>单独用"待求函数"指候选集合</td>
+<td>试探函数（待求函数）</td>
+<td>先明确各自角色</td>
+</tr>
+<tr>
+<td>线性型／双线性型</td>
+<td>线性形式／双线性形式</td>
+<td>教材式表述选择，不将原有数学用语一概判为错误</td>
+</tr>
+<tr>
+<td>复问题中笼统称"双线性形式"</td>
+<td>半双线性形式，并写明共轭在哪一侧</td>
+<td>共轭约定不同的公式不能直接拼接</td>
+</tr>
+<tr>
+<td>坐标积分权因子／体积因子／体积分度量因子</td>
+<td>积分测度因子</td>
+<td>这是本库说明 <code>vol</code> 的定义性称呼（T2）</td>
+</tr>
+<tr>
+<td>Jacobian（指积分中的行列式因子时）</td>
+<td>雅可比行列式</td>
+<td>讨论矩阵本身时仍应称雅可比矩阵</td>
+</tr>
+<tr>
+<td>单位阵</td>
+<td>单位矩阵</td>
+<td>不改变任何矩阵</td>
+</tr>
+<tr>
+<td>法向应力</td>
+<td>正应力</td>
+<td>在本库热弹性本构语境下指应力张量的正应力分量</td>
+</tr>
+<tr>
+<td>组装</td>
+<td>装配</td>
+<td>指局部贡献组合为整体离散系统</td>
+</tr>
+<tr>
+<td>残差</td>
+<td>残量</td>
+<td>指代入方程后得到的不平衡量</td>
+</tr>
+<tr>
+<td>L² 观测阶／H¹ 观测阶</td>
+<td>L² 观测收敛阶／H¹ 观测收敛阶</td>
+<td>数值估计不替代理论收敛证明</td>
+</tr>
+<tr>
+<td>一阶向量（指张量阶数时）</td>
+<td>向量或一阶张量</td>
+<td>分量个数、张量阶数和数组形状分别说明</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spec-2-2-译名与写法">2.2 译名与写法</h3>
+<table>
+<thead>
+<tr>
+<th>不采用</th>
+<th>采用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dirichlet／Neumann／Robin 单独出现</td>
+<td>狄利克雷／诺伊曼／罗宾</td>
+<td>正文首次定义保留英文名称，便于对照文献</td>
+</tr>
+<tr>
+<td>Hermite／Stokes 单独出现</td>
+<td>埃尔米特／斯托克斯</td>
+<td>代码标识与原文献题名不翻译</td>
+</tr>
+<tr>
+<td><code>coordinate integration weight factor</code></td>
+<td><code>integration measure factor</code></td>
+<td>中文名"积分测度因子"已由 T2 裁定，旧英文不再使用</td>
+</tr>
+<tr>
+<td><code>geometric coordinate</code></td>
+<td><code>physical coordinate</code></td>
+<td>与「参考坐标」配对；有 spatial / material 构形术语冲突时仍主用 <code>physical coordinate</code></td>
+</tr>
+<tr>
+<td><code>temperature change</code></td>
+<td><code>temperature difference</code></td>
+<td>强调相对参考状态的变化时才写 <code>temperature change</code></td>
+</tr>
+<tr>
+<td>Newmark 单独出现</td>
+<td>Newmark（保留原文）</td>
+<td>代码标识不翻译，可写"Newmark 平均加速度格式"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spec-2-3-编程用语">2.3 编程用语</h3>
+<table>
+<thead>
+<tr>
+<th>不采用</th>
+<th>采用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算组织意义的"字段"</td>
+<td>计算场</td>
+<td>T1 已裁定；数据结构成员仍称"字段"</td>
+</tr>
+<tr>
+<td>消费槽位</td>
+<td>使用相应贡献项</td>
+<td>描述算法使用 <code>mass</code>、<code>stif</code> 等已定义贡献的关系</td>
+</tr>
+<tr>
+<td>槽位／弱形式槽（指语法输出位置时）</td>
+<td>贡献槽</td>
+<td>数学概念的用词是「弱形式贡献」，语法位置才说「贡献槽」</td>
+</tr>
+<tr>
+<td>外部过程效果</td>
+<td>外部过程的副作用</td>
+<td>用于状态修改等编程含义，不称为数学术语</td>
+</tr>
+<tr>
+<td>语义契约／验收合同</td>
+<td>语义约定／验收条件</td>
+<td>编号与要求不变</td>
+</tr>
+<tr>
+<td>状态身份／同宽度</td>
+<td>状态归属或状态标识／相同数组长度</td>
+<td>前者说明由谁管理，后者说明是哪一份状态；数组长度不能确定状态的所属实例</td>
+</tr>
+<tr>
+<td>采样／场快照</td>
+<td>采样层</td>
+<td>指求值或求导所依据的状态版本</td>
+</tr>
+<tr>
+<td>正式状态</td>
+<td>已接受状态</td>
+<td>与试算状态、状态提交、已提交状态配套使用；接受与提交不是同一个动作</td>
+</tr>
+<tr>
+<td>执行记录／运行（指单词 run）</td>
+<td>一次运行</td>
+<td>与算例区分，不新增关键字</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="spec-第-3-章-代码标识与旧称索引">第 3 章　代码标识与旧称索引</h2>
+<p>本章替代原「待裁定与已知冲突」章。T1-T5 已全部裁定，结论去向：<code>field</code> = 计算场（T1，见 §1.1）、<code>vol</code> = 积分测度因子（T2，见 §1.2）、<code>gra</code> = 孔隙水压力导出场（T3，见 §1.4）、<code>stif</code> 是 <code>stiffness</code> 的缩写（T4，见 §1.2）、<code>basis(p = bubble)</code> 为真实语料写法（T5）。</p>
+<p>下表用于从代码标识或旧称反查本文件的词条。收录的名称只用于定位，不代表其中每个名称都是已经支持的语法。</p>
+<table>
+<thead>
+<tr>
+<th>查找内容</th>
+<th>对应词条</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#a</code></td>
+<td>计算场</td>
+</tr>
+<tr>
+<td><code>#mechanical</code></td>
+<td>端口</td>
+</tr>
+<tr>
+<td><code>#name</code></td>
+<td>场引用</td>
+</tr>
+<tr>
+<td><code>#state</code></td>
+<td>端口</td>
+</tr>
+<tr>
+<td><code>#thermal</code></td>
+<td>端口</td>
+</tr>
+<tr>
+<td><code>::state</code></td>
+<td>算法持久控制量</td>
+</tr>
+<tr>
+<td><code>[ue; du]</code></td>
+<td>离散内积</td>
+</tr>
+<tr>
+<td><code>accepted</code></td>
+<td>已接受状态</td>
+</tr>
+<tr>
+<td><code>algorithm</code></td>
+<td>算法</td>
+</tr>
+<tr>
+<td><code>bc</code></td>
+<td>逻辑域</td>
+</tr>
+<tr>
+<td><code>cc</code></td>
+<td>自适应松弛；算法持久控制量</td>
+</tr>
+<tr>
+<td><code>committed</code></td>
+<td>已提交状态；采样层</td>
+</tr>
+<tr>
+<td><code>coor</code></td>
+<td>坐标系；几何坐标；参考坐标</td>
+</tr>
+<tr>
+<td><code>coordinate</code></td>
+<td>几何坐标</td>
+</tr>
+<tr>
+<td><code>damp</code></td>
+<td>阻尼贡献；贡献槽</td>
+</tr>
+<tr>
+<td><code>det J</code></td>
+<td>雅可比行列式</td>
+</tr>
+<tr>
+<td><code>ellp</code></td>
+<td>自适应松弛</td>
+</tr>
+<tr>
+<td><code>emf</code></td>
+<td>相量约定</td>
+</tr>
+<tr>
+<td><code>exy</code></td>
+<td>工程剪应变</td>
+</tr>
+<tr>
+<td><code>formula</code></td>
+<td>公式资源</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>辅助函数</td>
+</tr>
+<tr>
+<td><code>gra</code></td>
+<td>孔隙水压力导出场</td>
+</tr>
+<tr>
+<td><code>graf</code></td>
+<td>孔隙水压力导出场</td>
+</tr>
+<tr>
+<td><code>gu</code></td>
+<td>算法持久控制量</td>
+</tr>
+<tr>
+<td><code>iterate</code></td>
+<td>采样层</td>
+</tr>
+<tr>
+<td><code>jacobian</code></td>
+<td>雅可比矩阵；贡献槽</td>
+</tr>
+<tr>
+<td><code>layer</code></td>
+<td>采样层</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td>载荷贡献；贡献槽</td>
+</tr>
+<tr>
+<td><code>lumped</code></td>
+<td>质量贡献</td>
+</tr>
+<tr>
+<td><code>mass</code></td>
+<td>质量贡献；贡献槽</td>
+</tr>
+<tr>
+<td><code>mat</code></td>
+<td>逻辑域</td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>逻辑域</td>
+</tr>
+<tr>
+<td><code>mhs</code></td>
+<td>材料历史域；逻辑域</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>模型定义</td>
+</tr>
+<tr>
+<td><code>newmark</code></td>
+<td>Newmark 平均加速度格式</td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>采样层</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>专用规范</td>
+</tr>
+<tr>
+<td><code>residual</code></td>
+<td>残量；贡献槽</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>逻辑域</td>
+</tr>
+<tr>
+<td><code>rz</code></td>
+<td>坐标系</td>
+</tr>
+<tr>
+<td><code>sample</code></td>
+<td>采样层</td>
+</tr>
+<tr>
+<td><code>sel</code></td>
+<td>应力恢复</td>
+</tr>
+<tr>
+<td><code>stif</code></td>
+<td>刚度贡献；贡献槽</td>
+</tr>
+<tr>
+<td><code>stiffness</code></td>
+<td>刚度贡献</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>应力恢复</td>
+</tr>
+<tr>
+<td><code>sys</code></td>
+<td>逻辑域</td>
+</tr>
+<tr>
+<td><code>tn</code></td>
+<td>温差</td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td>试探函数（待求函数）；计算场（场内未知量）</td>
+</tr>
+<tr>
+<td><code>unod</code></td>
+<td>计算场持久状态域；逻辑域</td>
+</tr>
+<tr>
+<td><code>vol</code></td>
+<td>积分测度因子</td>
+</tr>
+<tr>
+<td><code>waveUr</code></td>
+<td>位移—速度后向欧拉格式</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>工作流</td>
+</tr>
+<tr>
+<td><code>write(result)</code></td>
+<td>工作流</td>
+</tr>
+<tr>
+<td><code>xy</code></td>
+<td>坐标系</td>
+</tr>
+<tr>
+<td>一阶向量（指张量阶数时）</td>
+<td>向量或一阶张量（§2.1）</td>
+</tr>
+<tr>
+<td>不一致质量</td>
+<td>质量贡献</td>
+</tr>
+<tr>
+<td>体积分度量因子</td>
+<td>积分测度因子</td>
+</tr>
+<tr>
+<td>体积因子</td>
+<td>积分测度因子</td>
+</tr>
+<tr>
+<td>作用域外</td>
+<td>作用域</td>
+</tr>
+<tr>
+<td>候选状态</td>
+<td>试算状态</td>
+</tr>
+<tr>
+<td>内部变量</td>
+<td>材料历史域</td>
+</tr>
+<tr>
+<td>初值</td>
+<td>采样层</td>
+</tr>
+<tr>
+<td>半双线性形式</td>
+<td>双线性形式</td>
+</tr>
+<tr>
+<td>单位阵</td>
+<td>单位矩阵</td>
+</tr>
+<tr>
+<td>压力水头</td>
+<td>总水头</td>
+</tr>
+<tr>
+<td>双线性型</td>
+<td>双线性形式</td>
+</tr>
+<tr>
+<td>右端项</td>
+<td>载荷贡献</td>
+</tr>
+<tr>
+<td>后处理场</td>
+<td>孔隙水压力导出场；应力恢复</td>
+</tr>
+<tr>
+<td>后端专用规范</td>
+<td>专用规范</td>
+</tr>
+<tr>
+<td>场快照</td>
+<td>采样层</td>
+</tr>
+<tr>
+<td>场符号</td>
+<td>场引用</td>
+</tr>
+<tr>
+<td>坐标族</td>
+<td>坐标系</td>
+</tr>
+<tr>
+<td>坐标积分权因子</td>
+<td>积分测度因子</td>
+</tr>
+<tr>
+<td>外部过程</td>
+<td>辅助函数</td>
+</tr>
+<tr>
+<td>对称正定权</td>
+<td>离散内积</td>
+</tr>
+<tr>
+<td>局部坐标</td>
+<td>几何坐标</td>
+</tr>
+<tr>
+<td>平均加速度</td>
+<td>Newmark 平均加速度格式</td>
+</tr>
+<tr>
+<td>弱式</td>
+<td>弱形式</td>
+</tr>
+<tr>
+<td>弱问题</td>
+<td>弱形式问题</td>
+</tr>
+<tr>
+<td>强制边界条件</td>
+<td>本质边界条件</td>
+</tr>
+<tr>
+<td>待求函数</td>
+<td>试探函数（待求函数）</td>
+</tr>
+<tr>
+<td>持久标量</td>
+<td>算法持久控制量</td>
+</tr>
+<tr>
+<td>提交</td>
+<td>状态提交</td>
+</tr>
+<tr>
+<td>数据域</td>
+<td>逻辑域</td>
+</tr>
+<tr>
+<td>时间积分参数</td>
+<td>Newmark 平均加速度格式；位移—速度后向欧拉格式</td>
+</tr>
+<tr>
+<td>未知函数</td>
+<td>试探函数（待求函数）</td>
+</tr>
+<tr>
+<td>松弛因子</td>
+<td>自适应松弛</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>模型定义</td>
+</tr>
+<tr>
+<td>残差</td>
+<td>残量</td>
+</tr>
+<tr>
+<td>水头</td>
+<td>总水头</td>
+</tr>
+<tr>
+<td>水头梯度</td>
+<td>水力梯度</td>
+</tr>
+<tr>
+<td>测试函数</td>
+<td>检验函数</td>
+</tr>
+<tr>
+<td>消元法</td>
+<td>本质边界条件</td>
+</tr>
+<tr>
+<td>源文件</td>
+<td>编译单元</td>
+</tr>
+<tr>
+<td>源项</td>
+<td>载荷贡献</td>
+</tr>
+<tr>
+<td>父区域坐标</td>
+<td>几何坐标</td>
+</tr>
+<tr>
+<td>父坐标</td>
+<td>几何坐标</td>
+</tr>
+<tr>
+<td>物理场</td>
+<td>计算场</td>
+</tr>
+<tr>
+<td>物理坐标</td>
+<td>几何坐标</td>
+</tr>
+<tr>
+<td>状态 ID</td>
+<td>状态标识</td>
+</tr>
+<tr>
+<td>状态身份</td>
+<td>状态归属；状态标识</td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td>作用域</td>
+</tr>
+<tr>
+<td>专用规范</td>
+<td>专用规范</td>
+</tr>
+<tr>
+<td>直角坐标系</td>
+<td>坐标系</td>
+</tr>
+<tr>
+<td>相量</td>
+<td>相量约定</td>
+</tr>
+<tr>
+<td>相量约定</td>
+<td>相量约定</td>
+</tr>
+<tr>
+<td>矢量场</td>
+<td>向量场</td>
+</tr>
+<tr>
+<td>端口绑定</td>
+<td>端口</td>
+</tr>
+<tr>
+<td>算法资源</td>
+<td>算法</td>
+</tr>
+<tr>
+<td>管理域</td>
+<td>逻辑域</td>
+</tr>
+<tr>
+<td>线性型</td>
+<td>线性形式</td>
+</tr>
+<tr>
+<td>线性泛函</td>
+<td>线性形式</td>
+</tr>
+<tr>
+<td>组件</td>
+<td>资源</td>
+</tr>
+<tr>
+<td>组装</td>
+<td>装配</td>
+</tr>
+<tr>
+<td>罗宾</td>
+<td>罗宾边界条件</td>
+</tr>
+<tr>
+<td>罗宾边界</td>
+<td>罗宾边界条件</td>
+</tr>
+<tr>
+<td>节点状态</td>
+<td>计算场持久状态域</td>
+</tr>
+<tr>
+<td>表面力</td>
+<td>自然边界条件</td>
+</tr>
+<tr>
+<td>计算算例</td>
+<td>算例</td>
+</tr>
+<tr>
+<td>试算</td>
+<td>试算状态</td>
+</tr>
+<tr>
+<td>参数坐标／母单元坐标</td>
+<td>参考坐标</td>
+</tr>
+<tr>
+<td><code>Robin</code></td>
+<td>罗宾边界条件</td>
+</tr>
+<tr>
+<td>诺伊曼</td>
+<td>自然边界条件</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>工作流</td>
+</tr>
+<tr>
+<td>质量矩阵</td>
+<td>质量贡献</td>
+</tr>
+<tr>
+<td>资源声明</td>
+<td>资源</td>
+</tr>
+<tr>
+<td>边界通量</td>
+<td>自然边界条件</td>
+</tr>
+<tr>
+<td>运行</td>
+<td>一次运行</td>
+</tr>
+<tr>
+<td>通量</td>
+<td>自然边界条件；罗宾边界条件</td>
+</tr>
+<tr>
+<td>采样</td>
+<td>采样层</td>
+</tr>
+<tr>
+<td>集中质量</td>
+<td>质量贡献</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="spec-附录-a-中英索引">附录 A　中英索引</h2>
+<p>按词条所属节分组，便于按层回溯（语言层 §1.1、数学基础 §1.2、状态与逻辑域 §1.3、学科与算例 §1.4）。</p>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>English</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资源</td>
+<td>resource</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>编译单元</td>
+<td>compilation unit</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>模型定义</td>
+<td>model definition</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>算例</td>
+<td>case</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>一次运行</td>
+<td>run</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>公式资源</td>
+<td>formula resource</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>计算场</td>
+<td>computational field</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>场容器</td>
+<td>field block</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>场引用</td>
+<td>field reference</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>port</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>算法</td>
+<td>algorithm</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>工作流</td>
+<td>workflow</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>辅助函数</td>
+<td>function</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>弱形式贡献</td>
+<td>form contribution</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>贡献槽</td>
+<td>contribution slot</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>装配</td>
+<td>assembly</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>专用规范</td>
+<td>专用规范</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>扩展点</td>
+<td>extension point</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>作用域</td>
+<td>scope</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>弱形式</td>
+<td>weak form</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>试探函数（待求函数）</td>
+<td>trial function (unknown function)</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>检验函数</td>
+<td>test function</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>线性形式</td>
+<td>linear form</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>双线性形式</td>
+<td>bilinear form</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>离散内积</td>
+<td>discrete inner product</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>积分测度因子</td>
+<td>integration measure factor</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>雅可比行列式</td>
+<td>Jacobian determinant</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>雅可比矩阵</td>
+<td>Jacobian matrix</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>参考坐标</td>
+<td>reference coordinate</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>几何坐标</td>
+<td>physical coordinate</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>坐标系</td>
+<td>coordinate system</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>刚度贡献</td>
+<td>stiffness contribution</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>质量贡献</td>
+<td>mass contribution</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>阻尼贡献</td>
+<td>damping contribution</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>载荷贡献</td>
+<td>load contribution</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>残量</td>
+<td>residual</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>本质边界条件</td>
+<td>essential boundary condition</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>自然边界条件</td>
+<td>natural boundary condition</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>罗宾边界条件</td>
+<td>Robin boundary condition</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>逻辑域</td>
+<td>logical domain</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>计算场持久状态域</td>
+<td>field persistent state domain</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>材料历史域</td>
+<td>material history domain</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>算法持久控制量</td>
+<td>persistent algorithm control state</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>采样层</td>
+<td>sampled state layer</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>试算状态</td>
+<td>trial state</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>已接受状态</td>
+<td>accepted state</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>已提交状态</td>
+<td>committed state</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>状态提交</td>
+<td>state commit</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>状态归属</td>
+<td>state ownership</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>状态标识</td>
+<td>state identifier</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>应力恢复</td>
+<td>stress recovery</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>工程剪应变</td>
+<td>engineering shear strain</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>正应力</td>
+<td>normal stress</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>总水头</td>
+<td>hydraulic head</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>孔隙水压力导出场</td>
+<td>pore-water pressure derived field</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>水力梯度</td>
+<td>hydraulic gradient</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>温差</td>
+<td>temperature difference</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>相量约定</td>
+<td>phasor convention</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>自适应松弛</td>
+<td>adaptive relaxation</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>位移—速度后向欧拉格式</td>
+<td>backward Euler displacement–velocity scheme</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>Newmark 平均加速度格式</td>
+<td>average-acceleration Newmark method</td>
+<td>§1.4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="spec-附录-b-英中索引">附录 B　英中索引</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accepted state</td>
+<td>已接受状态</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>adaptive relaxation</td>
+<td>自适应松弛</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>algorithm</td>
+<td>算法</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>assembly</td>
+<td>装配</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>average-acceleration Newmark method</td>
+<td>Newmark 平均加速度格式</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>backward Euler displacement–velocity scheme</td>
+<td>位移—速度后向欧拉格式</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>bilinear form</td>
+<td>双线性形式</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>case</td>
+<td>算例</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>committed state</td>
+<td>已提交状态</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>compilation unit</td>
+<td>编译单元</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>computational field</td>
+<td>计算场</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>contribution slot</td>
+<td>贡献槽</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>coordinate integration weight factor</td>
+<td>积分测度因子（旧英文，改用 <code>integration measure factor</code>）</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>coordinate system</td>
+<td>坐标系</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>damping contribution</td>
+<td>阻尼贡献</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>discrete inner product</td>
+<td>离散内积</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>engineering shear strain</td>
+<td>工程剪应变</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>essential boundary condition</td>
+<td>本质边界条件</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>extension point</td>
+<td>扩展点</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>field block</td>
+<td>场容器</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>field persistent state domain</td>
+<td>计算场持久状态域</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>field reference</td>
+<td>场引用</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>form contribution</td>
+<td>弱形式贡献</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>formula resource</td>
+<td>公式资源</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>function</td>
+<td>辅助函数</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>geometric coordinate</td>
+<td>几何坐标（旧英文，改用 <code>physical coordinate</code>）</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>hydraulic gradient</td>
+<td>水力梯度</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>hydraulic head</td>
+<td>总水头</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>integration measure factor</td>
+<td>积分测度因子</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>Jacobian determinant</td>
+<td>雅可比行列式</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>Jacobian matrix</td>
+<td>雅可比矩阵</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>linear form</td>
+<td>线性形式</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>load contribution</td>
+<td>载荷贡献</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>logical domain</td>
+<td>逻辑域</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>manifest entry</td>
+<td>manifest 条目（数据记录项，非计算场）</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>mass contribution</td>
+<td>质量贡献</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>material history domain</td>
+<td>材料历史域</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>model definition</td>
+<td>模型定义</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>natural boundary condition</td>
+<td>自然边界条件</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>normal stress</td>
+<td>正应力</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>persistent algorithm control state</td>
+<td>算法持久控制量</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>phasor convention</td>
+<td>相量约定</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>physical coordinate</td>
+<td>几何坐标</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>pore-water pressure derived field</td>
+<td>孔隙水压力导出场</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>port</td>
+<td>端口</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>专用规范</td>
+<td>专用规范</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>reference coordinate</td>
+<td>参考坐标</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>residual</td>
+<td>残量</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>resource</td>
+<td>资源</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>Robin boundary condition</td>
+<td>罗宾边界条件</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>run</td>
+<td>一次运行</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>sampled state layer</td>
+<td>采样层</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>scope</td>
+<td>作用域</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>sesquilinear form</td>
+<td>半双线性形式（见「双线性形式」）</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>state commit</td>
+<td>状态提交</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>state identifier</td>
+<td>状态标识</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>state ownership</td>
+<td>状态归属</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>stiffness contribution</td>
+<td>刚度贡献</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>stress recovery</td>
+<td>应力恢复</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>temperature change</td>
+<td>温差（旧英文，改用 <code>temperature difference</code>）</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>temperature difference</td>
+<td>温差</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>test function</td>
+<td>检验函数</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>trial function (unknown function)</td>
+<td>试探函数（待求函数）</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>trial state</td>
+<td>试算状态</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>unknown</td>
+<td>未知量（计算场内的声明记号）</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>weak form</td>
+<td>弱形式</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td>weak-form slot</td>
+<td>贡献槽（旧称弱形式槽）</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td>工作流</td>
+<td>§1.1</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="../assets/js/render-katex.js"></script>
+      
+        <script src="../assets/js/theme.js"></script>
+      
+    
+  </body>
+</html>

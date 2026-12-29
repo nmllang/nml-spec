@@ -1,0 +1,1608 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://spec.nml-lang.org/v0.5/language-spec/domain/">
+      
+      
+        <link rel="prev" href="../resources/">
+      
+      
+        <link rel="next" href="../appendices/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>NML语言规范 · 数据来源、计算场与逻辑域 - NML 规范 v0.5</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/tokens.css">
+    
+      <link rel="stylesheet" href="../../assets/css/spec.css">
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("规范 v0.5",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nml-v05-draft" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      <header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="页眉">
+    <a href="https://nml-lang.org/" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">规范 v0.5</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NML 规范 v0.5" class="md-nav__button md-logo" aria-label="NML 规范 v0.5" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NML 规范 v0.5
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言规范
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言规范
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lexical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-13-章-数据来源" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 13 章 数据来源
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 13 章 数据来源">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-1-material-与-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 material 与 parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-2-coordinate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 coordinate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-3-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-4-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 runtime
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.4 runtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-4-1-preset-io-域变量的默认值预设" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4.1 preset：io 域变量的默认值预设
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-5-name-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.5 name::state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-14-章-计算场与端口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 14 章 计算场与端口
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 14 章 计算场与端口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-1-计算场与场引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 计算场与场引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-2-端口声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 端口声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-3-位置实参与具名实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 位置实参与具名实参
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-4-内联公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 内联公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-5-输入边与状态边" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 输入边与状态边
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-15-章-逻辑域" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 15 章 逻辑域
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 15 章 逻辑域">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-1-逻辑域的概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 逻辑域的概念
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-2-域清单与读写" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 域清单与读写
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-3-材料历史通道-mhs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 材料历史通道 mhs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-4-逐步本质边界通道-bc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 逐步本质边界通道 bc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebnf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准库
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/preprocess-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预处理格式
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-13-章-数据来源" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 13 章 数据来源
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 13 章 数据来源">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-1-material-与-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 material 与 parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-2-coordinate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 coordinate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-3-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-4-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 runtime
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.4 runtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-4-1-preset-io-域变量的默认值预设" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4.1 preset：io 域变量的默认值预设
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-13-5-name-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.5 name::state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-14-章-计算场与端口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 14 章 计算场与端口
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 14 章 计算场与端口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-1-计算场与场引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 计算场与场引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-2-端口声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 端口声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-3-位置实参与具名实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 位置实参与具名实参
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-4-内联公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 内联公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-14-5-输入边与状态边" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 输入边与状态边
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-15-章-逻辑域" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 15 章 逻辑域
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 15 章 逻辑域">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-1-逻辑域的概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 逻辑域的概念
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-2-域清单与读写" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 域清单与读写
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-3-材料历史通道-mhs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 材料历史通道 mhs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-15-4-逐步本质边界通道-bc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 逐步本质边界通道 bc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+<aside class="spec-status" data-status="draft">NML 0.5 · 工作草案，内容可能调整</aside>
+
+
+                  
+
+
+
+<h1 id="nml-v05-draft">NML语言规范 · 数据来源、计算场与逻辑域（v0.5-draft）</h1>
+<h2 id="spec-第-13-章-数据来源">第 13 章　数据来源</h2>
+<p>本章定义公式与 algorithm 可以读取的数据来源：材料与参数、坐标、采样、运行时量、具名状态。</p>
+<p>v0.5 把公式 / 算法体内可读写的所有数据，按<strong>来源</strong>严格分为 6 类：坐标变量（<code>coordinate</code>）、材料性质（<code>material</code>）、固定参数（<code>parameter</code>）、当前场采样（<code>sample</code>）、运行时量（<code>runtime</code>）、算法跨调用持久（<code>name::state</code>）。这种分化是 v0.5 修订的核心目的：消除 legacy <code>coef(...)</code> 中"四种含义混用"导致的来源歧义。</p>
+<h3 id="spec-13-1-material-与-parameter">13.1　<code>material</code> 与 <code>parameter</code></h3>
+<p><code>material(...)</code> 表示本构或材料性质；<code>parameter(...)</code> 表示模型或公式的固定数值参数。两者可由同一参数文件提供，但不因此具有相同语义；读取顺序、文件格式与参数文件布局属于所选 backend，不由关键字决定。</p>
+<div class="highlight"><pre><span></span><code><span class="n">material</span>(<span class="n">pe</span> <span class="o">=</span> <span class="m">1.0e10</span>, <span class="n">pv</span> <span class="o">=</span> <span class="m">0.3</span>)
+<span class="n">parameter</span>(<span class="n">alfa</span> <span class="o">=</span> <span class="m">1.0e-5</span>)
+</code></pre></div>
+<p>四字符短写：<code>mate(...)</code> 是 <code>material(...)</code> 的别名；<code>para(...)</code> 是 <code>parameter(...)</code> 的别名。两者<strong>不可互换</strong>：<code>mate(pe, pv)</code> 与 <code>para(pe, pv)</code> 在同一公式中同时出现时，<code>pe</code> 与 <code>pv</code> 是两个不同角色——同一公式中同名属于别名冲突。</p>
+<h3 id="spec-13-2-coordinate">13.2　<code>coordinate</code></h3>
+<p><code>coordinate(...)</code>（短写 <code>coor</code>）声明公式使用的几何坐标变量。公式体内可直接读取坐标值。</p>
+<div class="highlight"><pre><span></span><code><span class="n">formula</span> <span class="n">heatbc</span>: <span class="n">boundary</span>
+  <span class="n">coor</span>(<span class="n">x</span>, <span class="n">source</span> <span class="o">=</span> <span class="n">local</span>)
+  <span class="n">coordinate</span>(<span class="n">r</span>, <span class="n">z</span>, <span class="n">source</span> <span class="o">=</span> <span class="n">parent</span>)
+  <span class="n">unknown</span>(<span class="n">u</span>)
+  <span class="n">material</span>(<span class="n">eh</span> <span class="o">=</span> <span class="m">1.0e-6</span>, <span class="n">ef</span> <span class="o">=</span> <span class="m">4.0e-4</span>)
+  <span class="n">stiffness</span> <span class="o">=</span> <span class="n">eh</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> [<span class="n">u</span>; <span class="n">u</span>]
+  <span class="n">load</span> <span class="o">=</span> <span class="n">ef</span> <span class="o">*</span> <span class="n">z</span> <span class="o">*</span> [<span class="n">u</span>]
+<span class="k">end</span>
+</code></pre></div>
+<p><code>source</code> 的默认值为 <code>parent</code>，表示当前积分域对应父单元的物理坐标；这是域公式与现有 FEPG 边界公式的兼容语义。只有使用边界局部参数时才显式指定 <code>source = local</code>。</p>
+<p>注意边界公式的局部坐标声明必须保留：它声明边界积分域自身的参数坐标，决定局部核的坐标维数；<code>source = parent</code> 的父单元物理坐标是在其之上的<strong>追加</strong>声明，不取代局部坐标。</p>
+<p><code>coordinate(...)</code> 是 v0.4.2 已有的几何坐标声明；在 v0.5 中它同时承担 legacy 中"以 <code>coef(gx, gy)</code> 表示几何坐标"的错误用法的语义纠正——迁移时直接删除 <code>coef(gx, gy)</code>，并改用 <code>coordinate(r, z, source = parent)</code>。详见 迁移指南 §3.3（筹备中）。</p>
+<h3 id="spec-13-3-sample">13.3　<code>sample</code></h3>
+<p><code>sample(...)</code> 只表示当前场或明确计算场端口在积分点 / 边界积分点的离散采样，<strong>不</strong>表示材料参数、坐标或任意外部变量：</p>
+<div class="highlight"><pre><span></span><code><span class="n">sample</span>(<span class="n">un</span> <span class="o">&lt;-</span> <span class="n">u</span>, <span class="n">vn</span> <span class="o">&lt;-</span> <span class="n">v</span>, <span class="n">layer</span> <span class="o">=</span> <span class="n">iterate</span>)
+</code></pre></div>
+<p><code>sample</code> 的左侧变量必须在同一公式中声明，右侧必须是当前计算场或已声明端口中可采样的未知量。禁止把 <code>sample</code> 用作坐标别名：例如 <code>sample(gx &lt;- r)</code> 不合法。</p>
+<p><code>layer</code> 的候选值为：</p>
+<table>
+<thead>
+<tr>
+<th><code>layer</code></th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iterate</code></td>
+<td>当前非线性迭代的场值；每轮迭代可更新</td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>当前时间步 / 求解调用开始前保留的上一层场值</td>
+</tr>
+<tr>
+<td><code>committed</code></td>
+<td>最近一次收敛并接受的场值</td>
+</tr>
+</tbody>
+</table>
+<p><code>iterate</code>、<code>previous</code>、<code>committed</code> 三不同语义，不得互换。核心语言不规定所有执行环境都必须提供三层存储；所选后端专用规范必须声明支持的层以及省略 <code>layer</code> 时的默认值。为保证跨后端可复现，涉及非线性或历史相关计算的公式应显式写出 <code>layer</code>。</p>
+<p>当前兼容默认值是 <code>iterate</code>，不是 <code>committed</code>。需要 committed / rollback 语义时，必须由新的 runtime/backend 显式提供，不能从 <code>unod</code> 或变量名推断。</p>
+<h3 id="spec-13-4-runtime">13.4　<code>runtime</code></h3>
+<p><code>runtime(...)</code> 声明由求解器运行过程提供或更新的量，例如：</p>
+<div class="highlight"><pre><span></span><code><span class="n">runtime</span>(<span class="n">time</span>, <span class="n">dt</span>, <span class="n">iteration</span>)
+</code></pre></div>
+<p><code>runtime</code> 描述数据的生命周期和来源，不规定实现载体。Fortran backend 可以把它下译为显式 <code>solver_context</code> 参数、模块对象或兼容桥接变量；C/C++ backend 可以使用 <code>SolverContext</code>；Rust/Julia backend 可以使用上下文对象。NML 不固定变量名集合，但标准库可约定 <code>time</code>、<code>dt</code> 等通用名称。</p>
+<p>可写性约束（v0.5 收紧）：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>可写性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>formula</td>
+<td><strong>只读</strong>（v0.5 起；旧实现可写但应转为 workflow 写）</td>
+</tr>
+<tr>
+<td>algorithm</td>
+<td><strong>只读</strong>（v0.5 起）</td>
+</tr>
+<tr>
+<td>workflow</td>
+<td><strong>可写</strong>（临时覆盖 <code>dt</code> 等用 <code>with</code> 块）</td>
+</tr>
+<tr>
+<td>function</td>
+<td>只读</td>
+</tr>
+</tbody>
+</table>
+<p><code>imate</code> 不属于公式运行时变量。它是 FEPG 中用于选择材料记录的内部索引，若 backend 需要它，应由材料 / 单元运行时上下文管理，不能要求用户在 NML 中声明。</p>
+<h4 id="spec-13-4-1-preset-io-域变量的默认值预设">13.4.1　<code>preset</code>：io 域变量的默认值预设</h4>
+<p><code>preset(&lt;io域&gt;, &lt;变量&gt; = &lt;值&gt;, ...)</code> 在模型/算法层为 io 域变量预设<strong>默认值</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">preset</span>(<span class="n">sys</span>, <span class="n">tmax</span> <span class="o">=</span> <span class="m">3.0</span>, <span class="n">dt</span> <span class="o">=</span> <span class="m">1.0</span>)
+</code></pre></div>
+<p>语义：</p>
+<ol>
+<li><strong>默认值而非赋值</strong>：<code>preset</code> 声明的值是后端生成问题描述（如 GiD <code>.prb</code>）时写出的初始值；求解器运行时仍按 <code>read(sys, ...)</code> 从问题描述读入，后者覆盖预设值。它不改变 <code>runtime(...)</code> 的可写性约束（§13.4 表），因为预设的是输入文档的默认值，不是运行期写操作。</li>
+<li><strong>与 <code>read</code>/<code>write</code> 同族</strong>：第一个实参是 io 域名（<code>sys</code>/<code>mesh</code>/<code>mat</code>/<code>bc</code>/<code>result</code>/<code>log</code>），与 <code>read</code>/<code>write</code> 的域集合一致；当前只有 <code>sys</code> 域（系统参数，如 <code>tmax</code>、<code>dt</code>）有已定义的消费通路，其余域的 <code>preset</code> 保留给后续扩展，backend 应给出可见诊断而不是静默丢弃。</li>
+<li><strong>位置</strong>：<code>model</code> 顶层、<code>workflow</code>、<code>algorithm</code> 体内允许；<code>formula</code> 体内不允许（与 <code>read</code>/<code>write</code> 同约束，§9.2）。</li>
+<li><strong>覆盖序</strong>：同一变量多次 <code>preset</code> 时后写覆盖先写（与赋值同序语义）；<code>read(sys, ...)</code> 读入的外部值在运行时覆盖预设值。</li>
+</ol>
+<h3 id="spec-13-5-name-state">13.5　<code>name::state</code></h3>
+<p><code>name::state</code> 声明 algorithm 的局部持久标量，对应 Fortran <code>save</code> / C/C++ <code>static</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">cc</span>::<span class="n">state</span> <span class="o">=</span> <span class="m">1.0</span>
+</code></pre></div>
+<p>它在 algorithm 跨调用之间保持；典型用途是迭代计数（<code>itn</code>）、收敛加速因子（<code>cc</code>）。v0.5 保留此语法，不引入 <code>persistent(...)</code> 替代。</p>
+<p>约束：</p>
+<ol>
+<li><strong>禁止隐式提升</strong>：backend 不得把用户未声明状态的普通局部变量自动提升为跨调用持久变量。</li>
+<li><strong>存储细节不进语言层</strong>：如果变量只是 emitter 的缓存、临时工作数组或 FEPG 兼容辅助变量，不得写入 NML，应由 backend 的 workspace/context 管理。</li>
+</ol>
+<hr />
+<h2 id="spec-第-14-章-计算场与端口">第 14 章　计算场与端口</h2>
+<p>本章定义计算场与场引用、端口的声明与绑定，以及由绑定形成的两类依赖边。</p>
+<h3 id="spec-14-1-计算场与场引用">14.1　计算场与场引用</h3>
+<p><strong>计算场</strong>由 <code>model</code> 声明（§11.2），是 NML 中唯一的一等求解对象：每个计算场挂载一个 <code>algorithm</code> 与若干公式。</p>
+<p><strong>场引用</strong>写作 <code>#name</code>，是 v0.5 起的硬约束：规范层不存在"是场但不带 <code>#</code>"的位置。它出现在：</p>
+<ul>
+<li>公式输入端口声明、调用点的计算场实参与具名计算场键（§14.2、§14.3）；</li>
+<li>algorithm 的计算场端口参数 <code>#state</code>（§11.4）；</li>
+<li>模型层场引用，如 <code>unknown(#u)</code>、<code>write(unod(#state), U)</code>。</li>
+</ul>
+<p><code>#</code> 之后永远是计算场名，不是未知量名也不是变量名：未知量与坐标变量在公式体内直接按名字读取（§8.2）。</p>
+<h3 id="spec-14-2-端口声明">14.2　端口声明</h3>
+<div class="highlight"><pre><span></span><code><span class="n">formula</span> <span class="n">selheat</span>(#<span class="n">mechanical</span>(<span class="n">u</span>, <span class="n">v</span>), #<span class="n">thermal</span>(<span class="n">tn</span>))
+  ...
+<span class="k">end</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>角色</th>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>端口名</td>
+<td>场引用</td>
+<td><code>#mechanical</code>、<code>#thermal</code></td>
+<td>绑定到具体计算场，类型为场</td>
+</tr>
+<tr>
+<td>端口参数</td>
+<td>场内未知量</td>
+<td><code>u</code>、<code>v</code>、<code>tn</code>（不带 <code>#</code>）</td>
+<td>该计算场内的未知量分量，公式体内可直接读取</td>
+</tr>
+</tbody>
+</table>
+<p><code>#</code> 是场引用的硬约束（§8.2）。<strong>端口名必须以 <code>#</code> 开头</strong>——不带 <code>#</code> 的端口名（<code>mechanical(u, v)</code>）是迁移期遗留写法，v0.5 起为非法写法。</p>
+<h3 id="spec-14-3-位置实参与具名实参">14.3　位置实参与具名实参</h3>
+<div class="highlight"><pre><span></span><code><span class="o">//</span> 按位调用
+<span class="n">selheat</span>(#<span class="n">b</span>, #<span class="n">a</span>)
+
+<span class="o">//</span> 具名调用 —— 键与值都带 #
+<span class="n">selheat</span>(#<span class="n">mechanical</span> <span class="o">=</span> #<span class="n">b</span>, #<span class="n">thermal</span> <span class="o">=</span> #<span class="n">a</span>)
+</code></pre></div>
+<p>不带 <code>#</code> 的键（<code>selheat(mechanical = #b)</code>）不合法（端口名硬约束见 §8.2）。键是被绑定的端口名，值是实际计算场。</p>
+<h3 id="spec-14-4-内联公式">14.4　内联公式</h3>
+<div class="highlight"><pre><span></span><code>#<span class="n">c</span> <span class="n">str</span>
+  <span class="n">formula</span>(#<span class="n">b</span>(<span class="n">u</span>, <span class="n">v</span>), #<span class="n">a</span>(<span class="n">tn</span>))
+    <span class="n">coor</span>(<span class="n">x</span>, <span class="n">y</span>)
+    <span class="n">unknown</span>(<span class="n">sxx</span>, <span class="n">syy</span>, <span class="n">sxy</span>)
+    <span class="n">material</span>(<span class="n">alpha</span> <span class="o">=</span> <span class="m">1.0</span>)
+    <span class="n">load</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">tn</span> <span class="o">*</span> ([<span class="n">sxx</span>] <span class="o">+</span> [<span class="n">syy</span>])
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p>内联公式 <code>formula(#b(u, v), #a(tn))</code> 已符合 §14.2 规则：左边计算场名（<code>#b</code>、<code>#a</code>）带 <code>#</code>，右边分量参数（<code>u</code>、<code>v</code>、<code>tn</code>）不带。</p>
+<h3 id="spec-14-5-输入边与状态边">14.5　输入边与状态边</h3>
+<p>公式端口绑定形成 <code>FormulaInputEdge</code>，负责驱动公式的场值注入、插值和坐标一致性检查。它不改变 algorithm 中裸 <code>unod</code> 的所有权。algorithm 的 <code>#state = #field</code> 绑定形成独立的 <code>AlgorithmStateEdge</code>，只用于指定 <code>read/write(unod(#state), ...)</code> 的状态所属场。</p>
+<hr />
+<h2 id="spec-第-15-章-逻辑域">第 15 章　逻辑域</h2>
+<p>本章定义 NML 的逻辑数据域及其读写规则。</p>
+<h3 id="spec-15-1-逻辑域的概念">15.1　逻辑域的概念</h3>
+<p>逻辑域是 NML 对<strong>数据来源与去向</strong>的抽象分类。它不是文件、不是格式，也不是存储位置：</p>
+<ul>
+<li><code>read</code> / <code>write(domain, ...)</code> 的第一个参数必须是逻辑域名；</li>
+<li>逻辑域只表达"数据属于哪一类"，具体落到什么文件、什么格式、什么内存布局由后端专用规范决定；</li>
+<li><code>unod</code> 与 <code>mhs</code> 是持久状态域，<strong>不</strong>访问外部 I/O（§15.2、§15.3）；其余域可以对应外部 I/O，但规范不要求它们一定对应。</li>
+</ul>
+<p>GiD、VTK、文本文件等具体格式都属于后端绑定，不属于核心语法。</p>
+<h3 id="spec-15-2-域清单与读写">15.2　域清单与读写</h3>
+<p>NML 定义如下逻辑数据域：</p>
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sys</code></td>
+<td>系统与分析控制参数</td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>网格拓扑与坐标</td>
+</tr>
+<tr>
+<td><code>mat</code></td>
+<td>材料参数</td>
+</tr>
+<tr>
+<td><code>bc</code></td>
+<td>边界条件</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>输出场与派生结果</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>诊断输出</td>
+</tr>
+<tr>
+<td><code>unod</code></td>
+<td>计算场局部持久状态（field state）</td>
+</tr>
+<tr>
+<td><code>mhs</code></td>
+<td>材料历史持久状态（v0.5 新增；单元 × 积分点槽位）</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">read</span>(<span class="n">mesh</span>)
+<span class="n">read</span>(<span class="n">mat</span>, <span class="n">k</span>, <span class="n">rho</span>)
+<span class="n">read</span>(<span class="n">bc</span>(#<span class="n">a</span>), <span class="n">u</span>, <span class="n">v</span>)
+<span class="n">write</span>(<span class="n">result</span>)
+<span class="n">read</span>(<span class="n">unod</span>, <span class="n">U</span>)
+<span class="n">write</span>(<span class="n">unod</span>, <span class="n">U</span>)
+<span class="n">read</span>(<span class="n">mhs</span>, <span class="n">str</span>)
+<span class="n">write</span>(<span class="n">mhs</span>, <span class="n">str</span>)
+</code></pre></div>
+<p><code>unod</code> 可带计算场选择器：</p>
+<div class="highlight"><pre><span></span><code><span class="n">read</span>(<span class="n">unod</span>(<span class="n">self</span>), <span class="n">U1</span>, <span class="n">DU</span>)   <span class="o">//</span> 当前计算场；与 <span class="n">read</span>(<span class="n">unod</span>, ...) 等价
+<span class="n">write</span>(<span class="n">unod</span>(#<span class="n">state</span>), <span class="n">U</span>)     <span class="o">//</span> <span class="k">algorithm</span> 的 #<span class="n">state</span> 计算场端口
+</code></pre></div>
+<p><code>unod</code> 是<strong>抽象持久场状态域</strong>，不是外部 I/O：<code>read</code>/<code>write(unod, ...)</code> 不访问文件系统。NML 只规定两条语义——裸 <code>unod</code> 是当前计算场的状态，<code>unod(#port)</code> 是具名计算场端口的状态。具体映射由后端专用规范决定。</p>
+<p><code>mhs</code> 是<strong>抽象材料历史持久域</strong>，也不是外部 I/O：<code>read(mhs, str)</code> / <code>write(mhs, str)</code> 不访问文件系统。它具体映射到什么存储形态由后端专用规范决定（Fortran 后端的指针 + 共享存储、C 后端的堆指针等）。</p>
+<p>除 <code>self</code> 外，计算场选择器必须是当前 algorithm 声明的 <code>#port</code> 参数，且 model 计算场头必须提供同名 <code>port = #field</code> 绑定；未绑定是静态错误。</p>
+<p>GiD、VTK、文本文件等具体格式都属于后端绑定，不属于核心语法。</p>
+<h3 id="spec-15-3-材料历史通道-mhs">15.3　材料历史通道 <code>mhs</code></h3>
+<p>材料历史的 NML 表达只有三样：普通变量声明 + <code>read</code> / <code>write</code> 通道 + 逻辑域 <code>mhs</code>。<code>matstate</code> 关键字在 v0.5 起<strong>退役</strong>；<code>initstr</code> / <code>readstr</code> / <code>writestr</code> 不从原模板迁移到 NML。</p>
+<p>以 <code>sep</code>（应力恢复）公式为例：</p>
+<div class="highlight"><pre><span></span><code><span class="n">formula</span> <span class="n">sep</span>(#<span class="n">mechanical</span>(<span class="n">un</span>, <span class="n">vn</span>))
+  <span class="n">array</span>(<span class="n">str</span>(<span class="m">4</span>))         <span class="o">//</span> <span class="n">str</span> 是：普通局部工作向量，与其它变量无区别
+  ...
+  <span class="n">read</span>(<span class="n">mhs</span>, <span class="n">str</span>)        <span class="o">//</span> 拷入：当前积分点槽位 → <span class="n">str</span>
+  <span class="n">write</span>(<span class="n">mhs</span>, <span class="n">str</span>)       <span class="o">//</span> 拷出：<span class="n">str</span> → 槽位（<span class="n">dep</span> 族不调它）
+</code></pre></div>
+<p>后端从这三样推出<strong>全部</strong>存储事务：</p>
+<table>
+<thead>
+<tr>
+<th>后端要生成的</th>
+<th>从哪推出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>槽位宽度 m</td>
+<td><code>read</code> / <code>write</code> 实参的声明形状（<code>str(4)</code> → m = 4）</td>
+</tr>
+<tr>
+<td>存储总量</td>
+<td><code>nelem × ngaus × m</code>，核循环结构（装配期已知）</td>
+</tr>
+<tr>
+<td>分配与释放</td>
+<td>长度非生成期常量 → 动态分配与释放；分配时清零（等价于 time 门首步清零）</td>
+</tr>
+<tr>
+<td>存储形态与命名</td>
+<td>后端惯例（Fortran 指针 + 共享存储、C 堆指针；<code>inelm&lt;el</code> 是后端命名惯例，不是语言层名字）</td>
+</tr>
+<tr>
+<td>共享身份</td>
+<td>element 语境 + 槽位宽度；工作向量名无关紧要（str 只是搬运缓冲）</td>
+</tr>
+</tbody>
+</table>
+<p><code>mhs</code> 是<strong>抽象材料历史持久域</strong>，<strong>不是</strong>外部 I/O：<code>read(mhs, ...)</code> / <code>write(mhs, ...)</code> 不访问文件系统。槽位布局（每积分点 m 个分量）由 <code>read</code> / <code>write</code> 实参的声明形状给出；存储总量、分配 / 释放、存储形态与命名由后端从域绑定与核循环结构推导。</p>
+<p>同一 element 语境下多个公式对 <code>mhs</code> 的读写共享同一份存储；只 <code>read</code> 不 <code>write</code> 的公式（dep 族）不提交。<strong>算法持久状态不进公式层</strong>：它在 algorithm 层用 <code>name::state</code> 表达（§13.5），不走 <code>mhs</code> 通道。</p>
+<p>槽位布局、存储布局与运行时由后端专用规范定义。</p>
+<h3 id="spec-15-4-逐步本质边界通道-bc">15.4　逐步本质边界通道 <code>bc</code></h3>
+<p><code>bc</code> 是六个基本 I/O 逻辑域之一。除输入边界数据外，model 的 <code>workflow</code> 可用既有 <code>read</code> / <code>write</code> 原语读取并按载荷步更新指定计算场的本质边界分量，无须新增语句或逻辑域：</p>
+<div class="highlight"><pre><span></span><code><span class="n">read</span>(<span class="n">bc</span>(#<span class="n">a</span>), <span class="n">u</span>, <span class="n">v</span>)
+<span class="o">//</span> 在这里由标量、节点向量或二者组合计算新的边界值
+<span class="n">write</span>(<span class="n">bc</span>(#<span class="n">a</span>), <span class="n">u</span>, <span class="n">v</span>)
+</code></pre></div>
+<p>形式文法见 <a href="../../ebnf/">EBNF §9.3</a>。<code>bc</code> 后必须紧跟场选择器，<code>#a</code> 是当前 model 中已声明的计算场；<code>read(bc, u)</code>、<code>read(bc(a), u)</code> 和 <code>read(bc(#a))</code> 均不合法。逗号后的分量列表非空，每个分量必须是该场的自由度名，且同一语句内不得重复。多个分量在一条语句中绑定；不同语句可选择不同场和不同分量，语言不规定场数量上限。</p>
+<p>两条语句的数据方向不同：</p>
+<ul>
+<li><code>read(bc(#a), u, v)</code> 从<strong>不可变的输入边界快照</strong>读取 <code>#a</code> 的 <code>u</code>、<code>v</code> 分量，并将它们绑定为后续 workflow 表达式可使用的节点向量。快照保存问题输入给出的边界基值；此前的 <code>write(bc(...), ...)</code> 不改变它，再次 <code>read</code> 也不会读到上次写入后的值。</li>
+<li><code>write(bc(#a), u, v)</code> 把这些分量的当前节点向量写入<strong>当前求解步的工作边界值</strong>（FEPG 运行时的 <code>ubf</code>），供后续求解使用。它只更新当前工作边界，不改写输入快照或输入文件，也不隐含按时间或载荷步缩放。</li>
+</ul>
+<p>因此，卸载和再加载应每次从快照重新读取基值，再计算目标值，而不是在上一步已写入的边界上累乘。例如：</p>
+<div class="highlight"><pre><span></span><code><span class="n">workflow</span>
+  <span class="n">bft</span>
+  <span class="n">read</span>(<span class="n">bc</span>(#<span class="n">a</span>), <span class="n">u</span>, <span class="n">v</span>)
+  <span class="k">if</span> <span class="n">it</span> <span class="o">==</span> <span class="m">1</span>
+    <span class="n">factor</span> <span class="o">=</span> <span class="m">0.5</span>
+  <span class="k">else</span>
+    <span class="n">factor</span> <span class="o">=</span> <span class="m">1.0</span>
+  <span class="k">end</span>
+  <span class="n">u</span> <span class="o">=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">factor</span>
+  <span class="n">v</span> <span class="o">=</span> <span class="m">0.0</span>
+  <span class="n">write</span>(<span class="n">bc</span>(#<span class="n">a</span>), <span class="n">u</span>, <span class="n">v</span>)
+  <span class="n">nimp</span>(#<span class="n">a</span>)
+<span class="k">end</span>
+</code></pre></div>
+<p>对每个 <code>(场, 分量)</code>，<code>write</code> 前必须存在按控制流可证明会执行的 <code>read</code>；只出现在可能不执行的分支或可能零次执行的循环中的 <code>read</code> 不构成保证。<code>read</code> 和 <code>write</code> 可在 model <code>workflow</code> 的控制流子体中使用；当前实现不支持把这类语句放入可复用 <code>workflow</code> 资源。</p>
+<p>该语法只有一个语言语义和一套共同 AST/IR 下译契约。C 与 Fortran 后端只能在最终代码发射和运行时接口封装上不同，不得分别改变快照来源、分量绑定或写入时机。</p>
+<hr />
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="../../assets/js/render-katex.js"></script>
+      
+        <script src="../../assets/js/theme.js"></script>
+      
+    
+  </body>
+</html>

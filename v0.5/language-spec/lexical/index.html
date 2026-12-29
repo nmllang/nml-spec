@@ -1,0 +1,2249 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://spec.nml-lang.org/v0.5/language-spec/lexical/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../expressions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>NML语言规范 · 词法、标识符、类型与声明 - NML 规范 v0.5</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/tokens.css">
+    
+      <link rel="stylesheet" href="../../assets/css/spec.css">
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("规范 v0.5",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nml-v05-draft" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      <header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="页眉">
+    <a href="https://nml-lang.org/" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">规范 v0.5</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NML 规范 v0.5" class="md-nav__button md-logo" aria-label="NML 规范 v0.5" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NML 规范 v0.5
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言规范
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言规范
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-3-章-源文本与记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 章 源文本与记号
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 3 章 源文本与记号">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-1-源文本与编码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 源文本与编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-2-注释" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 注释
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 注释">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-2-1-文档注释-可选-无语义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.1 文档注释 ///（可选，无语义）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-3-空白-换行与记号化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 空白、换行与记号化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-4-字面量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 字面量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-5-运算符与定界符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 运算符与定界符
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-4-章-标识符-关键字与别名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 章 标识符、关键字与别名
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 4 章 标识符、关键字与别名">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-1-标识符与限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 标识符与限定名
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 标识符与限定名">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-1-1-场标识符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1.1 场标识符
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-2-关键字与保留字" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 关键字与保留字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-3-canonical-与四字符缩写" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 canonical 与四字符缩写
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-4-退役关键字-v0-5-起为兼容别名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 退役关键字（v0.5 起为兼容别名）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-5-同义与碰撞" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 同义与碰撞
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-6-大小写敏感性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 大小写敏感性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-5-章-类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 章 类型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 5 章 类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-1-基础值类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 基础值类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-2-张量类型与形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 张量类型与形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-3-数组类型与维数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 数组类型与维数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-4-复数与张量组合" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 复数与张量组合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-5-显式类型标注" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 显式类型标注
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-6-类型推断边界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 类型推断边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-6-章-声明与作用域" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 章 声明与作用域
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 6 章 声明与作用域">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-1-声明与定义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 声明与定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-2-作用域与可见性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 作用域与可见性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-3-名字绑定与角色" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 名字绑定与角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-4-可写性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 可写性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebnf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准库
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/preprocess-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预处理格式
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-3-章-源文本与记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 章 源文本与记号
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 3 章 源文本与记号">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-1-源文本与编码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 源文本与编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-2-注释" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 注释
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 注释">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-2-1-文档注释-可选-无语义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.1 文档注释 ///（可选，无语义）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-3-空白-换行与记号化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 空白、换行与记号化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-4-字面量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 字面量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-3-5-运算符与定界符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 运算符与定界符
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-4-章-标识符-关键字与别名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 章 标识符、关键字与别名
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 4 章 标识符、关键字与别名">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-1-标识符与限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 标识符与限定名
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 标识符与限定名">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-1-1-场标识符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1.1 场标识符
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-2-关键字与保留字" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 关键字与保留字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-3-canonical-与四字符缩写" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 canonical 与四字符缩写
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-4-退役关键字-v0-5-起为兼容别名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 退役关键字（v0.5 起为兼容别名）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-5-同义与碰撞" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 同义与碰撞
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-4-6-大小写敏感性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 大小写敏感性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-5-章-类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 章 类型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 5 章 类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-1-基础值类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 基础值类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-2-张量类型与形状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 张量类型与形状
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-3-数组类型与维数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 数组类型与维数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-4-复数与张量组合" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 复数与张量组合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-5-显式类型标注" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 显式类型标注
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-5-6-类型推断边界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 类型推断边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-6-章-声明与作用域" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 章 声明与作用域
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 6 章 声明与作用域">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-1-声明与定义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 声明与定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-2-作用域与可见性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 作用域与可见性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-3-名字绑定与角色" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 名字绑定与角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-6-4-可写性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 可写性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+<aside class="spec-status" data-status="draft">NML 0.5 · 工作草案，内容可能调整</aside>
+
+
+                  
+
+
+
+<h1 id="nml-v05-draft">NML语言规范 · 词法、标识符、类型与声明（v0.5-draft）</h1>
+<h2 id="spec-第-3-章-源文本与记号">第 3 章　源文本与记号</h2>
+<p>本章定义 NML 源文本的词法结构：编码、注释、空白与换行、字面量、运算符与定界符。</p>
+<h3 id="spec-3-1-源文本与编码">3.1　源文本与编码</h3>
+<p>NML 源文本使用 UTF-8。关键字和运算符使用 ASCII。源文本以换行符（<code>\n</code> 或 <code>\r\n</code>）作为语句分隔符；块结构（<code>if / for / while / repeat / match / with / formula / algorithm / workflow / function / element / quadrature / model</code> 等）的 <code>end</code> 必须单独占一行。</p>
+<h3 id="spec-3-2-注释">3.2　注释</h3>
+<div class="highlight"><pre><span></span><code><span class="o">//</span> 行注释
+<span class="o">/*</span> 块注释 <span class="o">*/</span>
+</code></pre></div>
+<p>遗留的 <code>\</code>、<code>$cc</code>、<code>$c6</code> 之类写法不是 NML 注释，是 FEPG legacy 文本接口，已在 v0.5 中完全移除。</p>
+<h4 id="spec-3-2-1-文档注释-可选-无语义">3.2.1　文档注释 <code>///</code>（可选，无语义）</h4>
+<p><code>///</code> 是<strong>文档注释</strong>：为 <code>material</code> / <code>parameter</code> 声明中的参数附加描述与量纲，供工具链生成前处理数据文件（<code>&lt;project&gt;.pre.yaml</code>）。它完全可省略、不参与类型检查与求值；<code>////</code> 及更多斜杠按普通行注释处理。</p>
+<p>附着规则（实现见 nml-cli lexer 侧表 + <code>MateParam.doc</code>）：</p>
+<ol>
+<li><strong>行尾 <code>///</code></strong>：附着于<strong>本行</strong>的 named_value——多参数声明内逐参数描述的主形态。</li>
+<li><strong>独占行 <code>///</code></strong>（注释前本行只有空白）：附着于<strong>下一行</strong>的 named_value。</li>
+<li>其余位置按普通注释处理；一条注释最多附着一次。</li>
+</ol>
+<p><strong>量纲标记 <code>@unit</code></strong>：<code>@unit</code> 之后到行尾的内容为量纲（<code>unit</code>），之前为描述（<code>description</code>）。语言中立、解析无歧义；无 <code>@unit</code> 则量纲为空。</p>
+<div class="highlight"><pre><span></span><code><span class="o">///</span> 热传导域公式
+<span class="n">formula</span> <span class="n">heat</span>: <span class="n">domain</span>
+  <span class="n">material</span>(
+    <span class="n">k</span>  <span class="o">=</span> <span class="m">1.0</span>,   <span class="o">///</span> 导热系数 @<span class="n">unit</span> <span class="n">W</span><span class="o">/</span>(<span class="n">m</span>·<span class="n">K</span>)
+    <span class="n">cp</span> <span class="o">=</span> <span class="m">1000</span>,  <span class="o">///</span> 定压比热容 @<span class="n">unit</span> <span class="n">J</span><span class="o">/</span>(<span class="n">kg</span>·<span class="n">K</span>)
+    <span class="n">rho</span> <span class="o">=</span> <span class="m">7800</span>  <span class="o">///</span> 密度（可省略描述）
+  )
+  <span class="o">///</span> 环境温度 @<span class="n">unit</span> <span class="n">K</span>
+  <span class="n">parameter</span>(<span class="n">t0</span> <span class="o">=</span> <span class="m">300.0</span>)
+</code></pre></div>
+<h3 id="spec-3-3-空白-换行与记号化">3.3　空白、换行与记号化</h3>
+<div class="highlight"><pre><span></span><code><span class="n">nl</span> = /(\<span class="n">r</span>?\<span class="n">n</span>)+/ ;
+</code></pre></div>
+<p>空白字符（空格、Tab）只在<strong>同一行</strong>内用作 token 分隔；不参与语义。注释（§3.2）视为空白。</p>
+<h3 id="spec-3-4-字面量">3.4　字面量</h3>
+<table>
+<thead>
+<tr>
+<th>字面量</th>
+<th>示例</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整数</td>
+<td><code>0</code>, <code>42</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td>实数</td>
+<td><code>1.0</code>, <code>2.5e-3</code></td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td>布尔</td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td>字符串</td>
+<td><code>"abc"</code></td>
+<td><code>string</code>（仅用于 I/O、日志、字段名等元数据场景）</td>
+</tr>
+<tr>
+<td>复数</td>
+<td><code>\|a; b\|</code></td>
+<td><code>cplx</code></td>
+</tr>
+<tr>
+<td>张量</td>
+<td><code>ten(vx, vy)</code> / <code>ten((k11, k12), (k21, k22))</code></td>
+<td><code>ten(rank)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>ten(...)</code> 是唯一的张量构造器；<code>|re; im|</code> 是唯一的复数构造器；方括号不是字面量。详细正则见 <a href="../../ebnf/">EBNF §14.2</a>。</p>
+<h3 id="spec-3-5-运算符与定界符">3.5　运算符与定界符</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>运算符 / 定界符</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算术</td>
+<td><code>+ - * / ^</code></td>
+</tr>
+<tr>
+<td>比较</td>
+<td><code>== != &lt; &lt;= &gt; &gt;=</code></td>
+</tr>
+<tr>
+<td>逻辑</td>
+<td><code>&amp;&amp; \|\| !</code></td>
+</tr>
+<tr>
+<td>范围</td>
+<td><code>lo:hi</code>（for 语句头部专用）</td>
+</tr>
+<tr>
+<td>类型标注</td>
+<td><code>::</code></td>
+</tr>
+<tr>
+<td>公式分类</td>
+<td><code>:</code></td>
+</tr>
+<tr>
+<td>兼容依赖写法</td>
+<td><code>&lt;-</code>（不推荐；投影语义仍使用）</td>
+</tr>
+<tr>
+<td>单元绑定</td>
+<td><code>-&gt;</code></td>
+</tr>
+<tr>
+<td>赋值</td>
+<td><code>= += -= *= /=</code></td>
+</tr>
+<tr>
+<td>弱形式 / 离散引用</td>
+<td><code>[u]</code>、<code>[a;b]</code>、<code>[S]</code></td>
+</tr>
+<tr>
+<td>索引</td>
+<td><code>e[i, j]</code>（<strong>v0.5 起</strong>：方括号；旧圆括号 <code>e(i, j)</code> 退役）</td>
+</tr>
+<tr>
+<td>引用 / 场引用</td>
+<td><code>#field</code></td>
+</tr>
+<tr>
+<td>外部过程前缀</td>
+<td><code>$</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>*</code> 是形态多态运算符，可能表示标量乘法、张量乘法或收缩，具体取决于操作数形态（详见 §8）。</p>
+<hr />
+<h2 id="spec-第-4-章-标识符-关键字与别名">第 4 章　标识符、关键字与别名</h2>
+<p>本章定义标识符与限定名的构成、关键字与保留字，以及全称、四字符缩写、退役别名三层拼写约定。</p>
+<h3 id="spec-4-1-标识符与限定名">4.1　标识符与限定名</h3>
+<div class="highlight"><pre><span></span><code><span class="n">ident</span>          = /<span class="k">[</span><span class="n">A-Za-z_</span><span class="k">][</span><span class="n">A-Za-z0-9_</span><span class="k">]</span>*/ ;
+<span class="n">qualified_name</span> = <span class="n">ident</span> <span class="k">{</span> <span class="s">"."</span> <span class="n">ident</span> <span class="k">}</span> ;
+<span class="n">field_ref</span>      = <span class="s">"#"</span> <span class="n">ident</span> ;
+</code></pre></div>
+<p><code>ident</code> 用于局部变量、未知量、坐标变量和声明名。<code>qualified_name</code> 用于资源名与函数名（例如 <code>heat</code>、<code>grad.xy</code>、<code>pde.grad.xy</code>）；其中的点号属于逻辑名的一部分，不表示成员访问。</p>
+<p><code>ident</code> 的字符集包含大写字母，但大小写是否区分是<strong>分层</strong>规则，不是全局一致的：标识符层敏感，资源查找键层不敏感，保留关键字与内建名必须小写。见 §4.6。</p>
+<p><code>field_ref</code> 是 v0.5 引入的"场引用"语法：必须以 <code>#</code> 开头。它出现在 formula 输入端口声明、调用点的计算场实参与具名计算场键，以及 <code>unknown(#u)</code>、<code>write(unod(#state), U)</code>、<code>read/write(bc(#a), ...)</code> 等模型层场引用中。<strong>规范层不存在任何"是场但不带 <code>#</code>"的位置</strong>（参见 §14.2）。</p>
+<h4 id="spec-4-1-1-场标识符">4.1.1　场标识符</h4>
+<p><code>field_ref</code> 中的场标识符按 ASCII 小写归一，归一后的名字必须遵守以下规则：</p>
+<ol>
+<li>以小写 ASCII 字母 <code>[a-z]</code> 开头；</li>
+<li>只包含小写 ASCII 字母、数字和下划线 <code>[a-z0-9_]</code>；</li>
+<li>不得以数字结尾，不得以下划线开头或结尾；</li>
+<li>最长 32 个字符。</li>
+</ol>
+<p>仅大小写不同的场名在归一后属于同一个名字；同一作用域内声明这样的不同名字必须报错。</p>
+<p>项目名建议最长 16 个字符，且不要以 <code>lem</code>、<code>nod</code> 等固定前缀开头，以免与派生名称混淆。派生名称直接拼接固定前缀与完整场名，不额外添加分隔符，例如 <code>elem</code> 与 <code>thermal</code> 派生为 <code>elemthermal</code>，而不是 <code>elem_thermal</code>。生成 C 代码时，固定前缀与场名的组合若撞上 C 保留字，属于生成期错误。</p>
+<h3 id="spec-4-2-关键字与保留字">4.2　关键字与保留字</h3>
+<p>下列字符串在 NML 中是保留关键字，不能用作 <code>ident</code>：</p>
+<div class="highlight"><pre><span></span><code>model formula algorithm workflow function element quadrature
+field
+coordinate coor unknown unkn material mate parameter para
+runtime runt sample
+stiffness stif damping damp mass load residual jacobian
+initial precompute equation solution
+start solve read write preset log
+default
+if else for in while repeat until match case with end
+return
+int real bool string cplx ten true false
+unod self mhs sys mesh mat bc result info warn warning error
+ref
+</code></pre></div>
+<p><strong>v0.5 新增保留字</strong>：<code>default</code>、<code>mhs</code>（§15.3）、<code>field</code>（§11.2，<code>model</code> 体内的计算场容器块）、<code>preset</code>（§9.5，io 域默认值预设）。<code>sample</code> 取代 v0.4.x 中没有显式语法位置的"采样值"隐式语义，成为核心语言关键字。</p>
+<p><strong>v0.5 退出保留字</strong>：无（v0.4.2 中的关键字在 v0.5 中仍然全部保留）。</p>
+<p><strong><code>ref</code> 的兼容地位</strong>：<code>ref</code> 是保留关键字，但只有 <code>ref("...")</code> 一种形态（<a href="../../ebnf/">EBNF <code>ref_call</code></a>），用途是引用<strong>名字不是合法 <code>ident</code> 的</strong> legacy 资源（典型是含连字符的 <code>d3hc-afi</code>）。它是兼容设施而非推荐写法——新资源应改名为合法 <code>ident</code> 并直接写名字，见附录 A。</p>
+<p><strong><code>field</code> 与元记号 <code>#field</code></strong>：<code>field</code> 成为保留字后，不能用作计算场名。§6.3、§6.4、§14.2 等处出现的 <code>#field(...)</code> 是<strong>元记号</strong>（表示"任一场端口名"，作用类似 <code>#foo</code>），不是可书写的代码；真实源码必须写具体的场名，如 <code>#mechanical(u, v)</code>。</p>
+<h3 id="spec-4-3-canonical-与四字符缩写">4.3　canonical 与四字符缩写</h3>
+<p>本节是词法约定，不重复定义其它章节的语义。全称是规范文本与 formatter 的 canonical 写法；四字符形式是源码别名。parser 必须将两种拼写归一化为同一 AST/IR 节点。</p>
+<table>
+<thead>
+<tr>
+<th>全称（canonical）</th>
+<th>四字符缩写</th>
+<th>用途</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coordinate</code></td>
+<td><code>coor</code></td>
+<td>公式使用的几何坐标变量</td>
+<td>active</td>
+</tr>
+<tr>
+<td><code>quadrature</code></td>
+<td><code>quad</code></td>
+<td>积分规则选择</td>
+<td>active</td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td><code>unkn</code></td>
+<td>公式的弱形式的未知量</td>
+<td>active</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td><code>mate</code></td>
+<td>物理材料性质</td>
+<td>active</td>
+</tr>
+<tr>
+<td><code>parameter</code></td>
+<td><code>para</code></td>
+<td>模型或公式的固定参数</td>
+<td>active</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td><code>runt</code></td>
+<td>求解过程提供或更新的量</td>
+<td>active</td>
+</tr>
+<tr>
+<td><code>stiffness</code></td>
+<td><code>stif</code></td>
+<td>刚度 / 切线贡献槽</td>
+<td>active</td>
+</tr>
+<tr>
+<td><code>damping</code></td>
+<td><code>damp</code></td>
+<td>阻尼贡献槽</td>
+<td>active</td>
+</tr>
+</tbody>
+</table>
+<p><code>mass</code>、<code>load</code>、<code>residual</code>、<code>jacobian</code> 已经是四字符关键字，不另设缩写。<code>formula</code>、<code>algorithm</code>、<code>workflow</code>、<code>function</code>、<code>model</code>、<code>element</code>、<code>quadrature</code>、<code>default</code>、<code>sample</code>、<code>mhs</code> 是顶层资源 / 块 / 域名称，不设置人为缩写。</p>
+<h3 id="spec-4-4-退役关键字-v0-5-起为兼容别名">4.4　退役关键字（v0.5 起为兼容别名）</h3>
+<table>
+<thead>
+<tr>
+<th>退役关键字</th>
+<th>现行 canonical</th>
+<th>兼容期</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>disp</code></td>
+<td><code>unknown</code></td>
+<td>与 canonical并存；新代码不得写</td>
+<td>同一声明类别，语义一致</td>
+</tr>
+<tr>
+<td><code>integ</code></td>
+<td><code>quadrature</code> / <code>quad</code>（公式层）；<code>quad = ...</code>（模型层）</td>
+<td>与 canonical并存；新代码不得写</td>
+<td>v0.5 已<strong>全层退役</strong>：公式层改 <code>quadrature(...)</code> / <code>quad(...)</code>，模型层改 <code>quad = ...</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong><code>integ</code> 已全层退役</strong>：模型层写 <code>quad = g2</code>，不接受 <code>integ = ...</code>；<code>quadrature</code> 作为字段名只出现在公式层（§11.3）。<code>integ</code> 只在旧文件中作为兼容别名被接受。</p>
+</blockquote>
+<h3 id="spec-4-5-同义与碰撞">4.5　同义与碰撞</h3>
+<p><code>material/mate</code> 是同一声明类别的全称和短写；<code>parameter/para</code> 是另一声明类别，不能仅因为两者都可从参数文件读取而合并。两者在同一公式中同时出现且同名属于别名冲突。</p>
+<p>缩写不表示目标语言变量名、存储布局或 backend ABI。同一个词在不同语法产生式中承担不同角色时，也不因拼写相同而强行合并语义。</p>
+<h3 id="spec-4-6-大小写敏感性">4.6　大小写敏感性</h3>
+<p>大小写规则<strong>分层</strong>，不存在"整个语言敏感"或"整个语言不敏感"的笼统结论：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>对象</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标识符层</td>
+<td>局部量、未知量、坐标变量、<code>material</code> / <code>parameter</code> / <code>sample</code> / <code>runtime</code> 名、各类声明名、<code>function</code> 形参</td>
+<td><strong>敏感</strong>：<code>T</code> 与 <code>t</code>、<code>U</code> 与 <code>u</code> 是不同的名字</td>
+</tr>
+<tr>
+<td>场标识符层</td>
+<td><code>field_ref</code> 中的场名</td>
+<td><strong>不敏感</strong>：按 ASCII 小写归一；仅大小写不同的名字冲突（§4.1.1）</td>
+</tr>
+<tr>
+<td>资源查找键层</td>
+<td>formula / function / algorithm / workflow / element / quadrature 的 <code>logical_name</code>，以及坐标签名（<code>xy</code> / <code>rz</code> / <code>xyz</code>）</td>
+<td><strong>不敏感</strong>：匹配前先按 ASCII 小写归一</td>
+</tr>
+<tr>
+<td>语言层保留名</td>
+<td>§4.2 的保留关键字、§4.3 的 canonical 拼写、§8.7 的 15 个内建函数名</td>
+<td><strong>敏感</strong>，且<strong>必须小写书写</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>归一的口径是 ASCII 小写</strong>（<code>A</code>-<code>Z</code> → <code>a</code>-<code>z</code>），不涉及其它字符集的大小写映射。归一只发生在<strong>匹配时</strong>：<code>Heat</code> 能解析到注册为 <code>heat</code> 的资源，但两者是同一个查找键，不是两个资源。因此同一优先级下仅大小写不同的两条注册属于<strong>重复匹配</strong>，必须报错（<a href="../../reference/standard-library/">标准库参考 §2.1</a>）。</p>
+<p><strong>不敏感不等于"大写也是规范写法"。</strong> canonical 仍是小写（§4.3）：规范文本、语料与 formatter 输出一律小写。大写写法可解析，但不是 canonical。</p>
+<p><strong>关键字不是"大写也能当关键字"。</strong> <code>Model</code>、<code>FORMULA</code> 在词法上是 <code>ident</code> 而不是关键字；出现在顶层位置是语法错误，不会被识别为资源声明。</p>
+<p><strong>内建函数名与库函数不在同一层。</strong> §8.7 的 15 个内建名（<code>sqrt</code>、<code>sin</code> …）属于语言，敏感且必须小写，<code>SQRT(p)</code> 走"未解析引用"通路；而 pdelib 中的 <code>function grad.xy</code> 是<strong>资源</strong>，其查找键不敏感。两者不能互相类推。</p>
+<p><strong>下译后的目标名拼写不由本条约束</strong>：产物名的大小写由后端与目标语言惯例决定（Fortran 本身不敏感，当前 Fortran 后端一律输出小写），属后端规范的范围。</p>
+<hr />
+<h2 id="spec-第-5-章-类型">第 5 章　类型</h2>
+<p>本章定义 NML 的类型系统：基础值类型、张量、数组、复数、显式类型标注与类型推断边界。</p>
+<p>NML 是一门<strong>静态类型</strong>语言：所有可见量（<code>unknown</code>、<code>coor</code>、<code>material</code>、<code>parameter</code>、<code>sample</code>、<code>runtime</code>、<code>array</code>、function 参数与返回值、<code>$name(...)</code> 形参、模型层场引用）在使用前必须有可推导的<strong>基础类型</strong>与<strong>形状</strong>。类型规则是<strong>目标无关</strong>的语言语义，不属于后端细节——它必须能在 Fortran、C++、Julia、FreeFEM 等后端上得到一致的检查。</p>
+<p>类型系统存在的目的不是让"声明更繁琐"，而是让 <code>ten</code>、<code>cplx</code>、矩阵乘法、<code>[a;b]</code>、数组索引、function 返回值、<code>$name(...)</code> 签名都能在<strong>跨后端</strong>下译时<strong>可靠</strong>地检查，而不是依赖各后端自行猜测。</p>
+<h3 id="spec-5-1-基础值类型">5.1　基础值类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>字面量示例</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td><code>0</code>, <code>42</code></td>
+<td>整数</td>
+</tr>
+<tr>
+<td><code>real</code></td>
+<td><code>1.0</code>, <code>2.5e-3</code></td>
+<td>实数</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>布尔</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td><code>"abc"</code></td>
+<td>字符串</td>
+</tr>
+<tr>
+<td><code>cplx</code></td>
+<td><code>\|a; b\|</code></td>
+<td>复数；<code>a</code> 是实部，<code>b</code> 是虚部</td>
+</tr>
+</tbody>
+</table>
+<p><code>cplx</code> 不是 <code>real</code> 的别名。<code>|a; b|</code> 是唯一的复数构造器，不能写 <code>complex(...)</code> 之类的工厂调用。</p>
+<h3 id="spec-5-2-张量类型与形状">5.2　张量类型与形状</h3>
+<p>张量类型由 <code>::ten(rank)</code> 显式标注，<code>ten(...)</code> 是唯一的张量构造器：</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::ten(0)</code></td>
+<td>0 阶张量（标量，等价于 <code>real</code> 或 <code>int</code> 的形状）</td>
+</tr>
+<tr>
+<td><code>::ten(1)</code></td>
+<td>1 阶张量（向量）</td>
+</tr>
+<tr>
+<td><code>::ten(2)</code></td>
+<td>2 阶张量（矩阵）</td>
+</tr>
+</tbody>
+</table>
+<p><code>ten(...)</code> 的形状由其参数推导：</p>
+<table>
+<thead>
+<tr>
+<th>构造器形态</th>
+<th>推导形状</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ten(a, b, c)</code></td>
+<td><code>ten(rank = 1)</code>，长度由参数个数决定</td>
+</tr>
+<tr>
+<td><code>ten((a, b), (c, d))</code></td>
+<td><code>ten(rank = 2)</code>，两行两列</td>
+</tr>
+<tr>
+<td><code>ten(a)</code></td>
+<td><code>ten(rank = 0)</code>，即纯标量</td>
+</tr>
+</tbody>
+</table>
+<p>张量在表达式位置上的运算遵循形状规则：相同形状张量按元素运算；矩阵乘 <code>A * B</code> 要求 <code>A</code> 的列数等于 <code>B</code> 的行数，结果形状由二者决定。形状不相容的两个运算结果是不良态值。</p>
+<p><strong>张量构造器是位置敏感的。</strong> 形如 <code>ten(a, b, c)</code> 的实参是 1 阶；<code>ten((a, b), (c, d))</code> 才是 2 阶。两层圆括号是 2 阶张量的明确标志，<strong>不</strong>依赖任何空白、换行或缩进推断。</p>
+<h3 id="spec-5-3-数组类型与维数">5.3　数组类型与维数</h3>
+<p><code>array</code> 声明<strong>单次单元调用内的局部临时数组</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">array</span>(<span class="n">d</span>(<span class="m">2</span>, <span class="m">2</span>), <span class="n">rq</span>(<span class="m">2</span>, <span class="m">2</span>), <span class="n">work</span>(<span class="m">4</span>))
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>规定项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>元素类型</td>
+<td>由初始化表达式或首次赋值推导；缺省为 <code>real</code></td>
+</tr>
+<tr>
+<td>维数</td>
+<td>由括号内的整数个数决定</td>
+</tr>
+<tr>
+<td>维度大小</td>
+<td>各维依次由括号内的整数给出，必须为正整数</td>
+</tr>
+<tr>
+<td>元素索引</td>
+<td>从 1 开始，闭区间 <code>1..dk</code></td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td>单次公式/算法调用结束即丢弃，<strong>不</strong>跨调用保持</td>
+</tr>
+</tbody>
+</table>
+<p><code>array</code> 与 §15.3 的 <code>mhs</code> 通道在可写性、生命周期、初始化语义上完全不同；同一名字不能既作 <code>array</code> 又作 <code>mhs</code> 工作缓冲。<code>mhs</code> 通道的写缓冲应按 NML 资源层不带"声明形态"出现（详见 §15.3）。</p>
+<h3 id="spec-5-4-复数与张量组合">5.4　复数与张量组合</h3>
+<p>复数与张量可自由组合：</p>
+<p>| 形式 | 含义 |<br />
+| <code>ten(\|a; b\|, \|c; d\|)</code> | 元素为 <code>cplx</code> 的 1 阶张量 |<br />
+| <code>\|ten(a, b); ten(c, d)\|</code> | 实部/虚部各自为张量 |<br />
+| <code>cplx * ten(...)</code> | 逐元素缩放，结果仍是张量，元素类型为 <code>cplx</code> |</p>
+<p><code>cplx</code> 与 <code>ten(rank = 2)</code>（矩阵）的乘法遵循复数标量乘矩阵的规则：<code>a = |ar; ai|</code>，<code>b = M</code>（矩阵），则 <code>a * b</code> 等价于 <code>(ar + i*ai) * M</code>，结果元素类型为 <code>cplx</code>。</p>
+<h3 id="spec-5-5-显式类型标注">5.5　显式类型标注</h3>
+<p>显式类型标注使用 <code>::T</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">S</span>::<span class="n">ten</span>(<span class="m">2</span>)
+<span class="n">M</span>::<span class="n">ten</span>(<span class="m">2</span>)
+<span class="n">F</span>::<span class="n">ten</span>(<span class="m">1</span>)
+<span class="n">U</span>::<span class="n">ten</span>(<span class="m">1</span>)
+</code></pre></div>
+<p><code>ten(...)</code> 构造器形态（§5.2）必须与 <code>::ten(rank)</code> 标注一致：标注为 <code>::ten(2)</code> 的变量只能由 <code>ten((a, b), (c, d))</code> 形态构造。</p>
+<h3 id="spec-5-6-类型推断边界">5.6　类型推断边界</h3>
+<p>NML 在以下情况<strong>可以</strong>自动推断类型，<strong>不必</strong>显式写 <code>::type</code>：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字面量</td>
+<td><code>0</code> → <code>int</code>、<code>1.0</code> → <code>real</code>、<code>true</code> → <code>bool</code>、<code>"x"</code> → <code>string</code></td>
+</tr>
+<tr>
+<td><code>ten(...)</code> 构造</td>
+<td>形状由参数形态（1 阶 / 2 阶）推导</td>
+</tr>
+<tr>
+<td><code>\|a; b\|</code> 构造</td>
+<td>结果为 <code>cplx</code></td>
+</tr>
+<tr>
+<td>函数返回值</td>
+<td>由 <code>return</code> 后表达式的静态类型决定</td>
+</tr>
+<tr>
+<td>数组元素</td>
+<td>由首次赋值表达式类型决定</td>
+</tr>
+</tbody>
+</table>
+<p>NML 在以下情况<strong>必须</strong>显式写 <code>::type</code>：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>必须标注的理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>decl_stmt</code>（仅声明、不初始化）</td>
+<td>无表达式可推</td>
+</tr>
+<tr>
+<td><code>material</code> / <code>parameter</code> 的分量</td>
+<td>跨调用持久，初始类型必须确定</td>
+</tr>
+<tr>
+<td><code>$name(...)</code> 的形参</td>
+<td>外部过程签名由注册表提供，调用点必须按签名给出</td>
+</tr>
+<tr>
+<td>function 参数</td>
+<td>不能依赖调用点表达式的隐式类型</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">i</span> ::<span class="n">int</span>                 <span class="o">//</span> 不允许：<span class="n">i</span> 没有初始化表达式，类型未定义
+<span class="n">i</span> ::<span class="n">int</span> <span class="o">=</span> <span class="m">0</span>             <span class="o">//</span> 推荐：显式初始化
+</code></pre></div>
+<p><strong>可写性影响可推断性。</strong> <code>unknown</code> 推导为 <code>real</code>（未知量），<code>material</code> / <code>parameter</code> 默认 <code>real</code>；<code>coor</code> 是 <code>real</code>。这些绑定来源的量在第一次出现时即可被推断，不必再写 <code>::type</code>。这与"必须显式标注"不冲突。</p>
+<hr />
+<h2 id="spec-第-6-章-声明与作用域">第 6 章　声明与作用域</h2>
+<p>本章定义声明与定义、作用域与可见性、名字的角色绑定，以及各角色的可写性。</p>
+<h3 id="spec-6-1-声明与定义">6.1　声明与定义</h3>
+<p><strong>声明</strong>把一个名字引入某个作用域，并绑定一种角色（§6.3）。<strong>定义</strong>在声明的同时给出该名字的完整内容。</p>
+<p>在 NML 中：</p>
+<ul>
+<li>顶层资源的声明即定义——<code>model m ... end</code> 同时引入名字 <code>m</code> 并给出其体（§11）。</li>
+<li>资源体内的名字（未知量、坐标、材料、参数、采样、状态、局部变量）由各自的关键字声明，作用域为该资源体（§6.2）。</li>
+<li>名字的角色由绑定来源决定，不能只看文本拼写（§6.3）。</li>
+</ul>
+<p>声明的语法形式见 <a href="../../ebnf/">EBNF §4</a>；可写性见 §6.4。</p>
+<h3 id="spec-6-2-作用域与可见性">6.2　作用域与可见性</h3>
+<p>NML 的顶层资源共 5 种——四类<strong>领域资源</strong>加一个<strong>通用程序单位</strong>——各自承担不同的作用域：</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>作用域</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td>整个分析模型</td>
+<td>坐标系、单元、积分、计算场声明与依赖关系</td>
+</tr>
+<tr>
+<td><code>formula</code></td>
+<td>弱形式装配体</td>
+<td>从材料/单元积分点读未知量与材料，输出 <code>mass</code>/<code>stif</code>/<code>load</code> 等</td>
+</tr>
+<tr>
+<td><code>algorithm</code></td>
+<td>计算场局部装配与解更新</td>
+<td>装配方程、解更新、控制流、<code>unod</code> 读写</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>整个分析调度</td>
+<td>启动场、调用 <code>solve</code>、时间推进、非线性循环、临时改运行时值</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>全局可复用单元</td>
+<td>几何度量、通用数学运算、外部过程壳（通用程序单位，非领域资源）</td>
+</tr>
+</tbody>
+</table>
+<p>前四行是<strong>领域资源</strong>：各自对应一类领域语义（弱形式装配体 / 分析模型 / 局部装配与解更新 / 分析调度）。<code>function</code> 是<strong>通用程序单位</strong>——它不承载领域语义，只提供可供各类资源调用的具名可复用计算，因此不计入领域资源；顶层资源合计仍是五种。</p>
+<p>计算场由 <code>model</code> 声明，每个计算场挂载一个 <code>algorithm</code> 与若干 <code>formula</code>（域公式与可选的边界公式）。formula 可被多个计算场以<strong>计算场输入端口</strong>（<code>#field</code>）绑定；workflow 通过 <code>start</code> / <code>solve</code> / <code>result</code> 调度计算场。</p>
+<h3 id="spec-6-3-名字绑定与角色">6.3　名字绑定与角色</h3>
+<p>NML 只有一套标识符语法（§4.1），但可以对应多种语义角色。角色由绑定来源决定：</p>
+<table>
+<thead>
+<tr>
+<th>绑定来源</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unknown(u)</code></td>
+<td>未知量（v0.4.2 写作 <code>disp(u)</code>，v0.5 起 <code>disp</code> 退役为别名）</td>
+</tr>
+<tr>
+<td><code>coor(x, y)</code></td>
+<td>坐标变量</td>
+</tr>
+<tr>
+<td><code>material(k = 1.0)</code></td>
+<td>材料参数</td>
+</tr>
+<tr>
+<td><code>parameter(alpha = 1.0)</code></td>
+<td>公式或模型的固定参数</td>
+</tr>
+<tr>
+<td><code>sample(un &lt;- u)</code></td>
+<td>当前场的离散采样</td>
+</tr>
+<tr>
+<td><code>runtime(time, dt)</code></td>
+<td>求解器提供的动态量</td>
+</tr>
+<tr>
+<td><code>read(unod, U)</code> / <code>write(unod, U)</code></td>
+<td>计算场局部持久状态</td>
+</tr>
+<tr>
+<td><code>read(mhs, str)</code> / <code>write(mhs, str)</code></td>
+<td>材料历史持久状态（v0.5 新增）</td>
+</tr>
+<tr>
+<td><code>#a</code></td>
+<td>场引用（调用方计算场符号）</td>
+</tr>
+<tr>
+<td><code>#field(unknown,)</code></td>
+<td>formula 输入端口</td>
+</tr>
+<tr>
+<td>赋值</td>
+<td>局部值</td>
+</tr>
+</tbody>
+</table>
+<p>所有依赖角色的规则都必须使用符号表（不能只看文本拼写）。</p>
+<p>NML 的可见量按<strong>绑定来源</strong>确定角色，每个角色决定其默认类型、可写性和使用场景。详细来源映射见 §6.3。</p>
+<h3 id="spec-6-4-可写性">6.4　可写性</h3>
+<p>每个名字的可写性由其<strong>角色</strong>决定，类型系统<strong>不</strong>直接规定可写性，但类型检查<strong>依赖</strong>可写性（只读量不能出现在赋值的左侧）。</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>来源</th>
+<th>可写性</th>
+<th>默认类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unknown</code></td>
+<td>formula <code>unknown(...)</code></td>
+<td>可读写</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td><code>coor</code></td>
+<td>formula <code>coordinate(...)</code> / <code>coor(...)</code></td>
+<td>只读</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td><code>material</code> / <code>mate</code></td>
+<td>formula <code>material / mate(...)</code></td>
+<td>只读</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td><code>parameter</code> / <code>para</code></td>
+<td>formula <code>parameter / para(...)</code></td>
+<td>只读</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td><code>sample(un &lt;- u, ...)</code></td>
+<td>formula <code>sample(...)</code></td>
+<td>可读写（按 <code>layer</code> 取当前迭代/历史层）</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>formula / algorithm <code>runtime(...)</code></td>
+<td>只读（formula/algorithm），可写（workflow）</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td><code>array</code></td>
+<td>formula / algorithm <code>array(...)</code></td>
+<td>可读写</td>
+<td>由初始化或首次赋值决定</td>
+</tr>
+<tr>
+<td>局部 <code>assignment</code></td>
+<td>formula/algorithm 内 <code>x = expr</code></td>
+<td>可读写</td>
+<td>由右侧表达式决定</td>
+</tr>
+<tr>
+<td>function 参数</td>
+<td><code>function f(a ::T)</code></td>
+<td>函数体内只读</td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td>function 局部</td>
+<td>function 内 <code>decl_stmt</code></td>
+<td>可读写</td>
+<td>由标注或初始化决定</td>
+</tr>
+<tr>
+<td>field port (<code>#field(unknown,)</code>)</td>
+<td>formula 输入端口声明</td>
+<td>只读</td>
+<td>由绑定计算场元素类型决定</td>
+</tr>
+<tr>
+<td>field <code>#a</code>（调用方计算场符号）</td>
+<td>场引用</td>
+<td>只读</td>
+<td>由该计算场内 <code>unknown</code> 的类型决定</td>
+</tr>
+<tr>
+<td>计算场状态 <code>unod(self)</code> / <code>unod(#port)</code></td>
+<td><code>read/write</code> 目标</td>
+<td>显式 <code>write</code> 才可写</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td>材料历史 <code>mhs</code></td>
+<td><code>read/write(mhs, ...)</code> 目标</td>
+<td>显式 <code>write</code> 才可写</td>
+<td><code>real</code></td>
+</tr>
+<tr>
+<td><code>cc::state</code></td>
+<td>algorithm 局部持久标量</td>
+<td>可读写</td>
+<td>由声明决定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>只读量出现在赋值左侧是非法写法</strong>。这条规则与类型规则是<strong>正交</strong>的：类型检查关心形状与元素类型，可写性检查关心角色与绑定来源。</p>
+<p><code>unod</code> 与 <code>mhs</code> 写入必须显式写 <code>write(unod, ...)</code> 或 <code>write(mhs, ...)</code>；不允许 <code>U = read(unod)</code> 这类"先读后写"的隐式提交路径，因为该写法会绕过 algebraic 层的"提交时机"控制。</p>
+<hr />
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="../../assets/js/render-katex.js"></script>
+      
+        <script src="../../assets/js/theme.js"></script>
+      
+    
+  </body>
+</html>

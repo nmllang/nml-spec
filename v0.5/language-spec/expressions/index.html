@@ -1,0 +1,2113 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://spec.nml-lang.org/v0.5/language-spec/expressions/">
+      
+      
+        <link rel="prev" href="../lexical/">
+      
+      
+        <link rel="next" href="../resources/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>NML语言规范 · 名字解析、表达式、语句与执行模型 - NML 规范 v0.5</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/tokens.css">
+    
+      <link rel="stylesheet" href="../../assets/css/spec.css">
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("规范 v0.5",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nml-v05-draft" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      <header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="页眉">
+    <a href="https://nml-lang.org/" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">规范 v0.5</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NML 规范 v0.5" class="md-nav__button md-logo" aria-label="NML 规范 v0.5" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NML 规范 v0.5
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言规范
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言规范
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lexical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-7-章-名字解析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 章 名字解析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 7 章 名字解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-1-限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 限定名
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-2-资源搜索链" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 资源搜索链
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-3-冲突与遮蔽" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 冲突与遮蔽
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-4-跨资源解析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 跨资源解析
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-8-章-表达式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 章 表达式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 8 章 表达式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-1-字面量-标识符-限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 字面量、标识符、限定名
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-2-场引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 场引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-3-张量与复数构造器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 张量与复数构造器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-4-弱形式与离散引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 弱形式与离散引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-微分与除法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 微分与除法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 微分与除法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-1-d-u-x-偏导算符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.1 d(u, x, ...) —— 偏导算符
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-2-frac-a-b-除法运算的显式无歧义前缀写法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.2 frac(a, b) —— 除法运算的显式无歧义前缀写法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-3-真正的二元运算符-语义随上下文二选一" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.3 / —— 真正的二元运算符，语义随上下文二选一
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-6-调用与索引的分离" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 调用与索引的分离
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-7-内建标准函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 内建标准函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-8-运算符-优先级与结合性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 运算符、优先级与结合性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-9-外部过程调用-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 外部过程调用 $name(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-9-章-语句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 章 语句
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 9 章 语句">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-1-共享-statement-基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 共享 statement 基础
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-2-位置-语句类型允许表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 位置 × 语句类型允许表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-3-资源特定语句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 资源特定语句
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-4-控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 控制流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-5-范围表达式-for-i-in-lo-hi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 范围表达式（for i in lo:hi）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-10-章-程序结构与执行模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10 章 程序结构与执行模型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 10 章 程序结构与执行模型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-1-编译单元与顶层结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 编译单元与顶层结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-2-装配顺序与求值时机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 装配顺序与求值时机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-3-状态的生命周期" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 状态的生命周期
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebnf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准库
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/preprocess-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预处理格式
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-7-章-名字解析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 章 名字解析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 7 章 名字解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-1-限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 限定名
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-2-资源搜索链" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 资源搜索链
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-3-冲突与遮蔽" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 冲突与遮蔽
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-7-4-跨资源解析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 跨资源解析
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-8-章-表达式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 章 表达式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 8 章 表达式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-1-字面量-标识符-限定名" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 字面量、标识符、限定名
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-2-场引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 场引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-3-张量与复数构造器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 张量与复数构造器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-4-弱形式与离散引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 弱形式与离散引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-微分与除法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 微分与除法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 微分与除法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-1-d-u-x-偏导算符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.1 d(u, x, ...) —— 偏导算符
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-2-frac-a-b-除法运算的显式无歧义前缀写法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.2 frac(a, b) —— 除法运算的显式无歧义前缀写法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-5-3-真正的二元运算符-语义随上下文二选一" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.3 / —— 真正的二元运算符，语义随上下文二选一
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-6-调用与索引的分离" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 调用与索引的分离
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-7-内建标准函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 内建标准函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-8-运算符-优先级与结合性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 运算符、优先级与结合性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-8-9-外部过程调用-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 外部过程调用 $name(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-9-章-语句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 章 语句
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 9 章 语句">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-1-共享-statement-基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 共享 statement 基础
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-2-位置-语句类型允许表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 位置 × 语句类型允许表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-3-资源特定语句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 资源特定语句
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-4-控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 控制流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-9-5-范围表达式-for-i-in-lo-hi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 范围表达式（for i in lo:hi）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-10-章-程序结构与执行模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10 章 程序结构与执行模型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 10 章 程序结构与执行模型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-1-编译单元与顶层结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 编译单元与顶层结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-2-装配顺序与求值时机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 装配顺序与求值时机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-10-3-状态的生命周期" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 状态的生命周期
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+<aside class="spec-status" data-status="draft">NML 0.5 · 工作草案，内容可能调整</aside>
+
+
+                  
+
+
+
+<h1 id="nml-v05-draft">NML语言规范 · 名字解析、表达式、语句与执行模型（v0.5-draft）</h1>
+<h2 id="spec-第-7-章-名字解析">第 7 章　名字解析</h2>
+<p>本章定义名字如何解析到具体资源：限定名的构成、资源搜索链、冲突与遮蔽，以及跨资源解析。</p>
+<h3 id="spec-7-1-限定名">7.1　限定名</h3>
+<p>限定名（<code>qualified_name</code>）用于资源名与函数名，例如 <code>heat</code>、<code>grad.xy</code>、<code>pde.grad.xy</code>。</p>
+<ul>
+<li>限定名中的点号是<strong>逻辑名的一部分</strong>：它不表示成员访问，也不表示目录或命名空间层级，实现不得据此做路径拼接或逐级查找。</li>
+<li>限定名整体参与匹配（§7.2）。</li>
+<li>局部变量、未知量、坐标变量与声明名使用 <code>ident</code>（§4.1），不参与限定名解析。</li>
+</ul>
+<h3 id="spec-7-2-资源搜索链">7.2　资源搜索链</h3>
+<p>NML 不要求使用 <code>import</code>。符合规范的实现背书必须通过确定性的注册表进行资源解析。</p>
+<p>默认搜索链：</p>
+<ol>
+<li>当前文件中的声明。</li>
+<li>项目目录，例如 <code>formula/</code>、<code>algorithm/</code>、<code>workflow/</code>、<code>function/</code>、<code>element/</code>、<code>quadrature/</code>。</li>
+<li>配置路径。</li>
+<li><code>$NML_HOME</code> 中的标准库目录。</li>
+<li>内置资源。</li>
+</ol>
+<p>formula 解析至少使用 <code>(logical_name, coordinate_signature, formula_kind)</code> 作为键。function 解析使用 <code>(logical_name, coordinate_suffix?)</code>。</p>
+<p>同一优先级出现重复匹配时，名称解析是<strong>非良态</strong>的。允许高优先级覆盖低优先级，但覆盖关系必须在 manifest 中可追溯。</p>
+<h3 id="spec-7-3-冲突与遮蔽">7.3　冲突与遮蔽</h3>
+<ul>
+<li>同一优先级出现重复匹配时，名称解析是<strong>非良态</strong>的（§7.2）。</li>
+<li>允许高优先级覆盖低优先级，但覆盖关系必须在 manifest 中可追溯。</li>
+<li>全称与缩写属于同一声明类别，不因拼写不同而产生遮蔽（§4.5）。</li>
+<li>不同声明类别（<code>material</code> / <code>mate</code> 与 <code>parameter</code> / <code>para</code>）在同一作用域同名出现，属于别名冲突。</li>
+</ul>
+<h3 id="spec-7-4-跨资源解析">7.4　跨资源解析</h3>
+<p>详细说明见标准库参考 §2.1。</p>
+<hr />
+<h2 id="spec-第-8-章-表达式">第 8 章　表达式</h2>
+<p>本章定义表达式的语法与语义：初等表达式、场引用、构造器、弱形式与离散引用、微分与除法、调用与索引的分离、内建标准函数、运算符优先级，以及外部过程调用。</p>
+<p>表达式包括字面量、标识符、场引用、张量构造器、复数构造器、弱形式引用、函数调用、索引、单目表达式、双目表达式和括号表达式。</p>
+<h3 id="spec-8-1-字面量-标识符-限定名">8.1　字面量、标识符、限定名</h3>
+<p>字面量规则见 §3.4。标识符与限定名规则见 §4.1。</p>
+<h3 id="spec-8-2-场引用">8.2　场引用</h3>
+<p><code>#ident</code> 表示一个场引用。场引用在以下三个位置出现：</p>
+<ol>
+<li><strong>公式端口声明</strong>：<code>formula selheat(#mechanical(u, v), #thermal(tn))</code>（§14.2）；</li>
+<li><strong>调用点的计算场实参</strong>：<code>selheat(#b, #a)</code>、<code>selheat(#mechanical = #b, #thermal = #a)</code>（§14.3）；</li>
+<li><strong>算法 / 模型层的计算场绑定</strong>：<code>unknown(#u)</code>、<code>write(unod(#state), U)</code>、<code>#b exp(#state = #a)</code>（§11.2、§11.4）。</li>
+</ol>
+<p>规范层<strong>不存在</strong>任何"是场但不带 <code>#</code>"的位置。<code>#</code> 是场引用的硬约束。</p>
+<h3 id="spec-8-3-张量与复数构造器">8.3　张量与复数构造器</h3>
+<p>见 §5.2、§5.4。</p>
+<h3 id="spec-8-4-弱形式与离散引用">8.4　弱形式与离散引用</h3>
+<p>在 formula 的贡献槽位中：</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[u]</code></td>
+<td>线性测试项</td>
+</tr>
+<tr>
+<td><code>[a;b]</code></td>
+<td>双线性弱形式配对</td>
+</tr>
+</tbody>
+</table>
+<p>在 algorithm 的 <code>equation</code> 块中：</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[S]</code></td>
+<td>装配后的离散张量</td>
+</tr>
+<tr>
+<td><code>[S * U]</code></td>
+<td>装配后的张量-向量表达式</td>
+</tr>
+</tbody>
+</table>
+<p><code>[a;b]</code> 是弱形式配对和算法层离散化归约的规范写法。下译器根据层和上下文决定具体含义。</p>
+<p><code>dot(a, b)</code> 是弃用兼容写法，规范形式为 <code>[a; b]</code>（本节的双线性弱形式配对）。它<strong>不是</strong>“改成显式张量构造器”——<code>ten(...)</code> 构造的是张量值，<code>[a; b]</code> 表达的是弱形式配对，两者不同。</p>
+<h3 id="spec-8-5-微分与除法">8.5　微分与除法</h3>
+<p>NML 在"调用形语法"（<code>name(args)</code>）下分<strong>三个范畴</strong>，本节先把这个分层讲清楚，再讲微分与除法的具体规则。</p>
+<table>
+<thead>
+<tr>
+<th>范畴</th>
+<th>形态</th>
+<th>名字解析</th>
+<th>可重定义</th>
+<th>发射语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>函数调用</strong></td>
+<td><code>name(args)</code></td>
+<td>走函数库 / 标准库</td>
+<td>否（按库约束）</td>
+<td>按 IR 走通用发射器</td>
+</tr>
+<tr>
+<td><strong>运算符的调用形写法</strong></td>
+<td><code>d(args)</code>、<code>frac(args)</code></td>
+<td>parser 特判，<strong>不</strong>进名字查找</td>
+<td><strong>不可</strong>重定义</td>
+<td>parser 特判展开</td>
+</tr>
+<tr>
+<td><strong>外部过程黑盒</strong></td>
+<td><code>$name(args)</code></td>
+<td><code>$</code> 前缀识别，<strong>不</strong>进名字查找</td>
+<td>NML 不管</td>
+<td>后端原样透传</td>
+</tr>
+</tbody>
+</table>
+<p>本节规定第二类的两条：<code>d(...)</code> 与 <code>frac(...)</code>。它们<strong>不是</strong>函数，是<strong>运算符</strong>或<strong>运算符的显式形态</strong>。</p>
+<h4 id="spec-8-5-1-d-u-x-偏导算符">8.5.1 <code>d(u, x, ...)</code> —— 偏导算符</h4>
+<p><code>d</code> 是<strong>偏导算符</strong>（partial differentiation operator）的规范化写法。判定：</p>
+<ol>
+<li>词法上由 parser 在名字查找之前特判；名字解析不参与。</li>
+<li><strong>不能</strong>被赋值、<strong>不能</strong>作为值传递（<code>f = d</code> 不合法）。</li>
+<li>参数列表是变长<strong>多重指标</strong>，不是实参数组——<code>d(u, x)</code> 与 <code>d(u, x, x)</code> 是同一个算符作用在不同阶数上。</li>
+<li>语义依赖上下文（当前 <code>coor(...)</code> 声明的坐标变量集、未知的微分能力），不是看 <code>d</code> 的"签名"。</li>
+<li>发射到目标语言是特判路径（一般是 <code>grad.xy(u, 1)</code>、<code>grad2.xy(u, 1, 1)</code> 等辅助过程）——这是<strong>按算符的语义直接展开</strong>，不是"调用 <code>d</code> 这个函数"。</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">d</span>(<span class="n">u</span>, <span class="n">x</span>)       <span class="o">//</span> <span class="m">1</span> 阶偏导
+<span class="n">d</span>(<span class="n">u</span>, <span class="n">x</span>, <span class="n">y</span>)    <span class="o">//</span> <span class="m">2</span> 阶混合偏导
+<span class="n">d</span>(<span class="n">u</span>, <span class="n">x</span>, <span class="n">x</span>)    <span class="o">//</span> <span class="m">2</span> 阶同向偏导
+</code></pre></div>
+<p>链式糖衣如 <code>u/x/y</code> 是非法的；二阶与更高阶必须显式写 <code>d(u, x, x)</code>、<code>d(u, x, y)</code>。</p>
+<h4 id="spec-8-5-2-frac-a-b-除法运算的显式无歧义前缀写法">8.5.2 <code>frac(a, b)</code> —— 除法运算的显式无歧义前缀写法</h4>
+<p><code>frac</code> 是 <code>/</code> 除法含义的<strong>显式无歧义前缀形态</strong>，目的是绕开 <code>/</code> 的微分判据。性质：</p>
+<ol>
+<li>词法上由 parser 在名字查找之前特判；名字解析不参与。</li>
+<li><strong>不可</strong>重定义。pdelib 等用户库定义 <code>frac</code> 是命名空间碰撞，工具链拒绝加载。</li>
+<li>实参恒为 2 个——这不是"函数签名检查"，是语言层固定的 arity。</li>
+<li><strong>不</strong>对应任何目标语言函数；后端发射时<strong>特判展开为 <code>a/b</code></strong>。printer 必须特判：原样打出 <code>frac(a, b)</code> 会在链接期找不到符号。</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">frac</span>(<span class="n">a</span>, <span class="n">b</span>)    <span class="o">//</span> 显式除法
+</code></pre></div>
+<p><code>frac</code> 的语义上等价于 <code>/</code> 的"除法"分支，但<strong>形态上不是</strong> <code>/</code>——它存在的全部理由，就是在按 <code>/</code> 的判据规则会被解读为微分的场合里，强制表达"我这里要的就是除法"。</p>
+<blockquote>
+<p>命名：取 LaTeX 通行的分式记号 <code>\frac</code>。不用 <code>fract</code>——那在 GLSL/HLSL 里是一元的"取小数部分"，含义会撞车。</p>
+</blockquote>
+<h4 id="spec-8-5-3-真正的二元运算符-语义随上下文二选一">8.5.3 <code>/</code> —— 真正的二元运算符，语义随上下文二选一</h4>
+<p><code>/</code> 是二元中缀运算符，但它<strong>有两条合法解释</strong>，由下面三条判据全部成立时取<strong>微分糖衣</strong>（等价于 <code>d(u, x)</code>），否则取<strong>除法</strong>：</p>
+<ol>
+<li>表达式位于 <code>formula</code> 中。</li>
+<li>右操作数是当前 <code>coor(...)</code> 声明的坐标变量。</li>
+<li>左操作数的角色是未知量、投影量，或依赖未知量的局部表达式。</li>
+</ol>
+<p>判据只看<strong>角色</strong>，不看坐标系：<code>x</code>/<code>y</code> 里的 <code>u/x</code> 与 <code>r</code>/<code>z</code> 里的 <code>u/r</code> 同样是微分。曲线坐标系里的微分判据与直角坐标系完全一致。</p>
+<p>括号是<strong>纯分组</strong>，不承载语义：<code>(u)/r</code> ≡ <code>u/r</code>，都是微分。</p>
+<p>三条判据之外的所有情况 <code>/</code> 都是除法，包括但不限于：</p>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不在 <code>formula</code> 中（algorithm / function / workflow 体）</td>
+<td>除法</td>
+</tr>
+<tr>
+<td>右操作数不是当前 <code>coor(...)</code> 声明的坐标变量</td>
+<td>除法</td>
+</tr>
+<tr>
+<td>左操作数是材料参数、坐标变量、字面量、表达式局部量</td>
+<td>除法</td>
+</tr>
+<tr>
+<td>想要表达"未知量除以坐标变量"的真除法</td>
+<td>必须写 <code>frac(u, r)</code></td>
+</tr>
+</tbody>
+</table>
+<p>链式糖衣（§8.5.1）的硬错误与旧的曲线坐标歧义（v0.5 起判据只看角色而消除）是两类不同事件。</p>
+<h3 id="spec-8-6-调用与索引的分离">8.6　调用与索引的分离</h3>
+<p>v0.5 起<strong>调用与索引用不同的包裹符号</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">e</span> <span class="o">=</span> <span class="n">gradv</span>.<span class="n">xy</span>(<span class="n">u</span>, <span class="n">v</span>)     <span class="o">//</span> 调用：圆括号永远是调用
+<span class="n">exx</span> <span class="o">=</span> <span class="n">e</span>[<span class="m">1</span>, <span class="m">1</span>]          <span class="o">//</span> 索引：方括号永远是索引
+<span class="n">exy</span> <span class="o">=</span> <span class="n">e</span>[<span class="m">1</span>, <span class="m">2</span>] <span class="o">+</span> <span class="n">e</span>[<span class="m">2</span>, <span class="m">1</span>]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>包裹符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(...)</code></td>
+<td>函数库调用、<code>$name(...)</code> 外部调用</td>
+</tr>
+<tr>
+<td><code>[ ]</code></td>
+<td>数组索引，多维用逗号分隔（<code>e[1, 1]</code>、<code>str[i]</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>旧的圆括号索引写法在 v0.5 起重写为非法</strong>（不设跨版本迁移期）。规范形式仅为 <code>[i]</code>、<code>[i, j]</code>。</p>
+<p>理由：圆括号索引与圆括号调用<strong>字面同形</strong>，共存本身就是歧义的来源。v0.5 起直接禁用圆括号索引，不再需要为该字面形态做三态消歧。</p>
+<blockquote>
+<p>与 <code>array(...)</code> 声明的关系：<code>array</code> 声明的是形态，<code>[...]</code> 是对已声明或已推断形态的访问，两者不冲突。<code>array(dep(1), ds(3))</code> 这类<strong>声明</strong>里的的圆括号是尺寸列表，不是索引，不在本次退役范围内。</p>
+</blockquote>
+<h3 id="spec-8-7-内建标准函数">8.7　内建标准函数</h3>
+<p><code>sqrt</code> / <code>abs</code> 等多数语言共有的数学标准函数在语言层直接可调用：<strong>裸写、不带 <code>$</code> 前缀、无需函数库</strong>。<code>$sqrt(eyp)</code> 这类外部调用形态在迁移期继续接受（发射器内蕴函数筛除表兜底，产物不变），但新写法是规范形态，<code>$</code> 形态在 v0.6 退役。</p>
+<p><strong>收录名单（数学核心集，15 个）</strong>——全部对应目标语言的同名内蕴函数：</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>名单</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单参</td>
+<td><code>sqrt</code> <code>abs</code> <code>exp</code> <code>log</code> <code>sin</code> <code>cos</code> <code>tan</code> <code>asin</code> <code>acos</code> <code>atan</code></td>
+</tr>
+<tr>
+<td>双参</td>
+<td><code>atan2</code> <code>mod</code> <code>sign</code></td>
+</tr>
+<tr>
+<td>变参（≥2）</td>
+<td><code>max</code> <code>min</code></td>
+</tr>
+</tbody>
+</table>
+<p>语义与 Fortran 内蕴函数一致（<code>mod</code> 是 Fortran 语义 <code>mod(a, p)</code>，不是数学取模的 <code>a mod p</code>；<code>sign(a, b)</code> 取 <code>b</code> 的符号）。</p>
+<blockquote>
+<p><strong>关于 <code>frac</code>：</strong> 它<strong>不属于本表</strong>。<code>frac(a, b)</code> 是 §8.5.2 的除法运算符的显式无歧义前缀写法，不是函数。之所以它以前被列入本表，是为了借用"保留名 + arity 校验"机制防止用户库重定义。但更准确的归类是"运算符的调用形写法"——它由 parser 在名字查找之前特判，对应到目标语言的发射语义是特判展开 <code>a/b</code>，<strong>不</strong>对应任何同名函数。详见 §8.5.2。</p>
+</blockquote>
+<p><strong>保留名与撞名</strong>：上表 15 个名字是语言保留名。pdelib 函数库定义任一内建名是命名空间碰撞，工具链拒绝加载。此规则使内建调用的解析顺序无关紧要：先查内建表还是先查函数库，结论一致。</p>
+<p><strong>签名检查</strong>：内建函数属于语言，因此<strong>检查实参个数</strong>——实参个数必须匹配（按调用点 span 去重，同一调用只报一次）。这与 <code>$name(...)</code> 外部调用形成刻意对照：<code>$</code> 形态是目标语言的黑盒，不检查签名（§8.9），错个数要到 Fortran 编译期才暴露。</p>
+<p><strong>大小写</strong>：内建名属语言层，<strong>大小写敏感且必须小写书写</strong>——内建表只匹配小写名，不做归一，<code>SQRT(p)</code> 走"未解析引用"既有通路报错。完整的分层规则见 §4.6；注意 pdelib 中的 <code>function</code> 是资源（查找键不敏感），与此处的内建名不在同一层。</p>
+<p><strong>作用域限制</strong>：内建调用只允许出现在 <strong>body 赋值</strong>（与库调用一致）。弱形式的系数通道（<code>stif = [...] * &lt;coef&gt;</code> 等）当前<strong>不支持</strong>内建表达式 operand——该路径是语言层未建模的，留待后续补齐。</p>
+<p><strong>发射语义</strong>：内建调用发射为目标语言的同名内蕴函数（<code>sqrt(p)</code> → <code>sqrt(p)</code>），<strong>不</strong>产生 <code>external</code> 声明——<code>external</code> 会遮蔽 Fortran 内蕴函数，使调用落到未定义外部过程（gfortran 16 起为硬错误）。printer 的打印资格由语义层的内建表判定（表为唯一真源），不按名字面量分派。</p>
+<h3 id="spec-8-8-运算符-优先级与结合性">8.8　运算符、优先级与结合性</h3>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>类别</th>
+<th>运算符</th>
+<th>结合性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>一元</td>
+<td><code>+ - !</code></td>
+<td>右结合</td>
+</tr>
+<tr>
+<td>2</td>
+<td>幂</td>
+<td><code>^</code></td>
+<td>右结合</td>
+</tr>
+<tr>
+<td>3</td>
+<td>乘除</td>
+<td><code>* /</code></td>
+<td>左结合</td>
+</tr>
+<tr>
+<td>4</td>
+<td>加减</td>
+<td><code>+ -</code></td>
+<td>左结合</td>
+</tr>
+<tr>
+<td>5</td>
+<td>比较</td>
+<td><code>== != &lt; &lt;= &gt; &gt;=</code></td>
+<td>左结合</td>
+</tr>
+<tr>
+<td>6</td>
+<td>逻辑与</td>
+<td><code>&amp;&amp;</code></td>
+<td>左结合</td>
+</tr>
+<tr>
+<td>7</td>
+<td>逻辑或</td>
+<td><code>\|\|</code></td>
+<td>左结合</td>
+</tr>
+<tr>
+<td>8</td>
+<td>范围</td>
+<td><code>:</code></td>
+<td>左结合（仅 <code>for</code> 头部）</td>
+</tr>
+</tbody>
+</table>
+<p>比较运算符的结果类型为 <code>bool</code>。<code>!</code> 只接受 <code>bool</code> 操作数；其他类型操作符是非法操作。</p>
+<h3 id="spec-8-9-外部过程调用-name">8.9　外部过程调用 <code>$name(...)</code></h3>
+<div class="highlight"><pre><span></span><code>$<span class="n">dduc</span>(<span class="n">dof</span>, <span class="n">knode</span>, <span class="n">knodef</span>, <span class="n">Eu</span>, <span class="n">ubf1</span>, <span class="n">ddjd</span>)   <span class="o">//</span> 语句位置：外部过程
+<span class="n">x</span> <span class="o">=</span> $<span class="n">foo</span>(<span class="n">a</span>, <span class="n">b</span>)                              <span class="o">//</span> 表达式位置：外部函数
+</code></pre></div>
+<p><code>$</code> 的唯一含义是：<strong>这不是 NML function 注册表中的函数，而是由目标语言/运行时提供的外部符号。</strong> NML 只负责把它原样翻译成目标语言的调用，不描述、不校验它的任何性质。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>含义</th>
+<th>Fortran</th>
+<th>C/C++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语句位置</td>
+<td>外部过程调用</td>
+<td><code>call name(...)</code></td>
+<td><code>name(...);</code></td>
+</tr>
+<tr>
+<td>表达式位置</td>
+<td>外部函数调用</td>
+<td><code>x = name(...)</code></td>
+<td><code>x = name(...);</code></td>
+</tr>
+</tbody>
+</table>
+<p>规则：</p>
+<ol>
+<li><code>$name(...)</code> 可作为完整语句（裸调用，对应 legacy <code>call getyield(...)</code>），也可出现在<strong>表达式位置</strong>（<code>prag = $prager(...)</code>。两种公式在公式与算法、workflow、function 中<strong>都允许</strong>。</li>
+<li><code>$name</code> 可以是限定名，如 <code>$lapack.dgesv(...)</code>；限定名到目标语言符号的映射由后端专用规范决定。</li>
+<li>实参是 <code>arg_list</code>；<code>$name(...)</code> 内部不能包含赋值、声明、控制流或任意目标语言文本（它是调用，不是内联代码块）。</li>
+<li><strong>NML 不检查</strong>：参数类型、返回类型、副作用、I/O 行为、是否修改材料状态、是否可在当前后端解析。调用者负责保证该外部符号符合所在公式或算法的数学语义。</li>
+<li><strong>缺失符号是后端的编译/链接错误</strong>，不是 NML 静态语义。NML 不维护外部符号白名单，因此也没有"未登记"类别。</li>
+</ol>
+<p><code>$name(...)</code> 属于<strong>库扩展子集</strong>：它是访问本语言尚未内建的科学计算子程序的高级接口，不应成为公式作者把 FEPG 旧子程序搬进新公式的常规写法。</p>
+<p>详细 EBNF 见 <a href="../../ebnf/">EBNF §9.3</a>。</p>
+<hr />
+<h2 id="spec-第-9-章-语句">第 9 章　语句</h2>
+<p>本章定义语句：共享的 statement 基础、位置 × 语句类型的允许表、资源特定语句、控制流与范围表达式。</p>
+<p>NML 的语句体系是<strong>跨资源共享的语法基础</strong>。<code>if / for / while / repeat / match / with</code> 不是某一种资源独占的控制结构，而是 NML 的公共语句能力；不同资源只对它施加不同的"允许集与 effect 校验"。</p>
+<p>这一选择的理由是：物理与数值模型在不同资源层级都需要"分支"。公式的本构分支（弹性 / 塑性 / 损伤）、算法的解更新策略、workflow 的时间推进分支、function 的通用逻辑，都用到 if/match/for/while。把控制流下放给某一种资源会让其他资源被迫发明第二套语法，且必然不兼容。</p>
+<h3 id="spec-9-1-共享-statement-基础">9.1　共享 statement 基础</h3>
+<p><code>statement</code> 是各资源体内允许的语句并集（见 <a href="../../ebnf/">EBNF §9</a>），其并集形如：</p>
+<div class="highlight"><pre><span></span><code><span class="n">statement</span> =
+    <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">preset_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">call_stmt</span>
+  <span class="k">|</span> <span class="n">resource_specific_stmt</span> ;
+</code></pre></div>
+<p><code>resource_specific_stmt</code> 是各资源私有的强语义语句：</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>私有语句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formula</code></td>
+<td><code>weak_stmt</code>（<code>mass/damp/stif/load = expr</code>）、<code>proj_stmt</code></td>
+</tr>
+<tr>
+<td><code>algorithm</code></td>
+<td><code>precompute_block</code>、<code>equation_block</code>、<code>solution_block</code>、<code>initial_stmt</code>、<code>attr_assign</code></td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td><code>workflow_call</code>、<code>start_stmt</code>、<code>solve_stmt</code></td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>return_stmt</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>io_stmt</code> / <code>preset_stmt</code> / <code>log_stmt</code> / <code>call_stmt</code> 是<strong>部分资源</strong>允许的资源相关语句：它们按 §9.2 的允许表决定是否对当前资源开放，<strong>不</strong>是 statement 全集中的"通用项"。</p>
+<p>各资源<strong>只</strong>在 <code>resource_specific_stmt</code> 与上表中的"部分允许"语句上有差异，控制流与 <code>decl_stmt</code> / <code>assignment</code> / <code>external_call_stmt</code> 是<strong>共享</strong>的。</p>
+<h3 id="spec-9-2-位置-语句类型允许表">9.2　位置 × 语句类型允许表</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th><code>decl_stmt</code></th>
+<th><code>assignment</code></th>
+<th><code>control_stmt</code></th>
+<th><code>$name(...)</code></th>
+<th><code>read/write/preset(log)</code></th>
+<th><code>start/solve/workflow</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code> 顶层</td>
+<td>部分（仅声明性属性）</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+<td>受限（仅 <code>preset</code>）</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>model.workflow</code></td>
+<td>否</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>formula</code></td>
+<td>是（仅本公式内）</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td><strong>否</strong></td>
+<td><strong>否</strong></td>
+</tr>
+<tr>
+<td><code>algorithm</code></td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>受限</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>各资源<strong>只</strong>允许表中标"是"或"受限"的语句；其余在该资源位置是非法写法。</p>
+<h3 id="spec-9-3-资源特定语句">9.3　资源特定语句</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>体内允许的 statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code> 顶层</td>
+<td>仅声明性属性（<code>coor = ...</code>、<code>elem = ...</code>、<code>quad = ...</code> 等）</td>
+</tr>
+<tr>
+<td><code>model.workflow</code></td>
+<td>assignment + control_stmt + workflow_call + start_stmt + solve_stmt + io_stmt + log_stmt + decl_stmt</td>
+</tr>
+<tr>
+<td><code>formula</code></td>
+<td>decl_stmt + assignment + control_stmt + <code>$name(...)</code> 受限 + 私有 weak_stmt / proj_stmt / 资源覆盖</td>
+</tr>
+<tr>
+<td><code>algorithm</code></td>
+<td>decl_stmt + assignment + control_stmt + <code>$name(...)</code> + private <code>precompute</code>/<code>equation</code>/<code>solution</code>/<code>initial</code>/<code>attr_assign</code></td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>decl_stmt + assignment + control_stmt + <code>$name(...)</code> + workflow_call + start_stmt + solve_stmt + io_stmt + log_stmt</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>decl_stmt + assignment + control_stmt + <code>$name(...)</code> + io_stmt + log_stmt + return_stmt</td>
+</tr>
+</tbody>
+</table>
+<p>各层面对自己<strong>不</strong>支持的语句是非法写法。<code>return</code> 是 function 私有的，不进入 statement 并集。</p>
+<p><code>formula</code> 体内的 if 体 / else 体<strong>允许</strong> statement 并集（除 <code>start/solve/workflow</code> 与 I/O 之外）。这与 v0.4.2 的"if 体只允许 assignment"曾经不同；本规范放宽到 statement 并集，否则本构分支、塑性判别、<code>dep/sep</code> 等非线性材料状态更新无法表达。</p>
+<h3 id="spec-9-4-控制流">9.4　控制流</h3>
+<div class="highlight"><pre><span></span><code><span class="n">control_stmt</span> = <span class="n">if_stmt</span> <span class="k">|</span> <span class="n">for_stmt</span> <span class="k">|</span> <span class="n">while_stmt</span> <span class="k">|</span> <span class="n">repeat_stmt</span> <span class="k">|</span> <span class="n">match_stmt</span> <span class="k">|</span> <span class="n">with_stmt</span> ;
+
+<span class="n">if_stmt</span>      = <span class="s">"if"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="k">[</span> <span class="s">"else"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="k">]</span> <span class="s">"end"</span> ;
+<span class="n">for_stmt</span>     = <span class="s">"for"</span> <span class="n">ident</span> <span class="s">"in"</span> <span class="n">range_expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">range_expr</span>   = <span class="n">expr</span> <span class="s">":"</span> <span class="n">expr</span> ;
+<span class="n">while_stmt</span>   = <span class="s">"while"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">repeat_stmt</span>  = <span class="s">"repeat"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"until"</span> <span class="n">expr</span> ;
+<span class="n">match_stmt</span>   = <span class="s">"match"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">case_clause</span> <span class="k">}</span> <span class="k">[</span> <span class="n">default_clause</span> <span class="k">]</span> <span class="s">"end"</span> ;
+<span class="n">case_clause</span>  = <span class="s">"case"</span> <span class="n">expr</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> ;
+<span class="n">default_clause</span> = <span class="s">"default"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> ;
+<span class="n">with_stmt</span>    = <span class="s">"with"</span> <span class="n">named_assign_list</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">statement</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+</code></pre></div>
+<p><strong><code>match</code> 是运行期按值分派的控制流</strong>，对应后端 <code>select case</code>。</p>
+<p><strong><code>:</code> 在文法上是表达式层的中缀运算符</strong>（优先级低于全部算术与比较运算符，§8.8）。NML 没有一等的 range 类型，范围值不能赋给变量、传给函数或参与算术。</p>
+<h3 id="spec-9-5-范围表达式-for-i-in-lo-hi">9.5　范围表达式（for i in lo:hi）</h3>
+<p><code>for</code> 的迭代对象必须是<strong>整数范围</strong>，写成 <code>lo:hi</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">for</span> <span class="n">i</span> <span class="n">in</span> <span class="m">1</span>:<span class="n">nnode</span>
+  <span class="n">r0</span> <span class="o">=</span> <span class="n">r0</span> <span class="o">+</span> <span class="n">r</span>[<span class="n">i</span>]
+<span class="k">end</span>
+</code></pre></div>
+<p>步长恒为 <code>1</code>，<strong>没有</strong> <code>lo:step:hi</code> 三分量形式。范围是闭区间：<code>1:n</code> 表示 <code>1, 2, ..., n</code>；<code>n &lt; 1</code> 时循环体执行零次。两个端点都必须求值为整数。</p>
+<hr />
+<h2 id="spec-第-10-章-程序结构与执行模型">第 10 章　程序结构与执行模型</h2>
+<p>本章定义程序的顶层结构、装配与求值顺序，以及状态的生命周期。</p>
+<h3 id="spec-10-1-编译单元与顶层结构">10.1　编译单元与顶层结构</h3>
+<p>一个 NML 程序由一个或多个源文件组成，每个源文件按 UTF-8 编码，零个或多个顶层资源按顺序声明。换行符作为语句分隔符；块结构由 <code>... end</code> 显式闭合。</p>
+<div class="highlight"><pre><span></span><code>program = { top_level } ;
+
+top_level =
+    model_decl
+  | formula_decl
+  | algorithm_decl
+  | workflow_decl
+  | function_decl ;
+</code></pre></div>
+<p>核心语言只承认前五条顶层资源；专用规范引入的新资源种类作为 <code>top_level</code> 的新增分支，由相应专用规范给出完整产生式与 schema（见第 12 章）。</p>
+<h3 id="spec-10-2-装配顺序与求值时机">10.2　装配顺序与求值时机</h3>
+<p>NML 的执行单位是 workflow 对计算场的调度：</p>
+<ol>
+<li>workflow 通过 <code>start</code> / <code>solve</code> / <code>result</code> 调度计算场（§11.5）。</li>
+<li>计算场挂载的 algorithm 负责装配方程、更新解与控制流（§11.4）。</li>
+<li>计算场挂载的公式在装配时被求值，把贡献槽（<code>mass</code> / <code>stif</code> / <code>load</code> 等）累加进代数系统（§11.3）。</li>
+</ol>
+<p><strong>依赖只来自绑定，不来自书写顺序。</strong> 计算场之间的依赖由公式输入边与 algorithm 状态边的并集决定，调度按该并集做拓扑排序（§14.5）。实现不得根据计算场名、声明顺序或依赖列表的位置猜测执行次序。</p>
+<p>公式在积分点上求值：声明的未知量、坐标与材料在该点取值，采样值按声明的层取得（§13.3）。</p>
+<h3 id="spec-10-3-状态的生命周期">10.3　状态的生命周期</h3>
+<p>NML 有三类持久状态，全部是<strong>逻辑状态</strong>，不绑定具体存储介质：</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>载体</th>
+<th>说明</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算场局部状态</td>
+<td><code>read/write(unod, ...)</code></td>
+<td>语义上属于计算场自身；存储形态与保留范围由后端专用规范决定</td>
+<td>§11.4、§15.2</td>
+</tr>
+<tr>
+<td>材料历史状态</td>
+<td><code>read/write(mhs, ...)</code></td>
+<td>单元 × 积分点槽位</td>
+<td>§15.3</td>
+</tr>
+<tr>
+<td>具名状态</td>
+<td><code>name::state</code></td>
+<td>由声明处决定</td>
+<td>§13.5</td>
+</tr>
+</tbody>
+</table>
+<p>采样值（§13.3）与运行时量（§13.4）<strong>不是</strong>持久状态：前者是当前场的离散取值，后者由求解器在每步提供或更新。</p>
+<hr />
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="../../assets/js/render-katex.js"></script>
+      
+        <script src="../../assets/js/theme.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2007 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://spec.nml-lang.org/v0.5/language-spec/resources/">
+      
+      
+        <link rel="prev" href="../expressions/">
+      
+      
+        <link rel="next" href="../domain/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>NML语言规范 · 资源声明与扩展点 - NML 规范 v0.5</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/tokens.css">
+    
+      <link rel="stylesheet" href="../../assets/css/spec.css">
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("规范 v0.5",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nml-v05-draft" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      <header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="页眉">
+    <a href="https://nml-lang.org/" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">规范 v0.5</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NML 规范 v0.5" class="md-nav__button md-logo" aria-label="NML 规范 v0.5" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NML 规范 v0.5
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言规范
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言规范
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lexical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-11-章-资源声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 11 章 资源声明
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 11 章 资源声明">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-1-资源的通用结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 资源的通用结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-2-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-2-1-计算场声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2.1 计算场声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-1-公式计算场端口-调用与内联公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.1 公式计算场端口、调用与内联公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-2-边界公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.2 边界公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-3-内联公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.3 内联公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-4-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 algorithm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.4 algorithm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-4-1-计算场端口与-unod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4.1 计算场端口与 unod
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-4-2-algorithm-级-coef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4.2 algorithm 级 coef
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.5 workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-1-调度原语的共同约束" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.1 调度原语的共同约束
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-2-start-建立计算场的运行状态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.2 start：建立计算场的运行状态
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-3-solve-执行一次求解或更新" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.3 solve：执行一次求解或更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-4-段归属-书写顺序与重复" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.4 段归属、书写顺序与重复
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-5-诊断" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.5 诊断
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-6-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-12-章-专用规范扩展点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 12 章 专用规范扩展点
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 12 章 专用规范扩展点">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-12-1-扩展机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 扩展机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-12-2-扩展资源的声明与引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 扩展资源的声明与引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebnf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准库
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/preprocess-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预处理格式
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-11-章-资源声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 11 章 资源声明
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 11 章 资源声明">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-1-资源的通用结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 资源的通用结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-2-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-2-1-计算场声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2.1 计算场声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-1-公式计算场端口-调用与内联公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.1 公式计算场端口、调用与内联公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-2-边界公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.2 边界公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-3-3-内联公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.3 内联公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-4-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 algorithm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.4 algorithm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-4-1-计算场端口与-unod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4.1 计算场端口与 unod
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-4-2-algorithm-级-coef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4.2 algorithm 级 coef
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.5 workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-1-调度原语的共同约束" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.1 调度原语的共同约束
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-2-start-建立计算场的运行状态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.2 start：建立计算场的运行状态
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-3-solve-执行一次求解或更新" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.3 solve：执行一次求解或更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-4-段归属-书写顺序与重复" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.4 段归属、书写顺序与重复
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-5-5-诊断" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5.5 诊断
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-11-6-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-12-章-专用规范扩展点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 12 章 专用规范扩展点
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 12 章 专用规范扩展点">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-12-1-扩展机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 扩展机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-12-2-扩展资源的声明与引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 扩展资源的声明与引用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+<aside class="spec-status" data-status="draft">NML 0.5 · 工作草案，内容可能调整</aside>
+
+
+                  
+
+
+
+<h1 id="nml-v05-draft">NML语言规范 · 资源声明与扩展点（v0.5-draft）</h1>
+<h2 id="spec-第-11-章-资源声明">第 11 章　资源声明</h2>
+<p>本章定义顶层资源的声明语法与语义：四类<strong>领域资源</strong>（<code>model</code> / <code>formula</code> / <code>algorithm</code> / <code>workflow</code>）与<strong>通用程序单位</strong> <code>function</code>。<code>function</code> 不是领域资源——它是供各类资源调用的通用可复用计算（§11.6）。专用规范扩展的资源种类见第 12 章。</p>
+<h3 id="spec-11-1-资源的通用结构">11.1　资源的通用结构</h3>
+<p>所有顶层资源共用一个形状：</p>
+<div class="highlight"><pre><span></span><code><span class="o">&lt;</span>种类<span class="o">&gt;</span> <span class="o">&lt;</span>名字<span class="o">&gt;</span> [( 形参 )] [: 种类标签]
+  项
+  ...
+<span class="k">end</span>
+</code></pre></div>
+<ul>
+<li>种类关键字（<code>model</code> / <code>formula</code> / <code>algorithm</code> / <code>workflow</code> / <code>function</code>）决定体内允许出现哪些项。</li>
+<li>名字是限定名（§7.1）。</li>
+<li>块由 <code>end</code> 显式闭合，换行作为项分隔符（§3.3）。</li>
+<li>无参数时写资源名而不写空括号：<code>selheat</code> 不写作 <code>selheat()</code>。此省略规则对 <code>function</code> 不适用（附录 A）。</li>
+</ul>
+<p>产生式见 <a href="../../ebnf/">EBNF §4</a>；专用规范引入的额外种类见 §12。</p>
+<h3 id="spec-11-2-model">11.2　<code>model</code></h3>
+<div class="highlight"><pre><span></span><code><span class="n">model_decl</span> = <span class="s">"model"</span> <span class="n">ident</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">model_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">model_item</span> = <span class="n">attr_assign</span> <span class="k">|</span> <span class="n">field_block</span> <span class="k">|</span> <span class="n">model_workflow_block</span> <span class="k">|</span> <span class="n">legacy_bare_field_decl</span> ;
+<span class="n">field_block</span> = <span class="s">"field"</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">field_decl</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+</code></pre></div>
+<p>model 属性：</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coor = xy</code></td>
+<td>坐标系枚举</td>
+</tr>
+<tr>
+<td><code>elem = q4</code></td>
+<td>默认单元类型</td>
+</tr>
+<tr>
+<td><code>quad = g2</code></td>
+<td>默认积分规则</td>
+</tr>
+<tr>
+<td><code>essential = eliminate</code></td>
+<td>本质边界策略</td>
+</tr>
+<tr>
+<td><code>lumped = true</code> / <code>false</code></td>
+<td>模型级质量矩阵集中（与 algorithm 级同义）</td>
+</tr>
+</tbody>
+</table>
+<p>这四项都会改变离散系统本身：<code>coor</code> 决定几何映射与导数定义，<code>elem</code> 决定近似空间，<code>quad</code> 决定积分结果，<code>essential</code> 决定约束如何进入代数系统。<strong>因此后端不得自行选择或替换它们。</strong> <code>elem</code> 与 <code>quad</code> 的取值来自标准库资源注册表；建模者只写逻辑名，不写资源定义（<strong>核心子集</strong>）。</p>
+<p><code>coor(xy)</code>、<code>elem(q4)</code> 这类调用式写法是 model 里的弃用兼容语法，规范形式见 <a href="../../ebnf/">EBNF §4</a> 的 <code>canonical_field_head</code>。</p>
+<h4 id="spec-11-2-1-计算场声明">11.2.1 计算场声明</h4>
+<p>计算场声明写在 <code>model</code> 体内的 <code>field</code> 块里（产生式见 <a href="../../ebnf/">EBNF §4.1</a>）：</p>
+<div class="highlight"><pre><span></span><code><span class="k">model</span> <span class="n">heat</span>
+  <span class="n">coor</span> <span class="o">=</span> <span class="n">xy</span>
+  <span class="n">elem</span> <span class="o">=</span> <span class="n">q4</span>
+  <span class="n">quad</span> <span class="o">=</span> <span class="n">g2</span>
+
+  <span class="n">field</span>
+    #<span class="n">a</span> <span class="n">ell</span>
+      <span class="n">heat</span>
+      <span class="n">hfbc</span>
+    <span class="k">end</span>
+    #<span class="n">b</span> <span class="n">str</span>
+      <span class="n">selheat</span>(#<span class="n">a</span>)
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="n">workflow</span>
+    <span class="n">imp</span>(#<span class="n">a</span>)
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p><code>field</code> 块的三条约束：</p>
+<ol>
+<li>一个 <code>model</code> <strong>至多一个</strong> <code>field</code> 块；</li>
+<li>模型有多个场时，所有场声明都写进同一个 <code>field</code> 块，不得分成多块，也不得散落在块外；</li>
+<li>模型没有场时整块省略（不写空块）。</li>
+</ol>
+<p>把场声明直接写在 <code>model</code> 体下、不套 <code>field</code> 块，是废弃的兼容写法（文法上的 <code>legacy_bare_field_decl</code>）：解析器仍接受，等价于把该声明放进一个隐式 <code>field</code> 块，但<strong>新代码不得使用</strong>。</p>
+<p>场声明本身采用规范短写：</p>
+<div class="highlight"><pre><span></span><code>#<span class="n">a</span> <span class="n">ell</span>
+  <span class="n">heat</span>
+<span class="k">end</span>
+
+#<span class="n">b</span> <span class="n">str</span>
+  <span class="n">selheat</span>(#<span class="n">a</span>)
+<span class="k">end</span>
+</code></pre></div>
+<p>上例是 <code>field</code> 块内部的条目片段，外层 <code>model</code> 与 <code>field</code> 已省略。</p>
+<p>无参数的资源声明或调用直接写资源名，不写空括号。计算场头中的 algorithm 参数使用 <code>#</code> 表示计算场端口；formula 的场间输入在 formula 声明中命名，并在调用处绑定实际计算场。计算场依赖由这些绑定形成，不得根据计算场名称或依赖列表顺序猜测。</p>
+<p>旧式 <code>field algorithm &lt;- dependency</code> 仅作为兼容语法保留。新源码<strong>不得</strong>同时使用 <code>&lt;-</code> 和公式具名输入绑定。</p>
+<h3 id="spec-11-3-formula">11.3　<code>formula</code></h3>
+<div class="highlight"><pre><span></span><code><span class="n">formula_decl</span> = <span class="s">"formula"</span> <span class="n">qualified_name</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">formula_port_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="k">[</span> <span class="s">":"</span> <span class="n">formula_kind</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">formula_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+
+<span class="n">formula_kind</span>    = <span class="s">"domain"</span> <span class="k">|</span> <span class="s">"boundary"</span> <span class="k">|</span> <span class="s">"interface"</span> <span class="k">|</span> <span class="s">"source"</span> ;
+<span class="n">formula_port_list</span> = <span class="n">formula_port</span> <span class="k">{</span> <span class="s">","</span> <span class="n">formula_port</span> <span class="k">}</span> ;
+<span class="n">formula_port</span>    = <span class="n">field_ref</span> <span class="s">"("</span> <span class="n">ident_list</span> <span class="s">")"</span> ;
+
+<span class="n">formula_item</span> =
+    <span class="n">coor_decl</span>
+  <span class="k">|</span> <span class="n">unknown_stmt</span>
+  <span class="k">|</span> <span class="n">material_stmt</span>
+  <span class="k">|</span> <span class="n">parameter_stmt</span>
+  <span class="k">|</span> <span class="n">runtime_stmt</span>
+  <span class="k">|</span> <span class="n">sample_stmt</span>
+  <span class="k">|</span> <span class="n">quadrature_stmt</span>
+  <span class="k">|</span> <span class="n">array_stmt</span>
+  <span class="k">|</span> <span class="n">weak_stmt</span>
+  <span class="k">|</span> <span class="n">proj_stmt</span>
+  <span class="k">|</span> <span class="n">elem_over</span>
+  <span class="k">|</span> <span class="n">integ_over</span>
+  <span class="k">|</span> <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span> ;
+</code></pre></div>
+<p>如果省略类型，默认就是 <code>domain</code>。</p>
+<p>formula 允许的条目（v0.5 后）：</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coor(x, y)</code></td>
+<td>局部坐标变量</td>
+</tr>
+<tr>
+<td><code>unknown(u, v)</code></td>
+<td>该公式要求解的未知量（v0.4.2 写作 <code>disp</code>，v0.5 退役为别名）</td>
+</tr>
+<tr>
+<td><code>material(k, rho = 1.0)</code></td>
+<td>材料参数及其可选默认值</td>
+</tr>
+<tr>
+<td><code>parameter(alfa = 1.0e-5)</code></td>
+<td>模型或公式的固定数值参数</td>
+</tr>
+<tr>
+<td><code>runtime(time, dt)</code></td>
+<td>求解器提供的动态量</td>
+</tr>
+<tr>
+<td><code>sample(un &lt;- u, layer = iterate)</code></td>
+<td>当前场的离散采样</td>
+</tr>
+<tr>
+<td><code>quadrature(gauss.g2)</code> / <code>quad(g2)</code></td>
+<td>局部积分覆盖</td>
+</tr>
+<tr>
+<td><code>array(d(2,2), rq(2,2))</code></td>
+<td>单次单元调用内的局部临时数组</td>
+</tr>
+<tr>
+<td><code>elem(q1 -&gt; p)</code></td>
+<td>针对某个未知量的局部单元覆盖</td>
+</tr>
+<tr>
+<td><code>integ(g2)</code></td>
+<td>退役别名，等同上一行；新代码写 <code>quad(g2)</code></td>
+</tr>
+<tr>
+<td><code>proj(a_p &lt;- p)</code></td>
+<td>投影辅助量</td>
+</tr>
+<tr>
+<td><code>mass/damp/stif/load = expr</code></td>
+<td>贡献槽位</td>
+</tr>
+<tr>
+<td><code>x = expr</code></td>
+<td>局部赋值</td>
+</tr>
+<tr>
+<td><code>if/for/while/repeat/match/with</code></td>
+<td>控制流（见 §9.3 的 effect 限制）</td>
+</tr>
+<tr>
+<td><code>read(mhs, str)</code> / <code>write(mhs, str)</code></td>
+<td>材料历史通道（v0.5 新增）</td>
+</tr>
+</tbody>
+</table>
+<p>formula 的语句集合是与 §9.1 共享 <code>statement</code> 基础的一个子集：控制流与赋值是<strong>共享</strong>能力，<code>weak_stmt</code>、<code>proj_stmt</code>、<code>elem/quad</code> 覆盖是公式私有语句。参见 §9.2 的允许表。</p>
+<h4 id="spec-11-3-1-公式计算场端口-调用与内联公式">11.3.1 公式计算场端口、调用与内联公式</h4>
+<p>可复用公式需要从其他场读取未知量时，必须声明具名输入端口。<strong>端口名是场引用，必须以 <code>#</code> 开头</strong>；端口参数是场内未知量，<strong>不</strong>带 <code>#</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">formula</span> <span class="n">selheat</span>(#<span class="n">mechanical</span>(<span class="n">u</span>, <span class="n">v</span>), #<span class="n">thermal</span>(<span class="n">tn</span>))
+  <span class="n">coor</span>(<span class="n">x</span>, <span class="n">y</span>)
+  <span class="n">unknown</span>(<span class="n">sxx</span>, <span class="n">syy</span>, <span class="n">sxy</span>)
+  <span class="n">material</span>(<span class="n">alpha</span> <span class="o">=</span> <span class="m">1.0</span>)
+  <span class="n">stif</span> <span class="o">=</span> [<span class="n">sxx</span>; <span class="n">u</span><span class="o">/</span><span class="n">x</span>] <span class="o">+</span> [<span class="n">syy</span>; <span class="n">v</span><span class="o">/</span><span class="n">y</span>]
+  <span class="n">load</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">tn</span> <span class="o">*</span> ([<span class="n">sxx</span>] <span class="o">+</span> [<span class="n">syy</span>])
+<span class="k">end</span>
+</code></pre></div>
+<p>调用时，位置计算场实参按端口声明顺序绑定；调用点不重复书写变量名。<strong>调用点计算场实参必须带 <code>#</code></strong>：</p>
+<div class="highlight"><pre><span></span><code>#<span class="n">c</span> <span class="n">str</span>
+  <span class="n">selheat</span>(#<span class="n">b</span>, #<span class="n">a</span>)
+<span class="k">end</span>
+</code></pre></div>
+<p>位置调用与具名调用均合法。具名调用点的<strong>键</strong>是端口名（即场引用），<strong>键与值都带 <code>#</code></strong>：</p>
+<div class="highlight"><pre><span></span><code>#<span class="n">c</span> <span class="n">str</span>
+  <span class="n">selheat</span>(
+    #<span class="n">mechanical</span> <span class="o">=</span> #<span class="n">b</span>,
+    #<span class="n">thermal</span> <span class="o">=</span> #<span class="n">a</span>
+  )
+<span class="k">end</span>
+</code></pre></div>
+<p>不带 <code>#</code> 的键（<code>selheat(mechanical = #b)</code>）是不合法写法。理由是同一个名字在语言中只有一种写法：<code>#mechanical</code> 在声明位置、具名键位置指的是同一个端口（场槽位），如果键位可以省 <code>#</code>，读者就无法从字面区分"端口名"与"某个普通具名参数"。</p>
+<p>内联公式 <code>formula(#b(u, v), #a(tn))</code> 已符合此规则：左边计算场名（<code>#b</code>、<code>#a</code>）带 <code>#</code>，右边分量参数（<code>u</code>、<code>v</code>、<code>tn</code>）不带。</p>
+<p>调用点的计算场实参（<code>#a</code>、<code>#b</code>）、具名键（<code>#mechanical</code>）和模型 / 算法中的场引用（<code>unknown(#u)</code>、<code>#state = #a</code>）使用同一套 <code>#</code> 约定；这些合起来覆盖了 NML 规范层中所有场引用。<strong>规范层不存在任何"是场但不带 <code>#</code>"的位置。</strong></p>
+<h4 id="spec-11-3-2-边界公式">11.3.2 边界公式</h4>
+<p>边界公式写为 <code>formula name: boundary</code>。边界公式通常应显式写 <code>unknown(...)</code>。如果省略，只有在所挂载场的未知量唯一时，lowerer 才可以继承；否则继承语义不明确，该公式位置非法。</p>
+<p>边界公式的几何坐标声明必须保留：它声明边界积分域自身的参数坐标，决定局部核的坐标维数；<code>source = parent</code> 的父单元物理坐标是在其之上的<strong>追加</strong>声明，不取代局部坐标（详见 §13.2）。</p>
+<h4 id="spec-11-3-3-内联公式">11.3.3 内联公式</h4>
+<div class="highlight"><pre><span></span><code>#<span class="n">c</span> <span class="n">str</span>
+  <span class="n">formula</span>(#<span class="n">b</span>(<span class="n">u</span>, <span class="n">v</span>), #<span class="n">a</span>(<span class="n">tn</span>))
+    <span class="n">coor</span>(<span class="n">x</span>, <span class="n">y</span>)
+    <span class="n">unknown</span>(<span class="n">sxx</span>, <span class="n">syy</span>, <span class="n">sxy</span>)
+    <span class="n">material</span>(<span class="n">alpha</span> <span class="o">=</span> <span class="m">1.0</span>)
+    <span class="n">load</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">tn</span> <span class="o">*</span> ([<span class="n">sxx</span>] <span class="o">+</span> [<span class="n">syy</span>])
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p><code>#b(u, v)</code> 表示内联公式中的 <code>u</code>、<code>v</code> 来自计算场 <code>#b</code>；<code>#a(tn)</code> 同理。内联公式不另设端口名称，也不存在"定义后再调用"的第二层关系。</p>
+<h3 id="spec-11-4-algorithm">11.4　<code>algorithm</code></h3>
+<div class="highlight"><pre><span></span><code><span class="n">algorithm_decl</span> = <span class="s">"algorithm"</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">algorithm_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">algorithm_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">algorithm_item</span> =
+    <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">attr_assign</span>
+  <span class="k">|</span> <span class="n">initial_stmt</span>
+  <span class="k">|</span> <span class="n">precompute_block</span>
+  <span class="k">|</span> <span class="n">equation_block</span>
+  <span class="k">|</span> <span class="n">solution_block</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span> ;
+</code></pre></div>
+<p>algorithm 描述的是计算场局部的装配与解更新，不能调用 workflow 调度原语，例如 <code>start(...)</code> 或 <code>solve(...)</code>——调度在 algorithm 层是禁区。</p>
+<p>algorithm 属性：</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lumped</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>质量矩阵是否集中</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td><code>volume</code> / <code>boundary</code></td>
+<td>参与装配的域类型（v0.5 引入；详见下文）</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>lumped</code></strong>：质量矩阵是否集中。<code>true</code> = 一致质量行求和并成对角（集中质量，默认）；<code>false</code> = 一致质量。两种取值给出不同的离散结果，不是可省略的实现细节。</p>
+<p><strong><code>domain</code></strong>（v0.5 引入）：参与单元或边界装配的 algorithm 必须显式写 <code>domain = volume | boundary</code>。省略时默认 <code>volume</code>；需要边界装配时必须显式写 <code>domain = boundary</code>。只负责状态更新、线性代数操作或 workflow 调度的 algorithm 不需要写 <code>domain</code>，也不获得一个虚假的积分域。实现不得用算法名、计算场名或固定名单推断边界域。</p>
+<p>legacy FEPG 的 <code>@nbde</code> 标记与 v0.4.2 引入的 <code>[legacy.fepg-bridge] algorithm_marker_boundary</code> 桥接键属于 <strong>FEPG 后端专用规范</strong>，不是 NML 语言构造。v0.5 之后算法层的边界语义只由 <code>domain = boundary</code> 表达；后端如何把它落到 <code>@nbde</code> 或其它标记，由后端专用规范规定。</p>
+<p><code>precompute ... end</code> 用来定义可被 <code>equation</code> 和 <code>solution</code> 共享的预计算块。其重算周期是<strong>每次 <code>solve(#f)</code> 调用</strong>（非线性的每一轮迭代都重算）。预计算块的语义不允许侧效应（I/O、外部过程、计算场状态写），违反后该块位置非法。</p>
+<h4 id="spec-11-4-1-计算场端口与-unod">11.4.1 计算场端口与 <code>unod</code></h4>
+<p><code>read(unod, ...)</code> 和 <code>write(unod, ...)</code> 作用于计算场局部的持久状态，不是外部文件 I/O。<code>unod</code> 是 NML 的抽象持久场状态域名称；NML 只规定它的抽象语义，具体映射由后端专用规范决定：</p>
+<div class="highlight"><pre><span></span><code><span class="n">read</span>(<span class="n">unod</span>, <span class="n">U</span>)
+<span class="n">write</span>(<span class="n">unod</span>, <span class="n">U</span>)
+</code></pre></div>
+<p>裸 <code>unod</code> 等价于 <code>unod(self)</code>：读写当前计算场自己的节点状态。公式输入绑定不改变这个默认所有权。</p>
+<p>跨计算场更新必须由 algorithm 声明具名场端口，并在模型中中声明绑定：</p>
+<div class="highlight"><pre><span></span><code><span class="k">algorithm</span> <span class="n">exp</span>(#<span class="n">state</span>)
+  <span class="n">solution</span> <span class="n">W</span>
+    <span class="n">read</span>(<span class="n">unod</span>(#<span class="n">state</span>), <span class="n">u</span>)
+    <span class="n">u</span> <span class="o">=</span> <span class="n">u</span> <span class="o">+</span> <span class="n">W</span>
+    <span class="n">write</span>(<span class="n">unod</span>(#<span class="n">state</span>), <span class="n">u</span>)
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">model</span> <span class="n">cbs</span>
+  <span class="n">field</span>
+    #<span class="n">b</span> <span class="n">exp</span>(#<span class="n">state</span> <span class="o">=</span> #<span class="n">a</span>)
+      <span class="n">nscbs</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p><code>#state = #a</code> 建立一条 <code>AlgorithmStateEdge</code>，后端将 <code>unod(#state)</code> 绑定到 <code>#a</code> 的状态缓冲区。实现不得根据 algorithm 名称或依赖列表的位置猜测 <code>unod</code> 的所属场。<code>self</code> 和 <code>#state</code> 都不是<strong>计算场名</strong>——<code>self</code> 是 algorithm 上下文选择器，<code>#state</code> 是具名场端口。该边与公式调用形成的 <code>FormulaInputEdge</code> 分开记录；两类边的并集才用于调度拓扑排序。</p>
+<h4 id="spec-11-4-2-algorithm-级-coef">11.4.2 algorithm 级 <code>coef</code></h4>
+<p>algorithm 中的 <code>coef(...)</code> 与公式中的 <code>coef(...)</code> 不是同一种语义，不能按公式端口、<code>sample</code> 或 <code>coordinate</code> 的规则迁移。v0.5 重定义 algorithm 级 <code>coef</code> 为<strong>纯粹的单元核通道声明</strong>：</p>
+<ul>
+<li><code>coef(X)</code> 的唯一含义：X（必须是本 algorithm 经 <code>read(unod, ...)</code> 读入的量或本算法 solution 段的求解输出）按节点散射进单元子程序的 <code>coef</code> 实参。它不是材料参数、坐标，也不是单元积分点上的场采样声明。</li>
+<li><code>coef(X)</code> <strong>不再隐含</strong>读取。每个 <code>coef(X)</code> 必须有覆盖 X 的显式 <code>read(unod, ...)</code>（或 X 是 solution 段的求解输出）。只写 <code>coef</code> 不写 read 仍是迁移错误。</li>
+</ul>
+<p>例如，以下 legacy 公式：</p>
+<div class="highlight"><pre><span></span><code>COEF U
+equation
+  READ(S, unod) U
+</code></pre></div>
+<p>应迁移为（<code>coef</code> 保留为通道声明，读取显式化）：</p>
+<div class="highlight"><pre><span></span><code><span class="n">coef</span>(<span class="n">u</span>)
+<span class="k">equation</span>
+  <span class="n">read</span>(<span class="n">unod</span>, <span class="n">U</span>)
+  ...
+<span class="k">end</span>
+</code></pre></div>
+<p>algorithm 级 <code>coef</code> 的迁移必须逐个对照 <code>.sch</code> 的 <code>READ</code>、<code>WRITE</code>、<code>、V</code> 与公式使用关系，不能仅凭变量名删除或补写；判依据<strong>公式侧是否存在公式级 coef 需求</strong>，而不是 <code>.sch</code> 是否残留 <code>COEF</code>。</p>
+<h3 id="spec-11-5-workflow">11.5　<code>workflow</code></h3>
+<div class="highlight"><pre><span></span><code><span class="n">workflow_decl</span> = <span class="s">"workflow"</span> <span class="n">ident</span> <span class="k">[</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">workflow_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">workflow_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">workflow_item</span> =
+    <span class="n">workflow_call</span>
+  <span class="k">|</span> <span class="n">start_stmt</span>
+  <span class="k">|</span> <span class="n">solve_stmt</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span> ;
+</code></pre></div>
+<p>workflow 描述调度、时间推进、非线性循环和多场顺序：</p>
+<div class="highlight"><pre><span></span><code><span class="n">workflow</span> <span class="n">cbs</span>(#<span class="n">a</span>, #<span class="n">b</span>)
+  <span class="n">start</span>(#<span class="n">a</span>)
+  <span class="n">solve</span>(#<span class="n">a</span>)
+  <span class="n">with</span> <span class="n">dt</span> <span class="o">=</span> <span class="n">dt</span> <span class="o">/</span> <span class="m">10</span>
+    <span class="n">for</span> <span class="n">i</span> <span class="n">in</span> <span class="m">1</span>:<span class="m">10</span>
+      <span class="n">solve</span>(#<span class="n">b</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">exp</span>, <span class="n">dep</span> <span class="o">=</span> #<span class="n">a</span>)
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p><code>start(#a)</code> 用于初始化场运行状态。<code>solve(#a, ...)</code> 用于执行一次求解或更新。第一个位置参数必须是场符号。
+两个原语的完整语义见 §11.5.1–§11.5.5。</p>
+<h4 id="spec-11-5-1-调度原语的共同约束">11.5.1 调度原语的共同约束</h4>
+<p><code>start</code> 与 <code>solve</code> 是 <strong>workflow 层的调度原语</strong>，只出现在 <code>workflow</code> 资源体与 <code>model</code> 内嵌的 <code>workflow</code> 块中（<a href="../expressions/#spec-9-2-位置-语句类型允许表">§9.2</a>）。<code>formula</code> 体内不得出现调度调用；<code>algorithm</code> 体同样不得调用调度原语——算法描述的是计算场局部的装配与解更新，调度在算法层是禁区（<a href="#spec-11-4-algorithm">§11.4</a>）。<code>function</code> 体的文法不含这两个原语。</p>
+<p>两个原语共用同一条调用形状：</p>
+<div class="highlight"><pre><span></span><code><span class="n">start_stmt</span> = <span class="s">"start"</span> <span class="s">"("</span> <span class="n">field_name</span> <span class="k">[</span> <span class="s">","</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+<span class="n">solve_stmt</span> = <span class="s">"solve"</span> <span class="s">"("</span> <span class="n">field_name</span> <span class="k">[</span> <span class="s">","</span> <span class="n">named_arg_list</span> <span class="k">]</span> <span class="s">")"</span> ;
+</code></pre></div>
+<ul>
+<li><strong>位置实参恰好一个</strong>：第一个位置实参必须是计算场引用 <code>#name</code>，它是被调度的<strong>目标场</strong>。其余位置实参不被消费，不得书写。</li>
+<li><strong>目标场必须是本 workflow 的场形参</strong>：在顶层 <code>workflow</code> 资源中，实参由调用点按形参位置绑定（§14.3），因此目标场只能引用本 workflow 的场形参；引用形参之外的场不合法。</li>
+<li><strong>具名实参的键集合由 <a href="#spec-11-5-2-start-建立计算场的运行状态">§11.5.2</a> / <a href="#spec-11-5-3-solve-执行一次求解或更新">§11.5.3</a> 规定</strong>，文法（<a href="../../ebnf/">EBNF 第 7 章</a>）只约束形状，不约束键集合。键名按规范小写书写。</li>
+<li><strong>解析期不校验具名键</strong>：未知键、重复键与键值形态都在下译期判定。</li>
+</ul>
+<h4 id="spec-11-5-2-start-建立计算场的运行状态">11.5.2 <code>start</code>：建立计算场的运行状态</h4>
+<div class="highlight"><pre><span></span><code><span class="o">//</span> <span class="n">workflow</span> <span class="n">exp</span> — <span class="n">legacy</span>: <span class="n">maclib</span> #<span class="n">exp</span>
+<span class="o">//</span> 显式求解: <span class="n">STARTexp</span> <span class="n">a</span> <span class="o">/</span> <span class="n">SOLVexp</span> <span class="n">a</span> %<span class="m">1</span>
+<span class="o">//</span> <span class="n">legacy</span> <span class="n">a</span> 是目标场, %<span class="m">1</span> 是依赖源场.
+<span class="n">workflow</span> <span class="n">exp</span>(#<span class="n">target</span>, #<span class="n">dep</span>)
+  <span class="n">start</span>(#<span class="n">target</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">exp</span>)
+  <span class="n">solve</span>(#<span class="n">target</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">exp</span>, <span class="n">dep</span> <span class="o">=</span> #<span class="n">dep</span>)
+<span class="k">end</span>
+</code></pre></div>
+<p>（<code>D:\fel\workflow\exp.nml</code>，逐字引用。）</p>
+<p><code>start(#f)</code> 把计算场 <code>#f</code> 的<strong>运行状态</strong>建立起来：自由度与编号、单元表、装配所需的矩阵与右端缓冲，以及该场的初始条件层。它只发起"把这个场初始化到初始状态"这个动作。</p>
+<ul>
+<li><strong><code>start</code> 只接受一个具名键 <code>method</code></strong>（语义见 <a href="#spec-11-5-3-solve-执行一次求解或更新">§11.5.3</a> 第 1 条），其余具名键不得书写。</li>
+<li><strong>初值不是 <code>start</code> 的参数</strong>：初始条件层由该场所挂 <code>algorithm</code> 顶层的 <code>initial(...)</code> 声明（其变量个数即初始条件层数），实际初值来自项目输入。</li>
+<li><strong><code>start</code> 不是 <code>solve</code> 的前置条件</strong>：没有可建立的初始状态的场（应力恢复、显式推进的依赖场等派生场）可以只 <code>solve</code> 不 <code>start</code>，见 <a href="#spec-11-5-4-段归属-书写顺序与重复">§11.5.4</a>。</li>
+</ul>
+<h4 id="spec-11-5-3-solve-执行一次求解或更新">11.5.3 <code>solve</code>：执行一次求解或更新</h4>
+<div class="highlight"><pre><span></span><code><span class="o">//</span> <span class="n">workflow</span> <span class="n">implm</span> — <span class="n">legacy</span>: <span class="n">maclib</span> #<span class="n">implm</span>
+<span class="o">//</span> 隐式 <span class="n">Lagrange</span> 乘子: 显式 <span class="n">LM</span> 更新 <span class="n">a</span>, 时间推进, 隐式解 <span class="n">b</span> (依赖 <span class="n">a</span>)
+<span class="o">//</span> <span class="n">explm</span> 算法文件待创建(不在 <span class="n">M0a</span> 范围)
+<span class="n">workflow</span> <span class="n">implm</span>(#<span class="n">a</span>, #<span class="n">b</span>)
+  <span class="n">runtime</span>(<span class="n">time</span>, <span class="n">dt</span>)
+  <span class="n">start</span>(#<span class="n">a</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">explm</span>)
+  <span class="n">solve</span>(#<span class="n">a</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">explm</span>)
+  <span class="n">time</span> <span class="o">=</span> <span class="n">time</span> <span class="o">+</span> <span class="n">dt</span>
+  <span class="n">solve</span>(#<span class="n">b</span>, <span class="n">dep</span> <span class="o">=</span> #<span class="n">a</span>)
+<span class="k">end</span>
+</code></pre></div>
+<p>（<code>D:\fel\workflow\implm.nml</code>，逐字引用；最后一条 <code>solve</code> 省略 <code>method</code>，且 <code>#b</code> 只有 <code>solve</code> 没有 <code>start</code>。）</p>
+<p><code>solve(#f, ...)</code> 对计算场 <code>#f</code> 执行<strong>一次</strong>求解或更新。一次调用的语义步骤是：</p>
+<ol>
+<li>读取依赖场与本场当前状态；</li>
+<li>重算该场 <code>algorithm</code> 的 <code>precompute</code> 块（重算周期是每次 <code>solve(#f)</code> 调用，<a href="#spec-11-4-algorithm">§11.4</a>）；</li>
+<li>形成并求解离散方程（公式贡献按 <a href="../expressions/#spec-10-2-装配顺序与求值时机">§10.2</a> 装配）；</li>
+<li>由 <code>algorithm</code> 的 <code>solution</code> 段更新状态。</li>
+</ol>
+<p>具名键：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td>裸标识符</td>
+<td>本次调用选用的调度命令</td>
+</tr>
+<tr>
+<td><code>dep</code></td>
+<td>场引用</td>
+<td>本次调用的第一个依赖源场</td>
+</tr>
+<tr>
+<td><code>dep2</code></td>
+<td>场引用</td>
+<td>本次调用的第二个依赖源场，只在该 <code>method</code> 需要两个依赖实参时合法</td>
+</tr>
+<tr>
+<td>其余</td>
+<td>整数字面量</td>
+<td>由后端命令目录为该 <code>method</code> 声明的具名整数实参</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong><code>method</code></strong>：选择本次调用使用的<strong>调度命令</strong>，取值域由后端专用规范规定；省略时取该调用形态的默认条目。<code>method</code> <strong>不改变</strong>计算场在 <code>model</code> 中绑定的算法——场头算法仍决定该场的装配与核生成，<code>method</code> 只决定这一次调度用哪条命令。两者不同名是合法的（<code>D:\fel\models\cgm.nml</code> 的 <code>#a nell</code> 配 <code>method = cgm</code>），实现不得据此推断端口绑定或依赖关系。<code>method</code> 的值必须是裸标识符，写成字符串字面量或其它表达式形式不合法。</li>
+</ol>
+<p>取值规则：</p>
+<ul>
+<li><strong>取值域不在语言层枚举</strong>：合法取值是后端命令目录中该调用形态（<code>start</code> 或 <code>solve</code>）登记的条目名，由后端专用规范列出。未登记的组合是硬错误。</li>
+<li><strong>省略 <code>method</code> 是取默认条目的唯一写法</strong>：<code>default</code> 是保留字，<code>method = default</code> 在解析期即被拒绝；要显式写出只能依靠取值的大小写折叠（见下条），新代码一律省略。</li>
+<li><strong>取值按大小写折叠匹配</strong>：<code>method = STR</code> 与 <code>method = str</code> 命中同一条目；<strong>具名键名本身必须小写</strong>，<code>Method = str</code> 不被识别为 <code>method</code>（见 <a href="#spec-11-5-5-诊断">§11.5.5</a> 的静默降级说明）。</li>
+<li><strong>条目状态影响可运行性</strong>：目录条目区分已落地与占位两类，占位条目能通过下译但只生成占位产物、运行期才报错。语言层不规定状态语义，由后端专用规范声明。</li>
+<li><strong><code>dep</code> / <code>dep2</code></strong>：显式声明本次调用的依赖源场。<code>dep</code> 必须与 <code>model</code> 中该场的端口 / 状态绑定一致（例如 <code>#b exp(#state = #a)</code> 对应 <code>solve(#b, method = exp, dep = #a)</code>）。未知键、重复键、该 <code>method</code> 不接受的键一律是硬错误。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="o">//</span> <span class="n">workflow</span> <span class="n">cgm</span> — <span class="n">D4b</span> <span class="n">explicit</span> <span class="n">chain</span>: <span class="n">SOLVcgm</span> <span class="n">primary</span> <span class="n">fine1</span> <span class="n">fine2</span>,
+<span class="o">//</span> <span class="n">fcgm</span> <span class="n">transfer</span> <span class="n">back</span> <span class="n">to</span> <span class="n">the</span> <span class="n">default</span><span class="o">/</span><span class="n">coarse</span> <span class="n">grid</span>, <span class="k">then</span> <span class="n">stress</span> <span class="n">projection</span>.
+<span class="o">//</span> <span class="n">The</span> <span class="n">caller</span> <span class="n">must</span> <span class="n">declare</span> <span class="n">fine1</span><span class="o">/</span><span class="n">fine2</span> <span class="n">on</span> <span class="n">the</span> <span class="n">same</span> <span class="n">non</span><span class="o">-</span><span class="n">default</span> <span class="n">mesh</span> <span class="n">and</span>
+<span class="o">//</span> <span class="n">primary</span> <span class="n">on</span> <span class="n">the</span> <span class="n">default</span> <span class="n">mesh</span>. <span class="n">Iteration</span> <span class="n">is</span> <span class="n">expressed</span> <span class="n">by</span> <span class="n">the</span> <span class="n">caller</span>'<span class="n">s</span> <span class="n">loop</span>.
+<span class="n">workflow</span> <span class="n">cgm</span>(#<span class="n">primary</span>, #<span class="n">fine1</span>, #<span class="n">fine2</span>, #<span class="n">stress</span>)
+  <span class="n">start</span>(#<span class="n">primary</span>)
+  <span class="n">start</span>(#<span class="n">fine1</span>)
+  <span class="n">start</span>(#<span class="n">fine2</span>)
+  <span class="n">solve</span>(#<span class="n">primary</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">cgm</span>, <span class="n">dep</span> <span class="o">=</span> #<span class="n">fine1</span>, <span class="n">dep2</span> <span class="o">=</span> #<span class="n">fine2</span>)
+  <span class="n">solve</span>(#<span class="n">fine1</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">fcgm</span>, <span class="n">dep</span> <span class="o">=</span> #<span class="n">primary</span>, <span class="n">act</span> <span class="o">=</span> <span class="m">0</span>)
+  <span class="n">solve</span>(#<span class="n">fine2</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">fcgm</span>, <span class="n">dep</span> <span class="o">=</span> #<span class="n">primary</span>, <span class="n">act</span> <span class="o">=</span> <span class="m">1</span>)
+  <span class="n">solve</span>(#<span class="n">stress</span>, <span class="n">method</span> <span class="o">=</span> <span class="n">str</span>, <span class="n">dep</span> <span class="o">=</span> #<span class="n">primary</span>)
+<span class="k">end</span>
+</code></pre></div>
+<p>（<code>D:\fel\workflow\cgm.nml</code>，逐字引用：<code>dep2</code> 是第二个依赖实参，<code>act</code> 是后端命令目录为 <code>method = fcgm</code> 声明的具名整数实参，<code>#stress</code> 只有 <code>solve</code> 没有 <code>start</code>。）</p>
+<ol>
+<li><strong>具名整数实参</strong>：由后端命令目录为该 <code>method</code> 声明，必须是<strong>整数字面量</strong>且必须给全；目录未声明的整数键不得书写。</li>
+</ol>
+<p><code>solve</code> <strong>不接受</strong> <code>dt</code>、<code>time</code>、<code>tolerance</code> 之类描述数值策略的具名参数：时间步长经 <code>runtime</code> 变量传递（<a href="../domain/#spec-13-4-runtime">§13.4</a>），容差与迭代上限属于算法与后端配置。这条限制把"数值策略"留在算法层，把"调用几次"留在流程层。</p>
+<h4 id="spec-11-5-4-段归属-书写顺序与重复">11.5.4 段归属、书写顺序与重复</h4>
+<div class="highlight"><pre><span></span><code><span class="o">//</span> <span class="n">workflow</span> <span class="n">nimp</span> — <span class="n">legacy</span>: <span class="n">maclib</span> #<span class="n">nimp</span>
+<span class="o">//</span> 非线性隐式迭代: <span class="n">START</span> <span class="n">a</span> <span class="o">/</span> <span class="n">itn</span><span class="o">=</span><span class="m">1</span> <span class="o">/</span> <span class="n">itnmax</span><span class="o">=</span><span class="m">50</span> <span class="o">/</span> <span class="n">nend</span><span class="o">=</span><span class="m">0</span> <span class="o">/</span> <span class="n">do</span> <span class="n">while</span>(<span class="n">nend</span><span class="o">==</span><span class="m">0</span>) <span class="n">SOLVc</span> <span class="n">a</span>
+<span class="n">workflow</span> <span class="n">nimp</span>(#<span class="n">a</span>)
+  <span class="n">start</span>(#<span class="n">a</span>)
+  <span class="n">itn</span> <span class="o">=</span> <span class="m">1</span>
+  <span class="n">itnmax</span> <span class="o">=</span> <span class="m">50</span>
+  <span class="n">nend</span> <span class="o">=</span> <span class="m">0</span>
+  <span class="n">while</span> <span class="n">nend</span> <span class="o">==</span> <span class="m">0</span>
+    <span class="n">solve</span>(#<span class="n">a</span>)
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p>（<code>D:\fel\workflow\nimp.nml</code>，逐字引用：同一场在循环内被多次 <code>solve</code>。）</p>
+<ul>
+<li><strong>段归属由原语种类决定，不由书写位置决定</strong>：<code>start</code> 建立的运行状态属于<strong>初始化</strong>，在时间推进开始之前完成且只执行一次；<code>solve</code> 属于<strong>循环体</strong>，参与时间推进。把 <code>start</code> 写在 <code>solve</code> 之后、或者写进 <code>for</code> / <code>while</code> 体内，都不改变这一点——它不会随循环重复执行。具体段位由后端专用规范规定。</li>
+<li><strong>同段内按书写顺序执行</strong>：workflow 体是过程语句序列，同一段内的 <code>start</code> 之间、<code>solve</code> 之间按书写顺序执行。<a href="../expressions/#spec-10-2-装配顺序与求值时机">§10.2</a>「依赖只来自绑定，不来自书写顺序」约束的是 <code>model</code> 声明层的场间依赖推导（拓扑排序），不约束 workflow 语句的执行顺序；两者不得互相推导。</li>
+<li><strong>依赖先行</strong>：<code>dep</code> / <code>dep2</code> 声明的依赖场必须在同一执行路径上先于本场被求解；依赖场在所有路径上都未先行求解是硬错误。</li>
+<li><strong>不要求 <code>start</code> 先于 <code>solve</code></strong>，也不得因为某场缺少 <code>start</code> 而报错。同一场多次 <code>start</code>、多次 <code>solve</code> 都合法——后者是非线性迭代与子步的常态。</li>
+<li><strong>派生场必须显式调度</strong>：只 <code>solve</code> 不 <code>start</code> 的场，其状态由所依赖场的求解结果经 <code>solution</code> 段更新得到。实现不得根据场名、算法名或依赖关系自动插入调度。</li>
+</ul>
+<h4 id="spec-11-5-5-诊断">11.5.5 诊断</h4>
+<table>
+<thead>
+<tr>
+<th>违规</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formula</code> 体内出现 <code>start</code> / <code>solve</code> / <code>workflow</code> 调用</td>
+<td>硬错误 <code>E-FORMULA-SCHEDULING</code></td>
+</tr>
+<tr>
+<td><code>algorithm</code> 体内调用调度原语</td>
+<td>硬错误 <code>E-ALGO-SCHED</code></td>
+</tr>
+<tr>
+<td><code>dep</code> 与 <code>model</code> 中该场的端口 / 状态绑定不一致</td>
+<td>硬错误 <code>E-DEP-MISMATCH</code></td>
+</tr>
+<tr>
+<td>依赖场在所有路径上都未先行求解</td>
+<td>硬错误 <code>E-DEP-ORDER</code></td>
+</tr>
+<tr>
+<td>目标场不是本 workflow 的场形参</td>
+<td>硬错误</td>
+</tr>
+<tr>
+<td>未知 / 重复 / 该 <code>method</code> 不接受的具名键</td>
+<td>硬错误，码名由后端专用规范规定</td>
+</tr>
+<tr>
+<td>未知 <code>(调用, method)</code> 组合</td>
+<td>硬错误，码名由后端专用规范规定</td>
+</tr>
+<tr>
+<td>目录声明的整数实参缺失 / 重复 / 非整数字面量 / 越界</td>
+<td>硬错误，码名由后端专用规范规定</td>
+</tr>
+</tbody>
+</table>
+<p>上述要求的实现现状（哪些码已落地、哪些仍缺，以及已知的静默降级）由实现契约 §2.1 照实记录。</p>
+<p>单场 model 的 workflow 调用可以省略场参数。多场 model 省略时必须报歧义错误。</p>
+<p><code>with name = expr ... end</code> 用来临时覆盖 <code>dt</code> 或 <code>itnmax</code> 之类的运行时值，并在块退出时恢复。<code>with</code> 块作用于 <code>runtime</code> 变量（§13.4）时，workflow 可写、formula/algorithm 仍只读。</p>
+<h3 id="spec-11-6-function">11.6　<code>function</code></h3>
+<div class="highlight"><pre><span></span><code><span class="n">function_decl</span> = <span class="s">"function"</span> <span class="n">qualified_name</span> <span class="s">"("</span> <span class="k">[</span> <span class="n">function_param_list</span> <span class="k">]</span> <span class="s">")"</span> <span class="k">[</span> <span class="n">type_annot</span> <span class="k">]</span> <span class="n">nl</span> <span class="k">{</span> <span class="n">function_item</span> <span class="n">nl</span> <span class="k">}</span> <span class="s">"end"</span> ;
+<span class="n">function_item</span> =
+    <span class="n">coor_decl</span>
+  <span class="k">|</span> <span class="n">decl_stmt</span>
+  <span class="k">|</span> <span class="n">assignment</span>
+  <span class="k">|</span> <span class="n">control_stmt</span>
+  <span class="k">|</span> <span class="n">io_stmt</span>
+  <span class="k">|</span> <span class="n">log_stmt</span>
+  <span class="k">|</span> <span class="n">return_stmt</span>
+  <span class="k">|</span> <span class="n">call_stmt</span>
+  <span class="k">|</span> <span class="n">external_call_stmt</span> ;
+</code></pre></div>
+<p>function 是可复用的顶层资源。一个文件中可以放多个 function。function 名字是逻辑名，文件路径只决定扫描范围，不决定命名空间。</p>
+<p>function 头部形参必须显式 <code>::type</code> 标注（§5.5），返回类型可显式 <code>::type</code>（写在 <code>)</code> 之后）也可由 <code>return expr</code> 推断。</p>
+<p>示例：</p>
+<div class="highlight"><pre><span></span><code><span class="n">function</span> <span class="n">grad</span>.<span class="n">xy</span>(<span class="n">u</span> ::<span class="n">real</span>) ::<span class="n">ten</span>(<span class="m">1</span>)
+  <span class="n">coor</span>(<span class="n">x</span>, <span class="n">y</span>)
+  <span class="n">return</span> <span class="n">ten</span>(<span class="n">u</span><span class="o">/</span><span class="n">x</span>, <span class="n">u</span><span class="o">/</span><span class="n">y</span>)
+<span class="k">end</span>
+</code></pre></div>
+<p>function 可以没有返回值，也可以有一个或多个返回值。表达式位置调用必须有返回值；语句位置调用可以没有返回值。</p>
+<p><strong>statement 位置的非 <code>external</code> 库调用</strong>（v0.5 新增）：若解析到的函数<strong>无返回值</strong>，则把函数体按源码顺序内联进单元子程序前导（清零之后、<code>do igaus</code> 之前）。空体 → 内联零行。函数名上的坐标后缀（<code>rz</code>/<code>xy</code>/…）只是名字，不参与任何判定；一切零返回的库库函数都走同一条通路。</p>
+<div class="highlight"><pre><span></span><code><span class="n">function</span> <span class="n">singular</span>.<span class="n">rz</span>()
+  <span class="n">coor</span>(<span class="n">r</span>, <span class="n">z</span>)
+  <span class="n">r0</span> <span class="o">=</span> <span class="m">0.0</span>
+  <span class="n">for</span> <span class="n">i</span> <span class="n">in</span> <span class="m">1</span>:<span class="n">nnode</span>
+    <span class="n">r0</span> <span class="o">=</span> <span class="n">r0</span> <span class="o">+</span> <span class="n">r</span>[<span class="n">i</span>]
+  <span class="k">end</span>
+  <span class="n">r0</span> <span class="o">=</span> <span class="n">r0</span><span class="o">*</span><span class="m">1.0e-3</span><span class="o">/</span><span class="n">nnode</span>
+  <span class="n">for</span> <span class="n">i</span> <span class="n">in</span> <span class="m">1</span>:<span class="n">nnode</span>
+    <span class="k">if</span> <span class="n">r</span>[<span class="n">i</span>] <span class="o">&lt;</span> <span class="n">r0</span>
+      <span class="n">r</span>[<span class="n">i</span>] <span class="o">=</span> <span class="n">r0</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p>节点坐标索引 <code>r[i]</code>：§8.6 的方括号索引施于坐标名时，表示<strong>节点坐标数组</strong>的第 <code>i</code> 个分量，与裸坐标（积分点标量）是两个不同的量。轴号按函数自身 <code>coor(...)</code> 声明的位置现算，不硬编码（<code>calculus.s</code> 的 <code>coor(r)</code> → 轴 1 是 r；<code>calculus.so</code> 的 <code>coor(s, o)</code> → 轴 1 是 s）。Fortran 后端发射为 <code>coorr(轴号, i)</code>。</p>
+<p><strong>前导白名单（封闭）</strong>：前导里没有积分点标量，函数体只许引用 <code>nnode</code>、<code>coorr</code>（经 <code>r[i]</code> 翻译）与体内自赋的临时量（<code>r0</code>、<code>i</code>）。<strong>裸坐标读</strong>（前导里尚未赋值）、<strong>裸坐标写</strong>（<code>vol = r</code> 这类，读不到下游）、<strong>非坐标量的下标访问</strong>、<strong>带实参的 statement 调用</strong>——全部是硬错误；statement 调用解析到未调用、或零返回函数用在值位置（<code>x = singular.rz()</code>），同样硬错误。任何一路都不许静默成功。</p>
+<p>function 的 effect 由体内容<strong>推断</strong>，没有 <code>effect = ...</code> 声明语法：</p>
+<table>
+<thead>
+<tr>
+<th>effect</th>
+<th>触发条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pure</code></td>
+<td>只有局部赋值、控制流和 return</td>
+</tr>
+<tr>
+<td><code>reads_io</code></td>
+<td>出现 <code>read(...)</code></td>
+</tr>
+<tr>
+<td><code>writes_io</code></td>
+<td>出现 <code>write(...)</code></td>
+</tr>
+<tr>
+<td><code>logs</code></td>
+<td>出现 <code>log(...)</code></td>
+</tr>
+<tr>
+<td><code>state_read</code> / <code>state_write</code></td>
+<td>出现 <code>read/write(unod, ...)</code></td>
+</tr>
+<tr>
+<td><code>mutates_context</code></td>
+<td>写入 <code>coord(...)</code> 之类上下文变量</td>
+</tr>
+<tr>
+<td><code>geometry</code></td>
+<td>写入 <code>r[i]</code> 形式的节点坐标下标（v0.5 新增）</td>
+</tr>
+</tbody>
+</table>
+<p>effect 推断的<strong>唯一用途</strong>是判断某个 function 能否在公式中调用：出现 <code>read/write/log</code> 的 function 在公式中不可用。它是 NML <strong>自己能看见</strong>的语句（§15 的逻辑域 I/O）的推论，不涉及外部符号。</p>
+<p><strong><code>$name(...)</code> 不参与 effect 推断。</strong> 它是 NML 之外的符号（§8.9），NML 不知道也不假设它做什么；含 <code>$name(...)</code> 的 function 的 effect 只由该 function <strong>其余</strong>语句决定。因此只调用外部过程的 function 仍然是 <code>pure</code>，可以在公式的弱形式中调用。</p>
+<p>控制流（<code>if</code>/<code>for</code>/…）<strong>不</strong>产生 effect：它不访问任何资源，只影响求值路径。</p>
+<hr />
+<h2 id="spec-第-12-章-专用规范扩展点">第 12 章　专用规范扩展点</h2>
+<p>本章定义专用规范扩展的机制：核心语言如何接纳新的资源种类，以及扩展必须满足的约束。</p>
+<h3 id="spec-12-1-扩展机制">12.1　扩展机制</h3>
+<p>核心语言的顶层资源共五种（§11）：四类领域资源与通用程序单位 <code>function</code>。专用规范引入的新资源种类作为 <code>top_level</code> 的新增分支，由该专用规范给出完整产生式。</p>
+<div class="highlight"><pre><span></span><code><span class="n">program</span>      = <span class="k">{</span> <span class="n">top_level</span> <span class="k">}</span> ;
+
+<span class="n">top_level</span>    =
+    <span class="n">model_decl</span>
+  <span class="k">|</span> <span class="n">formula_decl</span>
+  <span class="k">|</span> <span class="n">algorithm_decl</span>
+  <span class="k">|</span> <span class="n">workflow_decl</span>
+  <span class="k">|</span> <span class="n">function_decl</span> ;
+</code></pre></div>
+<p>任何专用规范扩展都必须满足：</p>
+<ol>
+<li>不修改核心语言已有的语法与语义；</li>
+<li>新资源种类的名字不得与核心关键字冲突（§4.3）；</li>
+<li>扩展的语义可由该专用规范单独定义，不需要改动本规范任何条款。</li>
+</ol>
+<h3 id="spec-12-2-扩展资源的声明与引用">12.2　扩展资源的声明与引用</h3>
+<p>扩展资源在核心语言里的地位是<strong>声明与引用</strong>：核心语言只要求它们能被声明、能被按名字引用，不解释其内部结构。</p>
+<ul>
+<li>搜索链包含 <code>element/</code>、<code>quadrature/</code> 等目录（§7.2）。</li>
+<li>建模者只写逻辑名，不写资源定义。</li>
+</ul>
+<hr />
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="../../assets/js/render-katex.js"></script>
+      
+        <script src="../../assets/js/theme.js"></script>
+      
+    
+  </body>
+</html>

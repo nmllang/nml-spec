@@ -1,0 +1,1385 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://spec.nml-lang.org/v0.5/language-spec/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="lexical/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>NML语言规范 - NML 规范 v0.5</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/css/tokens.css">
+    
+      <link rel="stylesheet" href="../assets/css/spec.css">
+    
+      <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("规范 v0.5",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nml-v05-draft" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      <header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="页眉">
+    <a href="https://nml-lang.org/" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">规范 v0.5</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NML 规范 v0.5" class="md-nav__button md-logo" aria-label="NML 规范 v0.5" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NML 规范 v0.5
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言规范
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言规范
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-前言" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="前言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-读者与角色" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        读者与角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-1-章-范围与符合性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 章 范围与符合性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 1 章 范围与符合性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-1-适用范围" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 适用范围
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-2-文档集定位与分层" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 文档集定位与分层
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-3-符合性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 符合性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-4-实现限制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 实现限制
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-2-章-术语与记法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章 术语与记法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 2 章 术语与记法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-1-规范性用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 规范性用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-2-术语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 术语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-3-语法记法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 语法记法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-4-诊断码命名约定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 诊断码命名约定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lexical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    词法、标识符、类型与声明
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名字解析、表达式、语句与执行模型
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源声明与扩展点
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="domain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据来源、计算场与逻辑域
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebnf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBNF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../programming-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准库
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/preprocess-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预处理格式
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spec-前言" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="前言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-读者与角色" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        读者与角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-1-章-范围与符合性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 章 范围与符合性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 1 章 范围与符合性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-1-适用范围" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 适用范围
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-2-文档集定位与分层" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 文档集定位与分层
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-3-符合性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 符合性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-1-4-实现限制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 实现限制
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spec-第-2-章-术语与记法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章 术语与记法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 2 章 术语与记法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-1-规范性用语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 规范性用语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-2-术语" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 术语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-3-语法记法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 语法记法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spec-2-4-诊断码命名约定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 诊断码命名约定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+<aside class="spec-status" data-status="draft">NML 0.5 · 工作草案，内容可能调整</aside>
+
+
+                  
+
+
+
+<h1 id="nml-v05-draft">NML 语言规范 v0.5-draft</h1>
+<p>状态：草案<br />
+基线：NML v0.5-draft<br>
+更新时间：2026-09-15</p>
+<p>本规范是 NML（Numerical Modeling Language）的核心规范性定义。NML 是一门面向有限元与数值模拟工作流的领域专用编程语言。它用来描述 model、弱形式 formula、algorithm、workflow 和可复用 function，并以与具体后端无关的形式表达，之后可下译为 Fortran、C/C++ 或其他数值计算框架。</p>
+<p>本规范<strong>只</strong>定义与目标语言、后端、离散方法无关的 NML 语义。FEPG/Fortran 桥接的细节由后端专用规范单独定义。</p>
+<p>本规范不重复全部文法；产生式以独立的 <a href="../ebnf/">NML EBNF 规范 v0.5-draft</a> 为唯一来源。</p>
+<h2 id="spec-前言">前言</h2>
+<h3 id="spec-读者与角色">读者与角色</h3>
+<p>本规范假定读者熟悉有限元方法的基本概念（弱形式、形函数、参考单元、积分规则）。读者角色分为：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>主要工作</th>
+<th>推荐阅读章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理/工程建模者</td>
+<td>写 <code>model</code>、调用现成公式与 workflow</td>
+<td>第 11 章、第 14 章</td>
+</tr>
+<tr>
+<td>数值方法开发者</td>
+<td>写 <code>formula</code>、<code>algorithm</code>、<code>workflow</code></td>
+<td>第 8 章、第 9 章、第 11 章、第 13 章</td>
+</tr>
+<tr>
+<td>NML 标准库维护者</td>
+<td>写 <code>function</code> 与专用规范扩展资源</td>
+<td>第 12 章、第 13 章</td>
+</tr>
+<tr>
+<td>后端维护者</td>
+<td>实现后端专用规范、runtime 状态布局</td>
+<td>第 15 章</td>
+</tr>
+<tr>
+<td>工具链开发者</td>
+<td>实现 parser / IR / lowerer</td>
+<td>全部章节 + <a href="../ebnf/">EBNF</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="spec-目录">目录</h2>
+<p>规范按主题分为六页，可逐页阅读，也可从侧栏跳转。原单页地址仍然有效，旧章节锚点会自动转到对应分册。</p>
+<p><strong>本页：总则</strong></p>
+<ul>
+<li>第 1 章　范围与符合性</li>
+<li>第 2 章　术语与记法</li>
+</ul>
+<p><strong><a href="lexical/">词法、标识符、类型与声明</a></strong></p>
+<ul>
+<li>第 3 章　源文本与记号</li>
+<li>第 4 章　标识符、关键字与别名</li>
+<li>第 5 章　类型</li>
+<li>第 6 章　声明与作用域</li>
+</ul>
+<p><strong><a href="expressions/">名字解析、表达式、语句与执行模型</a></strong></p>
+<ul>
+<li>第 7 章　名字解析</li>
+<li>第 8 章　表达式</li>
+<li>第 9 章　语句</li>
+<li>第 10 章　程序结构与执行模型</li>
+</ul>
+<p><strong><a href="resources/">资源声明与扩展点</a></strong></p>
+<ul>
+<li>第 11 章　资源声明</li>
+<li>第 12 章　专用规范扩展点</li>
+</ul>
+<p><strong><a href="domain/">数据来源、计算场与逻辑域</a></strong></p>
+<ul>
+<li>第 13 章　数据来源</li>
+<li>第 14 章　计算场与端口</li>
+<li>第 15 章　逻辑域</li>
+</ul>
+<p><strong><a href="appendices/">附录</a></strong></p>
+<ul>
+<li>附录 A　弃用与兼容写法对照表</li>
+<li>附录 B　完整 EBNF 入口</li>
+</ul>
+<hr />
+<h2 id="spec-第-1-章-范围与符合性">第 1 章　范围与符合性</h2>
+<p>本章给出本规范的适用范围、它在 v0.5 文档集中的位置，以及实现为符合本规范必须满足的要求。</p>
+<h3 id="spec-1-1-适用范围">1.1　适用范围</h3>
+<p>NML 源文件在 1.0 之前不要求语言版本头。</p>
+<p>本规范由 NML 工具链配套实现背书；规范文本与实现以规范文本为准。</p>
+<h3 id="spec-1-2-文档集定位与分层">1.2　文档集定位与分层</h3>
+<p>本规范是 <a href="../">NML v0.5-draft 文档集</a> 中的<strong>主规范</strong>——只规定与目标语言、离散方法、后端都无关的 NML 语义。规范分层、判据与文档间导航详见 <a href="../">README §5</a> 与 <a href="../">README §4</a>。</p>
+<h3 id="spec-1-3-符合性">1.3　符合性</h3>
+<p>符合本规范的实现必须满足：</p>
+<ol>
+<li><strong>接受</strong>：接受第 3 章至第 15 章定义的全部语法与语义。</li>
+<li><strong>拒绝</strong>：对本规范判定为非法或歧义的写法给出诊断，不得静默接受或自行猜测语义（§2.1）。</li>
+<li><strong>不重释</strong>：不得因为后端或目标语言的便利而改变本规范已定义的程序含义。</li>
+<li><strong>可追溯</strong>：专用规范扩展、别名与兼容层的使用必须在 manifest 中可追溯。</li>
+</ol>
+<p>符合的实现<strong>可以</strong>：</p>
+<ul>
+<li>支持本规范未定义的扩展，但扩展不得改变规范内程序的含义；</li>
+<li>提供本规范未要求的附加诊断。</li>
+</ul>
+<p>本规范<strong>不规定</strong>：目标语言代码形态、后端 ABI、浮点精度与数值结果、运行期性能、并行调度方式；这些内容不在本规范的范围内。</p>
+<h3 id="spec-1-4-实现限制">1.4　实现限制</h3>
+<p>本规范不设定标识符长度、嵌套深度、数组维数、资源数量等上限。实现可以自设限制，但必须：</p>
+<ul>
+<li>记录自身限制；</li>
+<li>在超出限制时给出诊断，而不是产生错误结果或异常终止；</li>
+<li>不得把自设限制伪装成规范语义——不得把"超出实现限制"报告为"违反语言规范"。</li>
+</ul>
+<hr />
+<h2 id="spec-第-2-章-术语与记法">第 2 章　术语与记法</h2>
+<p>本章定义阅读本规范所需的约定：规范性用语、术语、语法记法与诊断码命名。</p>
+<h3 id="spec-2-1-规范性用语">2.1　规范性用语</h3>
+<p>本规范使用 RFC 2119 的规范性用语。规范正文以陈述句表达规范性要求；推荐做法用"应当""建议"等非规范标记。</p>
+<p>当一种语法或资源名存在多个合法解释、且不同解释会导出不同语义时，NML <strong>不允许</strong>把歧义解析为合法写法——该写法在语义层不存在，而不是"两种解释任选其一"。</p>
+<h3 id="spec-2-2-术语">2.2　术语</h3>
+<p>本节只列阅读本规范必需的术语。<strong>完整术语表</strong>（中英文对照、按层归组、代码标识与旧称索引）见 <a href="../terminology/">NML 术语与用语规范</a>。</p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>英文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资源</td>
+<td>resource</td>
+<td>顶层声明单元，具有名字与种类。核心语言的顶层资源共五种（§11）：四类<strong>领域资源</strong>（<code>formula</code> / <code>model</code> / <code>algorithm</code> / <code>workflow</code>）与一个<strong>通用程序单位</strong> <code>function</code>；专用规范可再扩展（§12）</td>
+</tr>
+<tr>
+<td>编译单元</td>
+<td>compilation unit</td>
+<td>一个 NML 源文件（§10.1）</td>
+</tr>
+<tr>
+<td>计算场</td>
+<td>computational field</td>
+<td>由 <code>model</code> 声明的求解对象，挂载一个 <code>algorithm</code> 与若干公式（§11.2）。引用写作 <code>#name</code>；<code>unknown(u, v)</code> 声明的是<strong>场内未知量</strong>，不是计算场本身。<code>field</code> 是本文档的概念名，不是 NML 记号</td>
+</tr>
+<tr>
+<td>场引用</td>
+<td>field reference</td>
+<td>写作 <code>#name</code> 的场引用语法（§8.2）</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>port</td>
+<td>公式或 algorithm 在声明处给出的场形参，在调用处绑定到实际计算场（§14）</td>
+</tr>
+<tr>
+<td>公式</td>
+<td>formula resource</td>
+<td>弱形式装配体资源，输出 <code>mass</code> / <code>stif</code> / <code>load</code> 等贡献槽（§11.3）</td>
+</tr>
+<tr>
+<td>弱形式贡献</td>
+<td>form contribution</td>
+<td>弱形式中按其在当前半离散方程里的角色划分的一项积分或配对，如刚度、质量、阻尼、载荷贡献。这四类是经典有限元的贡献类别，不是所有变分问题唯一可能的数学分类</td>
+</tr>
+<tr>
+<td>贡献槽</td>
+<td>contribution slot</td>
+<td>公式的输出槽：<code>mass</code>、<code>stif</code>、<code>load</code>、<code>residual</code>、<code>jacobian</code> 等（§11.3）。讲<strong>数学概念</strong>时说「弱形式贡献」，讲<strong>语法位置</strong>时说「贡献槽」</td>
+</tr>
+<tr>
+<td>装配</td>
+<td>assembly</td>
+<td>由 algorithm 把公式的贡献槽聚合成代数系统的过程（§10.2）</td>
+</tr>
+<tr>
+<td>逻辑域</td>
+<td>logical domain</td>
+<td>数据来源与去向的抽象分类，如 <code>sys</code> / <code>mesh</code> / <code>mat</code> / <code>bc</code> / <code>result</code> / <code>unod</code> / <code>mhs</code>（§15）</td>
+</tr>
+<tr>
+<td>层</td>
+<td>layer</td>
+<td>采样值所取的离散层次（当前迭代值或上一时间步值，§13.3）</td>
+</tr>
+<tr>
+<td>专用规范</td>
+<td>专用规范</td>
+<td>针对某一目标，对核心语言作出的受限扩展（如某个后端），见 §12.1。</td>
+</tr>
+<tr>
+<td>扩展点</td>
+<td>extension point</td>
+<td>核心语言留给专用规范声明新资源种类的位置（§12）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>已裁定 <code>field</code> = 计算场，本文件一律用「计算场」。<code>manifest 字段</code> 中的「字段」是数据记录项义（manifest entry），与计算场无关，保留不改。</p>
+</blockquote>
+<h3 id="spec-2-3-语法记法">2.3　语法记法</h3>
+<ul>
+<li>完整文法以 <a href="../ebnf/">NML EBNF 规范 v0.5-draft</a> 为唯一来源；本规范引用产生式时写作 <a href="../ebnf/">EBNF §n</a>。</li>
+<li>语法摘录用 ebnf 代码块给出，示例代码用 nml 代码块给出；摘录与 EBNF 文档冲突时以 EBNF 文档为准。</li>
+<li>取自真实语料的示例逐字引用，为说明规则而构造的示例会显式标注。</li>
+<li>表格中的"规范形式"指 canonical 写法（§4.4）；"兼容写法"指仍被接受但新代码不应书写的写法（附录 A）。</li>
+</ul>
+<h3 id="spec-2-4-诊断码命名约定">2.4　诊断码命名约定</h3>
+<p>诊断码形如 <code>E-&lt;域&gt;-&lt;原因&gt;</code>，全大写、连字符分隔，例如 <code>E-INDEX-PAREN-RETIRED</code>、<code>E-BOUNDARY-DISP</code>。</p>
+<ul>
+<li>本规范只规定"必须诊断"的语义，不规定诊断的呈现形式、严重级别与退出码。</li>
+<li>诊断码的清单由各层规范分别维护；本规范在出现处标注码名。</li>
+<li>同一非法写法在不同层可能对应不同码名；各层文档各自维护其清单，不做跨层合并。</li>
+</ul>
+<hr />
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      NML 规范 v0.5 · <a href="https://nml-lang.org/">nml-lang.org</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="../assets/js/render-katex.js"></script>
+      
+        <script src="../assets/js/theme.js"></script>
+      
+    
+  </body>
+</html>
