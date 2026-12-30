@@ -39,3 +39,11 @@ Specification and implementation are separate: NML defines the language semantic
 - To learn the language and solution methods systematically: read the [NML Theory and Practice tutorial](https://book.nml-lang.org/).
 - For terminology: refer to the [NML Terminology and Usage Specification](https://spec.nml-lang.org/v0.5/terminology/).
 - To set up the environment, build, or validate the site: see [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## License
+
+Copyright (c) 2026 NewtonRank (理秩科技).
+
+- Documentation, specification text, and examples in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); see [LICENSE](LICENSE). Sharing and adaptation, including commercial use, are permitted with attribution.
+- Tooling and scripts under `scripts/` are licensed under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0); see [LICENSE-CODE](LICENSE-CODE) and [scripts/NOTICE](scripts/NOTICE).
+- Third-party assets retain their respective licenses.

@@ -39,3 +39,11 @@ NML 是一门开放的语言规范，本仓库只收录规范文档，不提供�
 - 要系统学习语言与求解：阅读[《NML 理论与实践》教程](https://book.nml-lang.org/)。
 - 要理解术语口径：以 [NML 术语与用语规范](https://spec.nml-lang.org/v0.5/terminology/) 为准。
 - 要搭建环境、构建或校验站点：见 [DEVELOPMENT.md](DEVELOPMENT.md)。
+
+## 许可证
+
+版权所有 (c) 2026 NewtonRank (理秩科技)。
+
+- 本仓库的文档、规范正文与示例采用[知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)，见 [LICENSE](LICENSE)；在署名前提下允许共享与改编（含商用）。
+- `scripts/` 下的工具与脚本采用 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)，见 [LICENSE-CODE](LICENSE-CODE) 与 [scripts/NOTICE](scripts/NOTICE)。
+- 第三方资源保留各自原许可。
